@@ -77,7 +77,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => hasPosts || !page.includes('/blog/'),
+      filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/'),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         const date = lastmod.get(path) ?? PAGES_UPDATED;

@@ -20,8 +20,11 @@ export interface Props {
   faqs: { q: string; a: string }[];
   /** Símbolos de la tabla relacionados (ej. ['ROAS', 'CPA']) */
   related?: string[];
+  /** Imagen para compartir (1200×630) */
+  image?: string;
+  imageAlt?: string;
 }
-const { title, fullTitle, description, path, kicker, h1, intro, faqs, related = [] } = Astro.props;
+const { title, fullTitle, description, path, kicker, h1, intro, faqs, related = [], image, imageAlt } = Astro.props;
 const elementos = related.map((s) => ELEMENTOS.find((e) => e.simbolo === s)).filter(Boolean) as typeof ELEMENTOS;
 
 const app = {
@@ -43,6 +46,8 @@ const app = {
   title={title}
   fullTitle={fullTitle}
   description={description}
+  image={image}
+  imageAlt={imageAlt}
   schema={[app, faqPage(faqs)]}
   crumbs={[{ name: 'Herramientas', path: '/herramientas/' }, { name: title, path }]}
 >

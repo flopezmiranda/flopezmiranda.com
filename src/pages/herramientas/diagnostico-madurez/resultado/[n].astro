@@ -1,0 +1,59 @@
+---
+// Página que se comparte con un resultado: /herramientas/diagnostico-madurez/resultado/72/
+// Muestra el puntaje con su imagen para redes y invita a hacer el diagnóstico. No se indexa.
+import Base from '../../../../layouts/Base.astro';
+import { NIVELES_DIAG, nivelDe, PREGUNTAS } from '../../../../data/diagnostico';
+
+export const getStaticPaths = () => Array.from({ length: 101 }, (_, i) => ({ params: { n: String(i) }, props: { puntaje: i } }));
+
+const { puntaje } = Astro.props as { puntaje: number };
+const nivel = nivelDe(puntaje);
+const tramos = NIVELES_DIAG.map((t, i) => ({ ...t, hasta: NIVELES_DIAG[i + 1]?.desde ?? 101 }));
+---
+
+<Base
+  title={`Resultado: ${puntaje}/100`}
+  fullTitle={`Obtuve ${puntaje}/100 en el Diagnóstico de madurez en performance marketing`}
+  description={`Nivel ${nivel.nombre}. ${PREGUNTAS.length} casos reales de performance marketing, algunos capciosos. ¿Cuánto sacas tú?`}
+  image={`/herramientas/diagnostico-madurez/og/${puntaje}.png`}
+  imageAlt={`Resultado ${puntaje} de 100 en el Diagnóstico de madurez en performance marketing: nivel ${nivel.nombre}.`}
+  noindex
+  crumbs={[{ name: 'Herramientas', path: '/herramientas/' }, { name: 'Diagnóstico de madurez', path: '/herramientas/diagnostico-madurez/' }]}
+>
+  <section class="section container narrow">
+    <div class="card share">
+      <p class="kicker">Diagnóstico de madurez en performance marketing</p>
+      <p class="score"><strong>{puntaje}</strong><span>/100</span></p>
+      <h1>Nivel {nivel.nombre}</h1>
+      <p class="muted">{nivel.texto}</p>
+      <div class="scale" aria-hidden="true">
+        {tramos.map((t) => (
+          <span class:list={{ on: t.nombre === nivel.nombre, past: t.desde < nivel.desde }} style={`flex:${t.hasta - t.desde}`}><i></i><small>{t.nombre}</small></span>
+        ))}
+      </div>
+      <div class="cta">
+        <p><strong>¿Cuánto sacas tú?</strong> {PREGUNTAS.length} casos reales, algunos capciosos. Unos 6 minutos, gratis y sin registro.</p>
+        <a class="btn btn-primary" href="/herramientas/diagnostico-madurez/">Hacer el diagnóstico</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .share { padding: clamp(22px, 4vw, 40px); display: grid; gap: 10px; }
+  .score { margin: 6px 0 0; display: flex; align-items: baseline; gap: 6px; font-family: var(--head); }
+  .score strong { font-size: clamp(4rem, 14vw, 7rem); line-height: 0.9; font-weight: 800; color: var(--accent); letter-spacing: -0.03em; }
+  .score span { font-size: 1.6rem; font-weight: 700; color: var(--muted); }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .share > p.muted { margin: 0; max-width: 60ch; }
+  .scale { display: flex; gap: 4px; margin: 18px 0 8px; }
+  .scale span { display: grid; gap: 6px; min-width: 0; }
+  .scale i { height: 10px; border-radius: 5px; background: var(--card-2); }
+  .scale .past i { background: rgba(var(--accent-rgb), 0.45); }
+  .scale .on i { background: var(--accent); }
+  .scale small { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scale .on small { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .cta p { margin: 0; max-width: 46ch; }
+  @media (max-width: 560px) { .scale small { display: none; } .scale .on small { display: block; overflow: visible; } }
+</style>

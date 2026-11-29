@@ -1,0 +1,407 @@
+---
+import Herramienta from '../../../layouts/Herramienta.astro';
+import NewsletterButton from '../../../components/NewsletterButton.astro';
+import { PREGUNTAS, NIVELES_DIAG, PUNTAJE_MAX } from '../../../data/diagnostico';
+import { ELEMENTOS, CAPAS } from '../../../lib/tabla';
+import { SITE_URL } from '../../../seo';
+
+const el = (s: string) => {
+  const e = ELEMENTOS.find((x) => x.simbolo === s)!;
+  return { s: e.simbolo, n: e.nombre, url: e.url, c: e.capa.color };
+};
+
+// Datos que usa el navegador para armar el resultado
+const datos = {
+  base: `${SITE_URL}/herramientas/diagnostico-madurez/resultado/`,
+  max: PUNTAJE_MAX,
+  niveles: NIVELES_DIAG,
+  capas: CAPAS.map((c) => ({ nombre: c.nombre, color: c.color })),
+  preguntas: PREGUNTAS.map((p) => ({ capa: p.capa, texto: p.texto, opciones: p.opciones, explicacion: p.explicacion, rel: p.rel.map(el) })),
+};
+
+const tramos = NIVELES_DIAG.map((t, i) => ({ ...t, hasta: NIVELES_DIAG[i + 1]?.desde ?? 101 }));
+
+const faqs = [
+  {
+    q: '¿Qué mide este diagnóstico?',
+    a: `Mide qué tan bien tomas decisiones de performance marketing en situaciones reales. Son ${PREGUNTAS.length} casos sobre las ${CAPAS.length} capas de la Tabla periódica del performance marketing: señales, audiencias, creatividad, optimización, métricas y medición.`,
+  },
+  {
+    q: '¿Cómo se calcula el puntaje?',
+    a: `Cada caso tiene una mejor respuesta que suma 5 puntos. Otras respuestas suman algo si van en la dirección correcta, y las trampas no suman. El máximo es ${PUNTAJE_MAX} puntos. Además ves tu porcentaje en cada capa para saber dónde está tu cuello de botella.`,
+  },
+  {
+    q: '¿Qué niveles existen?',
+    a: NIVELES_DIAG.map((n, i) => `${n.nombre} (${n.desde} a ${(NIVELES_DIAG[i + 1]?.desde ?? 101) - 1})`).join(', ') + '.',
+  },
+  {
+    q: '¿Por qué algunas preguntas son capciosas?',
+    a: 'Porque en performance las peores decisiones suelen venir de números que se ven bien: un ROAS alto con poco margen, un CTR alto que no vende o una calidad de señal de 9 que oculta ventas perdidas. Las trampas imitan esas situaciones.',
+  },
+  {
+    q: '¿Se guardan mis respuestas?',
+    a: 'No. Todo se calcula en tu navegador, sin registro y sin enviar datos a ningún servidor. Si compartes tu resultado, solo se comparte el puntaje.',
+  },
+];
+---
+
+<Herramienta
+  title="Diagnóstico de madurez"
+  fullTitle="Diagnóstico de madurez en performance marketing: test de 20 casos · Felipe López Miranda"
+  description={`${PREGUNTAS.length} casos reales de performance marketing, algunos capciosos. Obtén un puntaje de 0 a 100, tu nivel de madurez, tu cuello de botella y la explicación de cada respuesta. Gratis y sin registro.`}
+  path="/herramientas/diagnostico-madurez/"
+  kicker={`Test gratuito · ${PREGUNTAS.length} casos · 6 minutos`}
+  h1="¿Cuánto sabes realmente de performance marketing?"
+  intro={`${PREGUNTAS.length} casos reales sobre medición, audiencias, creatividad, optimización y métricas. Algunos son capciosos: la respuesta que suena más sofisticada no siempre es la correcta. Al final obtienes un puntaje de 0 a 100 y la explicación de cada caso.`}
+  faqs={faqs}
+  image="/herramientas/diagnostico-madurez/og/general.png"
+  imageAlt="Diagnóstico de madurez en performance marketing: 20 casos y un puntaje de 0 a 100."
+>
+  <div id="diag" class="diag">
+    <form class="card quiz" id="quiz">
+      <div class="prog" aria-hidden="true"><span id="bar"></span></div>
+      <p class="step" id="step">{PREGUNTAS.length} casos</p>
+      {PREGUNTAS.map((p, i) => (
+        <fieldset data-i={i}>
+          <legend><span class="cap">{p.capa}</span>{p.texto}</legend>
+          <div class="opts">
+            {p.opciones.map((o, k) => (
+              <label class="opt">
+                <input type="radio" name={`q${i}`} value={k} required />
+                <b>{'ABCD'[k]}</b>
+                <span>{o.t}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="nav">
+        <button type="button" class="btn" id="prev">← Anterior</button>
+        <button type="submit" class="btn btn-primary" id="ver">Ver mi puntaje</button>
+      </div>
+    </form>
+
+    <div id="res" class="res" hidden aria-live="polite">
+      <div class="card head">
+        <div class="ring" id="r-ring"><div><strong id="r-score">0</strong><span>/100</span></div></div>
+        <div class="head-t">
+          <p class="kicker">Tu nivel</p>
+          <h2 id="r-nombre">—</h2>
+          <p class="muted" id="r-texto"></p>
+          <div class="scale" id="r-scale" aria-hidden="true">
+            {tramos.map((t) => (
+              <span data-desde={t.desde} style={`flex:${t.hasta - t.desde}`}><i></i><small>{t.nombre}</small></span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="card share">
+        <div>
+          <p class="kicker">Comparte tu resultado</p>
+          <p class="share-t">Tu enlace muestra solo tu puntaje y tu nivel, con una imagen lista para LinkedIn.</p>
+        </div>
+        <div class="share-b">
+          <a class="btn btn-primary" id="s-li" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" id="s-x" target="_blank" rel="noopener">X</a>
+          <button type="button" class="btn" id="s-copy">Copiar enlace</button>
+          <a class="btn" id="s-img" download>Descargar imagen</a>
+        </div>
+      </div>
+
+      <div class="card block">
+        <h3>Tu puntaje por capa</h3>
+        <ul class="bars" id="r-bars"></ul>
+        <div class="cuello" id="r-cuello"></div>
+      </div>
+
+      <div class="card block">
+        <h3>Para subir tu puntaje, estudia estos elementos</h3>
+        <ul class="els" id="r-els"></ul>
+      </div>
+
+      <div class="card block">
+        <h3>Revisa cada caso</h3>
+        <p class="muted small">Los casos donde no elegiste la mejor respuesta aparecen abiertos.</p>
+        <div id="r-casos" class="casos"></div>
+      </div>
+
+      <div class="res-actions">
+        <button type="button" class="btn" id="again">Volver a empezar</button>
+        <a class="btn" href="/tabla/">Ver la tabla periódica</a>
+        <NewsletterButton />
+      </div>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo funciona el diagnóstico</h2>
+    <p>Son {PREGUNTAS.length} casos basados en situaciones que se repiten en cuentas reales de Meta, Google y TikTok. Cubren las {CAPAS.length} capas de la <a href="/tabla/">Tabla periódica del performance marketing</a>. Cada caso tiene una mejor respuesta (5 puntos), respuestas a medio camino (1 a 3 puntos) y trampas (0 puntos).</p>
+    <h2>Los niveles</h2>
+    <ul>
+      {tramos.map((t) => (
+        <li><strong>{t.nombre} ({t.desde} a {t.hasta - 1} puntos):</strong> {t.texto.split('. ')[0]}.</li>
+      ))}
+    </ul>
+    <p>El puntaje no es una nota: es un mapa. Tu capa más baja te dice dónde poner la próxima hora de estudio. Para calcular tus propios números, usa las <a href="/herramientas/">calculadoras gratuitas</a>.</p>
+  </Fragment>
+</Herramienta>
+
+<script type="application/json" id="diag-datos" set:html={JSON.stringify(datos)} />
+
+<script>
+  type El = { s: string; n: string; url: string; c: string };
+  type Datos = {
+    base: string;
+    max: number;
+    niveles: { desde: number; nombre: string; texto: string }[];
+    capas: { nombre: string; color: string }[];
+    preguntas: { capa: string; texto: string; opciones: { t: string; p: number }[]; explicacion: string; rel: El[] }[];
+  };
+  const D: Datos = JSON.parse(document.getElementById('diag-datos')!.textContent!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const quiz = $('quiz') as HTMLFormElement;
+  const res = $('res');
+  const sets = Array.from(quiz.querySelectorAll('fieldset'));
+  const total = sets.length;
+  const prev = $('prev') as HTMLButtonElement;
+  const ver = $('ver') as HTMLButtonElement;
+  let actual = 0;
+  quiz.classList.add('js');
+
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const respuestas = () => sets.map((f) => {
+    const r = f.querySelector('input:checked') as HTMLInputElement | null;
+    return r ? Number(r.value) : -1;
+  });
+
+  function mostrar(i: number) {
+    actual = Math.max(0, Math.min(total - 1, i));
+    sets.forEach((f, k) => (f.hidden = k !== actual));
+    $('bar').style.width = `${((actual + 1) / total) * 100}%`;
+    $('step').textContent = `Caso ${actual + 1} de ${total}`;
+    prev.disabled = actual === 0;
+    ver.hidden = !(actual === total - 1 && respuestas().every((x) => x >= 0));
+  }
+
+  quiz.addEventListener('change', (e) => {
+    const i = sets.indexOf((e.target as HTMLElement).closest('fieldset') as HTMLFieldSetElement);
+    if (i < total - 1) setTimeout(() => mostrar(i + 1), 250);
+    else mostrar(i);
+  });
+  prev.addEventListener('click', () => mostrar(actual - 1));
+  quiz.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const r = respuestas();
+    const falta = r.findIndex((x) => x < 0);
+    if (falta >= 0) return mostrar(falta);
+    history.replaceState(null, '', `#r=${r.join('')}`);
+    resultado(r, true);
+  });
+
+  const nivelDe = (p: number) => [...D.niveles].reverse().find((n) => p >= n.desde)!;
+
+  function resultado(r: number[], animar: boolean) {
+    const pts = r.map((k, i) => D.preguntas[i].opciones[k]?.p ?? 0);
+    const puntaje = Math.round((pts.reduce((a, b) => a + b, 0) / D.max) * 100);
+    const nivel = nivelDe(puntaje);
+
+    // Encabezado
+    $('r-nombre').textContent = `Nivel ${nivel.nombre}`;
+    $('r-texto').textContent = nivel.texto;
+    $('r-scale').querySelectorAll('span').forEach((s) => {
+      const d = Number((s as HTMLElement).dataset.desde);
+      s.classList.toggle('on', d === nivel.desde);
+      s.classList.toggle('past', d < nivel.desde);
+    });
+    const ring = $('r-ring');
+    const score = $('r-score');
+    const pinta = (v: number) => { ring.style.setProperty('--p', String(v)); score.textContent = String(Math.round(v)); };
+    if (animar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const t0 = performance.now();
+      const paso = (t: number) => { const k = Math.min(1, (t - t0) / 1100); pinta(puntaje * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    } else pinta(puntaje);
+
+    // Compartir
+    const url = `${D.base}${puntaje}/`;
+    const texto = `Obtuve ${puntaje}/100 (nivel ${nivel.nombre}) en el Diagnóstico de madurez en performance marketing de Felipe López Miranda. 20 casos reales, algunos capciosos. ¿Cuánto sacas tú?`;
+    ($('s-li') as HTMLAnchorElement).href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+    ($('s-wa') as HTMLAnchorElement).href = `https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`;
+    ($('s-x') as HTMLAnchorElement).href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`;
+    const img = $('s-img') as HTMLAnchorElement;
+    img.href = `/herramientas/diagnostico-madurez/og/${puntaje}.png`;
+    img.setAttribute('download', `diagnostico-performance-${puntaje}.png`);
+    const copy = $('s-copy');
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(`${texto} ${url}`); copy.textContent = 'Copiado ✓'; }
+      catch { copy.textContent = 'No se pudo copiar'; }
+      setTimeout(() => (copy.textContent = 'Copiar enlace'), 2200);
+    };
+
+    // Por capa
+    const porCapa = D.capas.map((c) => {
+      const idx = D.preguntas.map((p, i) => (p.capa === c.nombre ? i : -1)).filter((i) => i >= 0);
+      const got = idx.reduce((a, i) => a + pts[i], 0);
+      return { ...c, pct: Math.round((got / (idx.length * 5)) * 100) };
+    });
+    $('r-bars').innerHTML = porCapa.map((c) =>
+      `<li style="--c:${c.color}"><span class="b-name">${esc(c.nombre)}</span><span class="b-track"><span style="width:${Math.max(3, c.pct)}%"></span></span><span class="b-val">${c.pct}%</span></li>`).join('');
+    const debil = [...porCapa].sort((a, b) => a.pct - b.pct)[0];
+    $('r-cuello').innerHTML = debil.pct === 100
+      ? '<p><strong>Sin cuello de botella:</strong> respondiste perfecto en todas las capas.</p>'
+      : `<p><strong>Tu cuello de botella es ${esc(debil.nombre)} (${debil.pct}%).</strong> Es la capa que más limita al resto: parte por ahí.</p>`;
+
+    // Elementos a estudiar (de los casos donde no elegiste la mejor respuesta, de peor a mejor)
+    const vistos = new Map<string, El>();
+    pts.map((p, i) => ({ p, i })).filter((x) => x.p < 5).sort((a, b) => a.p - b.p)
+      .forEach((x) => D.preguntas[x.i].rel.forEach((e) => vistos.set(e.s, e)));
+    const els = [...vistos.values()].slice(0, 9);
+    $('r-els').innerHTML = els.length
+      ? els.map((e) => `<li><a href="${e.url}" style="--c:${e.c}"><b>${esc(e.s)}</b><span>${esc(e.n)}</span></a></li>`).join('')
+      : '<li class="none">Respondiste todo perfecto. Explora la tabla para seguir al día.</li>';
+
+    // Revisión de cada caso
+    $('r-casos').innerHTML = D.preguntas.map((q, i) => {
+      const elegida = q.opciones[r[i]];
+      const mejor = q.opciones.find((o) => o.p === 5)!;
+      const p = pts[i];
+      const estado = p === 5 ? 'ok' : p > 0 ? 'mid' : 'bad';
+      const icono = p === 5 ? '✓' : p > 0 ? '½' : '✗';
+      return `<details class="caso ${estado}" ${p < 5 ? 'open' : ''}>
+        <summary><span class="ico">${icono}</span><span class="q"><small>Caso ${i + 1} · ${esc(q.capa)} · ${p} de 5 puntos</small>${esc(q.texto)}</span></summary>
+        <div class="caso-b">
+          ${p < 5 ? `<p class="tu"><strong>Tu respuesta:</strong> ${esc(elegida.t)}</p>` : ''}
+          <p class="best"><strong>Mejor respuesta:</strong> ${esc(mejor.t)}</p>
+          <p>${esc(q.explicacion)}</p>
+          <p class="rel">${q.rel.map((e) => `<a href="${e.url}" style="--c:${e.c}">${esc(e.s)} · ${esc(e.n)}</a>`).join('')}</p>
+        </div>
+      </details>`;
+    }).join('');
+
+    quiz.hidden = true;
+    res.hidden = false;
+    res.scrollIntoView({ behavior: animar ? 'smooth' : 'auto', block: 'start' });
+  }
+
+  $('again').addEventListener('click', () => {
+    quiz.reset();
+    history.replaceState(null, '', location.pathname);
+    res.hidden = true;
+    quiz.hidden = false;
+    mostrar(0);
+    quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Volver a ver el propio resultado: #r=01230123012301230123
+  const m = location.hash.match(/^#r=([0-3]+)$/);
+  if (m && m[1].length === total) {
+    m[1].split('').forEach((v, i) => {
+      const inp = sets[i].querySelector(`input[value="${v}"]`) as HTMLInputElement | null;
+      if (inp) inp.checked = true;
+    });
+    resultado(m[1].split('').map(Number), false);
+  } else {
+    mostrar(0);
+  }
+</script>
+
+<style>
+  .diag { max-width: 820px; }
+  .quiz { padding: 28px; }
+  .prog { height: 6px; border-radius: 999px; background: var(--card-2); overflow: hidden; display: none; }
+  .prog span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width 0.3s; }
+  .step { margin: 12px 0 4px; font-size: 0.82rem; color: var(--muted); font-family: var(--head); font-weight: 500; }
+  fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
+  legend { font-family: var(--head); font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 1.32rem); line-height: 1.35; margin-bottom: 18px; padding: 0; }
+  .cap { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .opts { display: grid; gap: 8px; }
+  .opt { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; transition: border-color 0.15s, background 0.15s; line-height: 1.45; }
+  .opt:hover { border-color: var(--accent); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); font-family: var(--head); font-size: 0.8rem; color: var(--muted); }
+  .opt:has(input:checked) { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.08); }
+  .opt:has(input:checked) b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .opt:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.3); }
+  .nav { display: none; justify-content: space-between; gap: 10px; }
+  .quiz.js .prog { display: block; }
+  .quiz.js .nav { display: flex; }
+  .quiz.js fieldset { margin-bottom: 20px; }
+  .nav button[disabled] { opacity: 0.4; cursor: default; transform: none; }
+  .nav button[hidden] { display: none; }
+
+  .res { display: grid; gap: 16px; scroll-margin-top: 90px; }
+  .head { padding: 28px; display: flex; gap: 28px; align-items: center; }
+  .ring { --p: 0; flex: none; width: 168px; height: 168px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--card-2) 0); }
+  .ring > div { width: 136px; height: 136px; border-radius: 50%; background: var(--card); display: flex; align-items: baseline; justify-content: center; padding-top: 44px; font-family: var(--head); }
+  .ring strong { font-size: 3.2rem; line-height: 1; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .ring span { font-size: 1rem; font-weight: 600; color: var(--muted); }
+  .head-t { display: grid; gap: 6px; min-width: 0; }
+  .head-t h2 { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+  .head-t p.muted { margin: 0; }
+  .scale { display: flex; gap: 4px; margin-top: 10px; }
+  .scale span { display: grid; gap: 6px; min-width: 0; }
+  .scale i { height: 8px; border-radius: 4px; background: var(--card-2); }
+  .scale :global(.past) i { background: rgba(var(--accent-rgb), 0.45); }
+  .scale :global(.on) i { background: var(--accent); }
+  .scale small { font-size: 0.66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scale :global(.on) small { color: var(--text); font-weight: 600; overflow: visible; }
+
+  .share { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+  .share-t { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); max-width: 40ch; }
+  .share-b { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-b .btn { padding: 8px 14px; cursor: pointer; }
+
+  .block { padding: 24px; }
+  .block h3 { font-size: 1.05rem; margin-bottom: 14px; }
+  .small { font-size: 0.88rem; margin: -6px 0 12px; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .bars :global(li) { display: grid; grid-template-columns: 110px 1fr 48px; gap: 12px; align-items: center; font-size: 0.9rem; }
+  .bars :global(.b-name) { font-family: var(--head); font-weight: 600; }
+  .bars :global(.b-track) { height: 12px; border-radius: 999px; background: var(--card-2); overflow: hidden; }
+  .bars :global(.b-track span) { display: block; height: 100%; border-radius: inherit; background: var(--c); }
+  .bars :global(.b-val) { text-align: right; font-family: var(--head); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cuello { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.1); border: 1px solid rgba(var(--accent-rgb), 0.3); }
+  .cuello :global(p) { margin: 0; }
+  .els { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .els :global(a) { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: var(--text); font-size: 0.88rem; font-weight: 500; line-height: 1.3; }
+  .els :global(a:hover) { border-color: var(--accent); }
+  .els :global(b), .casos :global(.rel a)::before { flex: none; }
+  .els :global(b) { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 7px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.85rem; }
+  .els :global(.none) { color: var(--muted); }
+
+  .casos { display: grid; gap: 8px; }
+  .casos :global(.caso) { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .casos :global(summary) { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; cursor: pointer; list-style: none; }
+  .casos :global(summary::-webkit-details-marker) { display: none; }
+  .casos :global(.ico) { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 700; font-size: 0.85rem; color: #fff; }
+  .casos :global(.ok .ico) { background: #1fa971; }
+  .casos :global(.mid .ico) { background: #e09a12; }
+  .casos :global(.bad .ico) { background: #e0475a; }
+  .casos :global(.q) { display: grid; gap: 2px; font-family: var(--head); font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
+  .casos :global(.q small) { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: 0.76rem; }
+  .casos :global(.caso-b) { padding: 0 14px 14px 52px; font-size: 0.92rem; }
+  .casos :global(.caso-b p) { margin: 0 0 8px; }
+  .casos :global(.tu) { color: var(--muted); }
+  .casos :global(.best) { color: var(--text); }
+  .casos :global(.rel) { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0 !important; }
+  .casos :global(.rel a) { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; text-decoration: none; color: #14171c; background: color-mix(in srgb, var(--c) 45%, white); border: 1px solid color-mix(in srgb, var(--c), black 10%); }
+
+  .res-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .res-actions button { cursor: pointer; }
+  .res-actions :global(.libutton) { white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .quiz, .head, .block { padding: 18px; }
+    .head { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .ring { width: 132px; height: 132px; }
+    .ring > div { width: 106px; height: 106px; padding-top: 32px; }
+    .ring strong { font-size: 2.5rem; }
+    .scale small { display: none; }
+    .scale :global(.on) small { display: block; }
+    .bars :global(li) { grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .bars :global(.b-track) { grid-column: 1 / -1; grid-row: 2; }
+    .casos :global(.caso-b) { padding-left: 14px; }
+  }
+</style>
