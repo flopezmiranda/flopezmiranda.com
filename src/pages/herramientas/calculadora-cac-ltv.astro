@@ -1,0 +1,126 @@
+---
+import Herramienta from '../../layouts/Herramienta.astro';
+
+const faqs = [
+  {
+    q: '¿Qué es el CAC?',
+    a: 'El costo de adquisición de cliente (CAC) es cuánto gastas en marketing y ventas para conseguir un cliente nuevo. Se calcula dividiendo la inversión del período por los clientes nuevos de ese mismo período. A diferencia del CPA, cuenta clientes nuevos y no cualquier conversión.',
+  },
+  {
+    q: '¿Qué es el LTV?',
+    a: 'El valor de vida del cliente (LTV) es el margen total que te deja un cliente durante toda su relación contigo. Conviene calcularlo con margen y no con ventas, porque lo que paga la adquisición es la plata que te queda, no la que facturas.',
+  },
+  {
+    q: '¿Cuál es una buena relación LTV:CAC?',
+    a: 'La referencia más usada es 3:1: cada cliente deja tres veces lo que costó conseguirlo. Bajo 1:1 pierdes plata con cada cliente. Sobre 5:1 probablemente estás invirtiendo menos de lo que podrías para crecer.',
+  },
+  {
+    q: '¿Qué es el período de recuperación (payback)?',
+    a: 'Son los meses que tarda un cliente en devolver, con su margen, lo que costó adquirirlo. Mientras más corto, menos caja necesitas para crecer. Muchos negocios apuntan a recuperar el CAC en menos de 12 meses.',
+  },
+  {
+    q: '¿Debo incluir sueldos y agencias en el CAC?',
+    a: 'Depende de para qué lo uses. Para decidir campañas sirve el CAC de medios (solo anuncios). Para evaluar el negocio completo conviene el CAC total, que suma sueldos del equipo, agencias y herramientas. Lo importante es comparar siempre con la misma definición.',
+  },
+];
+---
+
+<Herramienta
+  title="Calculadora de CAC y LTV"
+  fullTitle="Calculadora de CAC, LTV y período de recuperación · Felipe López Miranda"
+  description="Calcula gratis tu costo de adquisición de cliente (CAC), el valor de vida del cliente (LTV), la relación LTV:CAC y en cuántos meses recuperas la inversión."
+  path="/herramientas/calculadora-cac-ltv/"
+  kicker="Calculadora gratuita"
+  h1="Calculadora de CAC y LTV"
+  intro="Saber cuánto te cuesta un cliente sirve de poco si no sabes cuánto te deja. Calcula tu CAC, tu LTV, la relación entre ambos y en cuántos meses recuperas lo invertido."
+  faqs={faqs}
+  related={['CAC', 'LTV', 'Pb', 'MER', 'Vp', 'Vl']}
+>
+  <div class="calc">
+    <form id="cacltv" class="card calc-in" autocomplete="off">
+      <h2>Adquisición</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="inversion">Inversión mensual</label>
+          <div class="inp"><span>$</span><input id="inversion" name="inversion" type="number" inputmode="decimal" min="0" step="any" value="3000000" /></div>
+          <small>Anuncios y, si quieres, equipo y agencia.</small>
+        </div>
+        <div class="field">
+          <label for="clientes">Clientes nuevos al mes</label>
+          <div class="inp"><input id="clientes" name="clientes" type="number" inputmode="decimal" min="0" step="any" value="120" /></div>
+          <small>Solo clientes que compran por primera vez.</small>
+        </div>
+      </div>
+      <h2>Valor del cliente</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="ticket">Ticket promedio</label>
+          <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="35000" /></div>
+        </div>
+        <div class="field">
+          <label for="compras">Compras al año</label>
+          <div class="inp"><input id="compras" name="compras" type="number" inputmode="decimal" min="0" step="any" value="3" /></div>
+          <small>Promedio por cliente.</small>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="margen">Margen de contribución</label>
+          <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" value="37" /><span>%</span></div>
+          <small>Lo que queda de cada venta tras producto, envío y pasarela.</small>
+        </div>
+        <div class="field">
+          <label for="anios">Años como cliente</label>
+          <div class="inp"><input id="anios" name="anios" type="number" inputmode="decimal" min="0" step="any" value="2" /></div>
+          <small>Cuánto tiempo sigue comprando en promedio.</small>
+        </div>
+      </div>
+    </form>
+
+    <div class="card calc-out" data-for="cacltv" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="big"><span>Relación LTV:CAC</span><output data-out="ratio">—</output></div>
+      <dl class="stats">
+        <div><dt>CAC</dt><dd data-out="cac">—</dd></div>
+        <div><dt>LTV (margen)</dt><dd data-out="ltv">—</dd></div>
+        <div><dt>Recuperas el CAC en</dt><dd data-out="payback">—</dd></div>
+        <div><dt>CAC máximo para 3:1</dt><dd data-out="cacmax">—</dd></div>
+      </dl>
+      <p class="verdict" data-out="_veredicto" hidden></p>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo se calcula</h2>
+    <p><strong>CAC = inversión del período ÷ clientes nuevos del período</strong></p>
+    <p><strong>LTV = ticket promedio × compras al año × margen de contribución × años como cliente</strong></p>
+    <p>La relación LTV:CAC compara ambos números. El período de recuperación divide el CAC por el margen que deja el cliente cada mes: <strong>CAC ÷ (ticket × compras al año × margen ÷ 12)</strong>.</p>
+    <h2>Ejemplo</h2>
+    <p>Una marca invierte $3.000.000 al mes y consigue 120 clientes nuevos: su CAC es $25.000. Cada cliente compra 3 veces al año a $35.000 con 37% de margen y se queda 2 años: su LTV es $77.700. La relación es 3,1:1 y recupera el CAC en 7,7 meses.</p>
+    <p>Si solo mirara la primera compra ($12.950 de margen), pensaría que pierde plata con cada cliente. Por eso el LTV cambia cuánto puedes invertir. Para ver el margen de una sola venta usa la <a href="/herramientas/calculadora-roas/">calculadora de ROAS de equilibrio</a>.</p>
+  </Fragment>
+</Herramienta>
+
+<script>
+  import { calculadora, clp, num } from '../../scripts/calc';
+  calculadora('cacltv', ({ inversion, clientes, ticket, compras, margen, anios }) => {
+    const cac = inversion / clientes;
+    const anual = ticket * compras * (margen / 100);
+    const ltv = anual * anios;
+    const ratio = ltv / cac;
+    const payback = cac / (anual / 12);
+    const r = {
+      ratio: Number.isFinite(ratio) ? `${num(ratio)}:1` : '—',
+      cac: clp(cac),
+      ltv: clp(ltv),
+      payback: Number.isFinite(payback) ? `${num(payback)} meses` : '—',
+      cacmax: clp(ltv / 3),
+    };
+    if (!Number.isFinite(ratio)) return r;
+    if (ratio < 1) return { ...r, _veredicto: 'Cada cliente deja menos de lo que cuesta conseguirlo. Baja el CAC o sube el margen y la recompra antes de invertir más.', _tono: 'bad' };
+    if (ratio < 3) return { ...r, _veredicto: 'Recuperas lo invertido, pero con poco espacio. La referencia sana es 3:1 o más.', _tono: 'warn' };
+    if (payback > 12) return { ...r, _veredicto: `La relación es sana, pero tardas más de un año en recuperar cada cliente: crecer te va a exigir caja.`, _tono: 'warn' };
+    if (ratio > 5) return { ...r, _veredicto: 'Relación muy holgada: probablemente puedes invertir más en adquisición y crecer más rápido.', _tono: 'ok' };
+    return { ...r, _veredicto: 'Relación sana: cada cliente deja al menos tres veces lo que costó conseguirlo.', _tono: 'ok' };
+  });
+</script>

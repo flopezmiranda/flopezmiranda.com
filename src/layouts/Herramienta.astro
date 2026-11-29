@@ -1,0 +1,127 @@
+---
+// Diseño común de las herramientas (calculadoras y diagnóstico): encabezado, la herramienta,
+// cómo se calcula, preguntas frecuentes y elementos relacionados de la tabla.
+import Base from './Base.astro';
+import '../styles/herramientas.css';
+import NewsletterButton from '../components/NewsletterButton.astro';
+import { ELEMENTOS } from '../lib/tabla';
+import { SITE_URL, PERSON_ID, faqPage } from '../seo';
+
+export interface Props {
+  /** Nombre corto (miga de pan y título de la pestaña) */
+  title: string;
+  fullTitle: string;
+  description: string;
+  /** Ruta de la página, ej. /herramientas/calculadora-roas/ */
+  path: string;
+  kicker: string;
+  h1: string;
+  intro: string;
+  faqs: { q: string; a: string }[];
+  /** Símbolos de la tabla relacionados (ej. ['ROAS', 'CPA']) */
+  related?: string[];
+}
+const { title, fullTitle, description, path, kicker, h1, intro, faqs, related = [] } = Astro.props;
+const elementos = related.map((s) => ELEMENTOS.find((e) => e.simbolo === s)).filter(Boolean) as typeof ELEMENTOS;
+
+const app = {
+  '@type': 'WebApplication',
+  '@id': `${SITE_URL}${path}#app`,
+  name: h1,
+  url: `${SITE_URL}${path}`,
+  description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es-CL',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP' },
+  author: { '@id': PERSON_ID },
+};
+---
+
+<Base
+  title={title}
+  fullTitle={fullTitle}
+  description={description}
+  schema={[app, faqPage(faqs)]}
+  crumbs={[{ name: 'Herramientas', path: '/herramientas/' }, { name: title, path }]}
+>
+  <section class="section container tool-top">
+    <a class="back" href="/herramientas/">← Herramientas</a>
+    <p class="kicker">{kicker}</p>
+    <h1>{h1}</h1>
+    <p class="muted intro">{intro}</p>
+    <div class="tool"><slot /></div>
+  </section>
+
+  <section class="container narrow prose explain">
+    <slot name="explica" />
+  </section>
+
+  {elementos.length > 0 && (
+    <section class="container narrow rel">
+      <h2>Para entenderlo a fondo</h2>
+      <p class="muted">Estos conceptos de la <a href="/tabla/">Tabla periódica del performance marketing</a> explican qué hay detrás de cada número.</p>
+      <ul>
+        {elementos.map((e) => (
+          <li>
+            <a href={e.url} style={`--c:${e.capa.color}`}>
+              <b>{e.simbolo}</b>
+              <span><strong>{e.nombre}</strong><small>{e.capa.nombre}{e.nivel ? ` · Nivel ${e.nivel}` : ''}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="container narrow faq">
+    <h2>Preguntas frecuentes</h2>
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="container narrow more">
+    <div class="card cta">
+      <div>
+        <p class="kicker">Más herramientas</p>
+        <p class="cta-t">Calculadoras y un diagnóstico de madurez, gratis y sin registro.</p>
+      </div>
+      <div class="cta-b">
+        <a class="btn" href="/herramientas/">Ver todas</a>
+        <NewsletterButton />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tool-top { padding-bottom: 40px; }
+  .back { display: inline-block; margin-bottom: 18px; font-family: var(--head); font-size: 0.82rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); margin: 8px 0 12px; max-width: 22ch; }
+  .intro { max-width: 62ch; font-size: 1.08rem; margin: 0 0 32px; }
+  .explain { padding-bottom: 24px; }
+  .explain :global(h2:first-child) { margin-top: 0.4em; }
+  .rel, .faq, .more { padding-block: 24px; }
+  .rel h2, .faq h2 { font-size: 1.5rem; margin-bottom: 10px; }
+  .rel ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .rel li a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .rel li a:hover { border-color: var(--accent); }
+  .rel b { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 8px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.95rem; }
+  .rel span { display: flex; flex-direction: column; line-height: 1.3; }
+  .rel strong { font-family: var(--head); font-weight: 600; font-size: 0.9rem; }
+  .rel small { color: var(--muted); font-size: 0.78rem; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .faq summary { cursor: pointer; font-family: var(--head); font-weight: 600; font-size: 0.98rem; }
+  .faq p { margin: 10px 0 0; color: var(--muted); }
+  .more { padding-bottom: 80px; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px; flex-wrap: wrap; }
+  .cta-t { margin: 4px 0 0; font-family: var(--head); font-weight: 600; }
+  .cta-b :global(.libutton) { white-space: nowrap; }
+  .cta-b { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+</style>

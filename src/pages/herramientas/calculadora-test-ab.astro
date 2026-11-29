@@ -1,0 +1,132 @@
+---
+import Herramienta from '../../layouts/Herramienta.astro';
+
+const faqs = [
+  {
+    q: '¿Cuántos visitantes necesito para un test A/B?',
+    a: 'Depende de tu tasa de conversión actual y de qué tan grande es la mejora que quieres detectar. Con conversiones bajas y mejoras pequeñas se necesitan decenas de miles de visitantes por variante. Por eso conviene calcularlo antes de lanzar el test, no después.',
+  },
+  {
+    q: '¿Qué es la mejora mínima detectable?',
+    a: 'Es el cambio más pequeño que el test va a poder distinguir del azar. Si tu conversión es 2% y eliges 20% de mejora, el test detecta si la variante llega a 2,4% o más. Mientras más pequeña la mejora que buscas, más visitantes necesitas.',
+  },
+  {
+    q: '¿Qué significan confianza y potencia?',
+    a: 'La confianza (normalmente 95%) es la probabilidad de no declarar un ganador cuando en realidad no hay diferencia. La potencia (normalmente 80%) es la probabilidad de detectar la mejora cuando sí existe. Subir cualquiera de las dos exige más visitantes.',
+  },
+  {
+    q: '¿Puedo detener el test apenas una variante va ganando?',
+    a: 'No. Mirar el resultado todos los días y cortar cuando se ve un ganador infla los falsos positivos. Define el tamaño de muestra antes, deja correr el test al menos una o dos semanas completas para cubrir todos los días de la semana, y decide al final.',
+  },
+  {
+    q: '¿Sirve para testear anuncios en Meta o Google?',
+    a: 'Sirve como referencia para cualquier comparación de tasas: landings, correos o anuncios. En Meta y Google conviene usar sus herramientas de experimentos o pruebas A/B, que reparten el público sin que se cruce, y aplicar la misma lógica de tamaño de muestra.',
+  },
+];
+---
+
+<Herramienta
+  title="Calculadora de test A/B"
+  fullTitle="Calculadora de tamaño de muestra para test A/B · Felipe López Miranda"
+  description="Calcula gratis cuántos visitantes y cuántos días necesita tu test A/B para dar un resultado confiable, según tu tasa de conversión y la mejora que quieres detectar."
+  path="/herramientas/calculadora-test-ab/"
+  kicker="Calculadora gratuita"
+  h1="Calculadora de tamaño de muestra para tests A/B"
+  intro="Antes de lanzar un test, calcula cuántos visitantes necesita para que el resultado sea confiable y cuántos días va a tardar con tu tráfico. Así no declaras ganadores por azar."
+  faqs={faqs}
+  related={['Ts', 'Xp', 'Hd', 'In', 'CVR', 'Lp']}
+>
+  <div class="calc">
+    <form id="ab" class="card calc-in" autocomplete="off">
+      <h2>Tu test</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="base">Conversión actual</label>
+          <div class="inp"><input id="base" name="base" type="number" inputmode="decimal" min="0" max="100" step="any" value="2" /><span>%</span></div>
+          <small>La de la versión original (A).</small>
+        </div>
+        <div class="field">
+          <label for="mde">Mejora mínima a detectar</label>
+          <div class="inp"><input id="mde" name="mde" type="number" inputmode="decimal" min="0" step="any" value="20" /><span>%</span></div>
+          <small>Relativa: 20% de 2% es llegar a 2,4%.</small>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="confianza">Confianza</label>
+          <div class="inp">
+            <select id="confianza" name="confianza">
+              <option value="1.644854">90%</option>
+              <option value="1.959964" selected>95% (recomendado)</option>
+              <option value="2.575829">99%</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="potencia">Potencia</label>
+          <div class="inp">
+            <select id="potencia" name="potencia">
+              <option value="0.841621" selected>80% (recomendado)</option>
+              <option value="1.281552">90%</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="trafico">Visitantes al día</label>
+          <div class="inp"><input id="trafico" name="trafico" type="number" inputmode="decimal" min="0" step="any" value="2000" /></div>
+          <small>Total que entra al test.</small>
+        </div>
+        <div class="field">
+          <label for="variantes">Versiones</label>
+          <div class="inp"><input id="variantes" name="variantes" type="number" inputmode="numeric" min="2" max="6" step="1" value="2" /></div>
+          <small>Original + variantes.</small>
+        </div>
+      </div>
+    </form>
+
+    <div class="card calc-out" data-for="ab" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="big"><span>Visitantes por versión</span><output data-out="n">—</output></div>
+      <dl class="stats">
+        <div><dt>Visitantes en total</dt><dd data-out="total">—</dd></div>
+        <div><dt>Duración estimada</dt><dd data-out="dias">—</dd></div>
+        <div><dt>Conversión a detectar</dt><dd data-out="p2">—</dd></div>
+        <div><dt>Conversiones por versión</dt><dd data-out="conv">—</dd></div>
+      </dl>
+      <p class="verdict" data-out="_veredicto" hidden></p>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo se calcula</h2>
+    <p>Se usa la fórmula estándar para comparar dos proporciones con una prueba de dos colas. Con p₁ como tu conversión actual, p₂ como la conversión que quieres detectar y p̄ como el promedio de ambas:</p>
+    <p><strong>n = (z<sub>α/2</sub> · √(2p̄(1−p̄)) + z<sub>β</sub> · √(p₁(1−p₁) + p₂(1−p₂)))² ÷ (p₂ − p₁)²</strong></p>
+    <p>z<sub>α/2</sub> depende de la confianza (1,96 para 95%) y z<sub>β</sub> de la potencia (0,84 para 80%). La duración divide el total de visitantes por tu tráfico diario.</p>
+    <h2>Ejemplo</h2>
+    <p>Una landing convierte al 2% y quieres saber si una nueva versión la sube al menos 20% (a 2,4%). Con 95% de confianza y 80% de potencia necesitas 21.109 visitantes por versión, 42.218 en total. Con 2.000 visitantes al día, el test dura 22 días.</p>
+    <p>Si el número es imposible para tu tráfico, testea cambios más grandes (un ángulo nuevo, no un color de botón) o mide una conversión más frecuente, como agregar al carro.</p>
+  </Fragment>
+</Herramienta>
+
+<script>
+  import { calculadora, ent, pct } from '../../scripts/calc';
+  calculadora('ab', ({ base, mde, confianza, potencia, trafico, variantes }) => {
+    const p1 = base / 100;
+    const p2 = p1 * (1 + mde / 100);
+    const k = Math.max(2, Math.round(variantes) || 2);
+    if (!(p1 > 0 && p1 < 1 && p2 > p1 && p2 < 1)) {
+      return { n: '—', total: '—', dias: '—', p2: '—', conv: '—', _veredicto: 'Revisa los datos: la conversión debe estar entre 0% y 100% y la mejora debe ser mayor que cero.', _tono: 'bad' };
+    }
+    const pm = (p1 + p2) / 2;
+    const n = Math.ceil((confianza * Math.sqrt(2 * pm * (1 - pm)) + potencia * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p2 - p1) ** 2);
+    const total = n * k;
+    const dias = Math.ceil(total / trafico);
+    const r = { n: ent(n), total: ent(total), dias: Number.isFinite(dias) ? `${ent(dias)} días` : '—', p2: pct(p2), conv: ent(n * p1) };
+    if (!Number.isFinite(dias)) return r;
+    if (dias > 60) return { ...r, _veredicto: 'Más de dos meses: el resultado se contamina con estacionalidad y cambios. Testea un cambio más grande o mide una conversión más frecuente.', _tono: 'bad' };
+    if (dias < 7) return { ...r, _veredicto: 'Igual deja correr el test al menos 7 días para cubrir todos los días de la semana.', _tono: 'warn' };
+    return { ...r, _veredicto: `Test viable: define este tamaño antes de partir y no lo detengas antes de los ${ent(dias)} días, aunque una versión vaya ganando.`, _tono: 'ok' };
+  });
+</script>

@@ -1,0 +1,116 @@
+---
+import Herramienta from '../../layouts/Herramienta.astro';
+
+const faqs = [
+  {
+    q: '¿Qué es el ROAS de equilibrio?',
+    a: 'Es el retorno sobre la inversión publicitaria mínimo para no perder plata. Con ese ROAS, el margen de cada venta cubre exactamente lo que pagaste en anuncios, sin ganancia ni pérdida. Se calcula como 1 dividido por tu margen de contribución.',
+  },
+  {
+    q: '¿Cuál es un buen ROAS?',
+    a: 'No existe un ROAS bueno universal: depende de tu margen. Un negocio con 60% de margen gana plata con ROAS 2, mientras que uno con 25% de margen pierde plata con ROAS 3. Por eso conviene calcular tu ROAS de equilibrio y tu ROAS objetivo antes de mirar el número de la plataforma.',
+  },
+  {
+    q: '¿Qué diferencia hay entre ROAS de equilibrio y ROAS objetivo?',
+    a: 'El de equilibrio es el piso: con él no ganas ni pierdes. El objetivo agrega la utilidad que quieres dejar en cada venta después de pagar los anuncios. Es el número que conviene usar como meta en campañas con puja por valor o ROAS objetivo.',
+  },
+  {
+    q: '¿Qué costos debo incluir en los costos variables?',
+    a: 'Todo lo que pagas por cada venta además del producto: envío que no cobras, comisión de la pasarela de pago, comisiones de marketplace, devoluciones y descuentos promedio. Los costos fijos (sueldos, arriendo) no van aquí.',
+  },
+  {
+    q: '¿Por qué el ROAS de la plataforma no coincide con mis ventas reales?',
+    a: 'Cada plataforma se atribuye las ventas con su propia ventana y modelo, y puede contar la misma venta que otra. Por eso el ROAS de Meta o Google suele ser optimista. Contrástalo con tus ventas reales y con métricas del negocio completo como el MER.',
+  },
+];
+---
+
+<Herramienta
+  title="Calculadora de ROAS"
+  fullTitle="Calculadora de ROAS de equilibrio y CPA máximo · Felipe López Miranda"
+  description="Calcula gratis tu ROAS de equilibrio, tu ROAS objetivo y cuánto puedes pagar como máximo por cada venta según tu margen. En pesos chilenos y sin registro."
+  path="/herramientas/calculadora-roas/"
+  kicker="Calculadora gratuita"
+  h1="Calculadora de ROAS de equilibrio"
+  intro="¿Tus campañas ganan o pierden plata? Ingresa tu ticket promedio y tu margen y te digo el ROAS mínimo para no perder, el ROAS que necesitas para ganar y cuánto puedes pagar por cada venta."
+  faqs={faqs}
+  related={['ROAS', 'CPA', 'Vc', 'Pv', 'MER']}
+>
+  <div class="calc">
+    <form id="roas" class="card calc-in" autocomplete="off">
+      <h2>Tus datos</h2>
+      <div class="field">
+        <label for="ticket">Ticket promedio</label>
+        <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="35000" /></div>
+        <small>Lo que paga en promedio un cliente en cada compra, con IVA incluido si así lo reportan tus campañas.</small>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="margen">Margen bruto</label>
+          <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" /><span>%</span></div>
+          <small>Precio menos costo del producto.</small>
+        </div>
+        <div class="field">
+          <label for="variables">Costos variables</label>
+          <div class="inp"><input id="variables" name="variables" type="number" inputmode="decimal" min="0" max="100" step="any" value="8" /><span>%</span></div>
+          <small>Envío, pasarela, devoluciones.</small>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="utilidad">Utilidad que quieres</label>
+          <div class="inp"><input id="utilidad" name="utilidad" type="number" inputmode="decimal" min="0" max="100" step="any" value="10" /><span>%</span></div>
+          <small>Lo que quieres ganar por venta después de los anuncios.</small>
+        </div>
+        <div class="field">
+          <label for="actual">Tu ROAS actual <span class="muted">(opcional)</span></label>
+          <div class="inp"><input id="actual" name="actual" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 3,2" /><span>x</span></div>
+          <small>El que ves en tu plataforma o calculas tú.</small>
+        </div>
+      </div>
+    </form>
+
+    <div class="card calc-out" data-for="roas" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="big"><span>ROAS de equilibrio</span><output data-out="eq">—</output></div>
+      <dl class="stats">
+        <div><dt>ROAS objetivo</dt><dd data-out="obj">—</dd></div>
+        <div><dt>Margen de contribución</dt><dd data-out="mc">—</dd></div>
+        <div><dt>CPA máximo (sin pérdida)</dt><dd data-out="cpamax">—</dd></div>
+        <div><dt>CPA objetivo</dt><dd data-out="cpaobj">—</dd></div>
+      </dl>
+      <p class="verdict" data-out="_veredicto" hidden></p>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo se calcula</h2>
+    <p>Primero se obtiene el <strong>margen de contribución</strong>: lo que te queda de cada venta después de pagar el producto y los costos variables.</p>
+    <p><strong>Margen de contribución = margen bruto − costos variables</strong></p>
+    <p>El ROAS de equilibrio es el inverso de ese margen. Si te quedan $0,37 de cada $1 vendido, necesitas vender $2,70 por cada $1 en anuncios para no perder:</p>
+    <p><strong>ROAS de equilibrio = 1 ÷ margen de contribución</strong></p>
+    <p>Para el ROAS objetivo se descuenta del margen la utilidad que quieres dejar en cada venta: <strong>ROAS objetivo = 1 ÷ (margen de contribución − utilidad)</strong>. El CPA máximo es la plata que te queda de una venta: <strong>ticket × margen de contribución</strong>.</p>
+    <h2>Ejemplo</h2>
+    <p>Una tienda vende un producto a $35.000 con 45% de margen bruto y gasta 8% en envío y pasarela. Su margen de contribución es 37%. Su ROAS de equilibrio es 2,7x y puede pagar hasta $12.950 por venta sin perder. Si quiere ganar 10% por venta, su ROAS objetivo sube a 3,7x y su CPA objetivo baja a $9.450.</p>
+    <p>Ojo: si vendes más de una vez al mismo cliente, el CPA de la primera compra puede ser mayor y aun así convenir. Para eso usa la <a href="/herramientas/calculadora-cac-ltv/">calculadora de CAC y LTV</a>.</p>
+  </Fragment>
+</Herramienta>
+
+<script>
+  import { calculadora, clp, pct, veces } from '../../scripts/calc';
+  calculadora('roas', ({ ticket, margen, variables, utilidad, actual }) => {
+    const mc = (margen - (variables || 0)) / 100;
+    const u = (utilidad || 0) / 100;
+    if (!(mc > 0)) {
+      return { eq: '—', obj: '—', mc: pct(mc), cpamax: '—', cpaobj: '—', _veredicto: 'Con estos números cada venta ya pierde plata antes de pagar anuncios. Revisa precio, costo o costos variables.', _tono: 'bad' };
+    }
+    const eq = 1 / mc;
+    const obj = mc > u ? 1 / (mc - u) : NaN;
+    const r = { eq: veces(eq), obj: veces(obj), mc: pct(mc), cpamax: clp(ticket * mc), cpaobj: mc > u ? clp(ticket * (mc - u)) : '—' };
+    if (!(mc > u)) return { ...r, _veredicto: 'La utilidad que quieres es mayor que tu margen: no es alcanzable con este precio.', _tono: 'bad' };
+    if (!(actual > 0)) return { ...r, _veredicto: `Bajo ${veces(eq)} pierdes plata en cada venta. Sobre ${veces(obj)} ganas lo que buscas.`, _tono: 'ok' };
+    if (actual < eq) return { ...r, _veredicto: `Con ROAS ${veces(actual)} estás perdiendo plata en cada venta: te faltan ${veces(eq - actual)} para llegar al equilibrio.`, _tono: 'bad' };
+    if (actual < obj) return { ...r, _veredicto: `Con ROAS ${veces(actual)} no pierdes, pero todavía no llegas a la utilidad que buscas (${veces(obj)}).`, _tono: 'warn' };
+    return { ...r, _veredicto: `Con ROAS ${veces(actual)} superas tu objetivo. Hay espacio para invertir más y crecer.`, _tono: 'ok' };
+  });
+</script>

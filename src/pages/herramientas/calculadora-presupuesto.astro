@@ -1,0 +1,119 @@
+---
+import Herramienta from '../../layouts/Herramienta.astro';
+
+const faqs = [
+  {
+    q: '¿Cuánto debo invertir en publicidad digital al mes?',
+    a: 'Parte de la meta, no del presupuesto. Si sabes cuánto quieres vender, tu ticket promedio, tu tasa de conversión y cuánto pagas por clic, puedes calcular cuántos clics necesitas y cuánto cuestan. Esta calculadora hace ese cálculo al revés, desde la meta hasta la inversión.',
+  },
+  {
+    q: '¿Qué tasa de conversión uso si no la conozco?',
+    a: 'Mírala en Google Analytics: pedidos divididos por sesiones de tráfico pagado. Si aún no tienes datos, en e-commerce suele estar entre 0,5% y 3%. Parte con un valor conservador y corrígelo con los datos de tus primeras semanas.',
+  },
+  {
+    q: '¿Dónde veo mi costo por clic (CPC)?',
+    a: 'En el administrador de anuncios de Meta, Google Ads o TikTok aparece como CPC (costo por clic en el enlace). Usa el promedio de los últimos 30 días de las campañas que buscan ventas, no el de campañas de alcance o video.',
+  },
+  {
+    q: '¿Por qué el presupuesto real termina siendo distinto?',
+    a: 'Porque el CPC y la tasa de conversión cambian cuando escalas: al invertir más llegas a personas menos interesadas y el costo sube. Usa el resultado como punto de partida, mide cada semana y ajusta. También considera la fase de aprendizaje de las campañas nuevas.',
+  },
+];
+---
+
+<Herramienta
+  title="Calculadora de presupuesto"
+  fullTitle="Calculadora de presupuesto de publicidad digital · Felipe López Miranda"
+  description="Calcula gratis cuánto invertir en Meta Ads, Google Ads o TikTok para llegar a tu meta de ventas, a partir de tu ticket, tu tasa de conversión y tu costo por clic."
+  path="/herramientas/calculadora-presupuesto/"
+  kicker="Calculadora gratuita"
+  h1="¿Cuánto invertir en anuncios para llegar a tu meta?"
+  intro="Ingresa cuánto quieres vender y cómo rinden hoy tus campañas. Te digo cuántos clics y pedidos necesitas, cuánto invertir al mes y al día, y si ese plan es rentable."
+  faqs={faqs}
+  related={['Pr', 'CPC', 'CVR', 'CPA', 'ROAS', 'Lp']}
+>
+  <div class="calc">
+    <form id="presu" class="card calc-in" autocomplete="off">
+      <h2>Tu meta</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="meta">Ventas que quieres al mes</label>
+          <div class="inp"><span>$</span><input id="meta" name="meta" type="number" inputmode="decimal" min="0" step="any" value="10000000" /></div>
+          <small>Solo las ventas que deben venir de los anuncios.</small>
+        </div>
+        <div class="field">
+          <label for="ticket">Ticket promedio</label>
+          <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="35000" /></div>
+        </div>
+      </div>
+      <h2>Cómo rinden tus campañas</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="cvr">Tasa de conversión</label>
+          <div class="inp"><input id="cvr" name="cvr" type="number" inputmode="decimal" min="0" max="100" step="any" value="1.5" /><span>%</span></div>
+          <small>Pedidos ÷ clics que llegan al sitio.</small>
+        </div>
+        <div class="field">
+          <label for="cpc">Costo por clic</label>
+          <div class="inp"><span>$</span><input id="cpc" name="cpc" type="number" inputmode="decimal" min="0" step="any" value="250" /></div>
+          <small>Promedio de tus campañas de ventas.</small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="margen">Margen de contribución <span class="muted">(opcional)</span></label>
+        <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Ej. 37" /><span>%</span></div>
+        <small>Si lo ingresas, te digo si el plan gana o pierde plata.</small>
+      </div>
+    </form>
+
+    <div class="card calc-out" data-for="presu" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="big"><span>Inversión mensual necesaria</span><output data-out="presupuesto">—</output></div>
+      <dl class="stats">
+        <div><dt>Inversión diaria</dt><dd data-out="diario">—</dd></div>
+        <div><dt>Pedidos necesarios</dt><dd data-out="pedidos">—</dd></div>
+        <div><dt>Clics necesarios</dt><dd data-out="clics">—</dd></div>
+        <div><dt>CPA resultante</dt><dd data-out="cpa">—</dd></div>
+        <div><dt>ROAS resultante</dt><dd data-out="roas">—</dd></div>
+      </dl>
+      <p class="verdict" data-out="_veredicto" hidden></p>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo se calcula</h2>
+    <p>La calculadora recorre el embudo de atrás hacia adelante:</p>
+    <ol>
+      <li><strong>Pedidos = meta de ventas ÷ ticket promedio</strong></li>
+      <li><strong>Clics = pedidos ÷ tasa de conversión</strong></li>
+      <li><strong>Inversión = clics × costo por clic</strong></li>
+    </ol>
+    <p>Con eso se obtienen el CPA (inversión ÷ pedidos) y el ROAS (ventas ÷ inversión). Si ingresas tu margen, el ROAS se compara con tu ROAS de equilibrio (1 ÷ margen).</p>
+    <h2>Ejemplo</h2>
+    <p>Para vender $10.000.000 al mes con un ticket de $35.000 se necesitan 286 pedidos. Con 1,5% de conversión eso son 19.067 clics, y a $250 por clic la inversión es de $4.766.750 al mes (unos $158.892 al día). El ROAS resultante es 2,1x.</p>
+    <p>Si el número no te cierra, hay tres palancas: subir la tasa de conversión (mejor <a href="/tabla/elemento/lp/">landing page</a>), bajar el costo por clic (mejores <a href="/tabla/elemento/ag/">ángulos creativos</a>) o subir el ticket. Mueve cada campo y mira cuál te acerca más.</p>
+  </Fragment>
+</Herramienta>
+
+<script>
+  import { calculadora, clp, ent, veces } from '../../scripts/calc';
+  calculadora('presu', ({ meta, ticket, cvr, cpc, margen }) => {
+    const pedidos = Math.ceil(meta / ticket);
+    const clics = Math.ceil(pedidos / (cvr / 100));
+    const inversion = clics * cpc;
+    const roas = meta / inversion;
+    const r = {
+      presupuesto: clp(inversion),
+      diario: clp(inversion / 30),
+      pedidos: ent(pedidos),
+      clics: ent(clics),
+      cpa: clp(inversion / pedidos),
+      roas: veces(roas),
+    };
+    if (!(margen > 0) || !Number.isFinite(roas)) return { ...r, _veredicto: 'Agrega tu margen de contribución para saber si este plan gana o pierde plata.', _tono: 'warn' };
+    const eq = 1 / (margen / 100);
+    const resultado = meta * (margen / 100) - inversion;
+    if (roas < eq) return { ...r, _veredicto: `Con este plan pierdes unos ${clp(-resultado)} al mes: tu ROAS de equilibrio es ${veces(eq)}. Mejora la conversión o el CPC antes de escalar.`, _tono: 'bad' };
+    return { ...r, _veredicto: `Plan rentable: después de pagar los anuncios te quedan unos ${clp(resultado)} al mes de margen (tu ROAS de equilibrio es ${veces(eq)}).`, _tono: 'ok' };
+  });
+</script>

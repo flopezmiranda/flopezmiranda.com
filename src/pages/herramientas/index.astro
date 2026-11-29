@@ -1,0 +1,108 @@
+---
+// /herramientas/: diagnóstico de madurez, calculadoras y la tabla periódica.
+import Base from '../../layouts/Base.astro';
+import { ELEMENTOS } from '../../lib/tabla';
+import { PREGUNTAS } from '../../data/diagnostico';
+import { SITE_URL, PERSON_ID } from '../../seo';
+
+const CALCULADORAS = [
+  { href: '/herramientas/calculadora-roas/', tag: 'ROAS', title: 'ROAS de equilibrio', text: 'El ROAS mínimo para no perder plata, tu ROAS objetivo y cuánto puedes pagar por cada venta.' },
+  { href: '/herramientas/calculadora-cac-ltv/', tag: 'LTV', title: 'CAC y LTV', text: 'Cuánto te cuesta un cliente, cuánto te deja y en cuántos meses recuperas la inversión.' },
+  { href: '/herramientas/calculadora-presupuesto/', tag: 'Pr', title: 'Presupuesto de anuncios', text: 'Cuánto invertir al mes y al día para llegar a tu meta de ventas, y si ese plan es rentable.' },
+  { href: '/herramientas/calculadora-test-ab/', tag: 'Ts', title: 'Tamaño de muestra A/B', text: 'Cuántos visitantes y cuántos días necesita tu test para dar un resultado confiable.' },
+];
+
+const description = 'Herramientas gratuitas de performance marketing: diagnóstico de madurez, calculadoras de ROAS, CAC y LTV, presupuesto de anuncios y tamaño de muestra para tests A/B.';
+const page = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}/herramientas/#page`,
+  url: `${SITE_URL}/herramientas/`,
+  name: 'Herramientas gratuitas de performance marketing',
+  description,
+  inLanguage: 'es-CL',
+  author: { '@id': PERSON_ID },
+  hasPart: [
+    { '@type': 'WebApplication', url: `${SITE_URL}/herramientas/diagnostico-madurez/`, name: 'Diagnóstico de madurez en performance marketing' },
+    ...CALCULADORAS.map((c) => ({ '@type': 'WebApplication', url: `${SITE_URL}${c.href}`, name: `Calculadora de ${c.title}` })),
+    { '@type': 'DefinedTermSet', '@id': `${SITE_URL}/tabla/#tabla`, url: `${SITE_URL}/tabla/` },
+  ],
+};
+---
+
+<Base
+  title="Herramientas"
+  fullTitle="Herramientas gratuitas de performance marketing · Felipe López Miranda"
+  description={description}
+  schema={[page]}
+  crumbs={[{ name: 'Herramientas', path: '/herramientas/' }]}
+>
+  <section class="section container">
+    <p class="kicker">Gratis y sin registro</p>
+    <h1>Herramientas</h1>
+    <p class="muted intro">Para pasar de la intuición a los números: un diagnóstico para saber dónde estás y calculadoras para decidir cuánto invertir y qué esperar.</p>
+
+    <a class="card diag" href="/herramientas/diagnostico-madurez/">
+      <div class="d-body">
+        <p class="kicker">Test · 3 minutos</p>
+        <h2>¿En qué nivel está tu performance marketing?</h2>
+        <p class="muted">{PREGUNTAS.length} preguntas para descubrir tu nivel de madurez, tu cuello de botella y qué conceptos dominar para subir.</p>
+        <span class="go">Hacer el diagnóstico →</span>
+      </div>
+      <div class="d-art" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((n) => <span style={`--h:${n * 20}%`}><b>{n}</b></span>)}
+      </div>
+    </a>
+
+    <h2 class="sub">Calculadoras</h2>
+    <div class="grid">
+      {CALCULADORAS.map((c) => (
+        <a class="card calc-card" href={c.href}>
+          <b class="sym" style={`--c:${ELEMENTOS.find((e) => e.simbolo === c.tag)?.capa.color}`}>{c.tag}</b>
+          <h3>{c.title}</h3>
+          <p class="muted">{c.text}</p>
+          <span class="go">Calcular →</span>
+        </a>
+      ))}
+    </div>
+
+    <a class="card tabla" href="/tabla/">
+      <img src="/tabla/og/tabla.png" alt={`Tabla periódica del performance marketing con sus ${ELEMENTOS.length} elementos.`} width="1200" height="630" loading="lazy" decoding="async" />
+      <div>
+        <p class="kicker">Recurso interactivo</p>
+        <h2>Tabla periódica del performance marketing</h2>
+        <p class="muted">{ELEMENTOS.length} conceptos con qué son, cómo se miden y el error más común. Es la base del diagnóstico y de las calculadoras.</p>
+        <span class="go">Explorar la tabla →</span>
+      </div>
+    </a>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0 12px; }
+  .intro { max-width: 60ch; font-size: 1.08rem; margin: 0 0 36px; }
+  .go { font-family: var(--head); font-weight: 600; font-size: 0.85rem; color: var(--accent); }
+  a.card:hover .go { text-decoration: underline; }
+  .diag { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; padding: 32px; overflow: hidden; }
+  .d-body { display: grid; gap: 10px; }
+  .d-body h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+  .d-body p.muted { margin: 0; max-width: 52ch; }
+  .d-art { display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 160px; }
+  .d-art span { width: 44px; height: var(--h); border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.35)); display: flex; justify-content: center; padding-top: 8px; }
+  .d-art b { font-family: var(--head); color: var(--on-accent); font-size: 0.9rem; }
+  .sub { font-size: clamp(1.35rem, 3vw, 1.75rem); margin: 56px 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .calc-card { padding: 22px; display: grid; gap: 8px; align-content: start; }
+  .calc-card h3 { font-size: 1.1rem; margin-top: 6px; }
+  .calc-card p { margin: 0; font-size: 0.92rem; }
+  .sym { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 9px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.95rem; }
+  .tabla { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 20px; }
+  .tabla img { display: block; width: 100%; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .tabla div { display: grid; gap: 10px; }
+  .tabla h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+  .tabla p.muted { margin: 0; }
+  @media (max-width: 760px) {
+    .diag, .tabla { grid-template-columns: 1fr; }
+    .diag { padding: 22px; }
+    .d-art { height: 110px; justify-content: flex-start; }
+  }
+</style>
