@@ -36,6 +36,8 @@ export function calculadora(id: string, calcular: (v: Record<string, number>) =>
     }
   };
   form.addEventListener('input', correr);
+  // Un evento en GA4 la primera vez que alguien cambia un dato
+  form.addEventListener('input', () => (window as unknown as { evento?: (n: string, d: object) => void }).evento?.('calculadora_uso', { calculadora: id }), { once: true });
   form.addEventListener('submit', (e) => e.preventDefault());
   correr();
 }

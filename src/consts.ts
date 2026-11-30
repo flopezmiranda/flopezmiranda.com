@@ -31,6 +31,8 @@ export const TOPICS = [
 // Frase principal del sitio (portada)
 export const TAGLINE = 'Marketing, Datos e IA aplicados en la vida real.';
 
-// Google Analytics 4 de la Tabla periódica (/tabla). Reemplaza 'G-XXXXXXXXXX' por tu ID de medición de GA4.
-// Mientras tenga las X, no se carga Google Analytics (los eventos solo se muestran en la consola del navegador).
-export const GA4_ID = 'G-XXXXXXXXXX';
+// Google Analytics 4 (todo el sitio). Ojo: no crees también una etiqueta de GA4 en Google Tag Manager,
+// porque cada visita se contaría dos veces.
+export const GA4_ID = 'G-BHLJB9S3ZJ';
+// Google Tag Manager (todo el sitio): para agregar otras etiquetas (Meta, LinkedIn, etc.) sin tocar el código.
+export const GTM_ID = 'GTM-M6TSGN48';

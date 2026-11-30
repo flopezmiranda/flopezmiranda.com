@@ -1,0 +1,25 @@
+---
+// Google Tag Manager + Google Analytics 4 en todas las páginas. Los IDs están en src/consts.ts.
+// window.evento(nombre, datos) envía eventos propios a GA4 (y quedan en el dataLayer para GTM).
+import { GA4_ID, GTM_ID } from '../consts';
+const ga = /^G-[A-Z0-9]+$/.test(GA4_ID) && !GA4_ID.includes('XXXX');
+const gtm = /^GTM-[A-Z0-9]+$/.test(GTM_ID);
+---
+<script is:inline define:vars={{ ga, gtm, gaId: GA4_ID, gtmId: GTM_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  if (ga) { window.gtag('js', new Date()); window.gtag('config', gaId); }
+  if (gtm) {
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+    document.head.appendChild(s);
+  }
+  window.evento = function (nombre, datos) {
+    if (ga) window.gtag('event', nombre, datos || {});
+    else console.info('[GA4]', nombre, datos);
+  };
+  window.tablaEvento = window.evento;
+</script>
+{ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}></script>}

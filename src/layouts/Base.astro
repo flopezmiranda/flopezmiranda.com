@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 type Props = SeoProps;
+import GtmNoscript from '../components/GtmNoscript.astro';
 ---
 
 <!doctype html>
@@ -12,6 +13,7 @@ type Props = SeoProps;
     <BaseHead {...Astro.props} />
   </head>
   <body>
+    <GtmNoscript />
     <Header />
     <main>
       <slot />

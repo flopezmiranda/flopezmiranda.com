@@ -206,6 +206,8 @@ const faqs = [
     const pts = r.map((k, i) => D.preguntas[i].opciones[k]?.p ?? 0);
     const puntaje = Math.round((pts.reduce((a, b) => a + b, 0) / D.max) * 100);
     const nivel = nivelDe(puntaje);
+    const ev = (window as unknown as { evento?: (n: string, d: Record<string, string | number>) => void }).evento;
+    if (animar) ev?.('diagnostico_completado', { puntaje, nivel: nivel.nombre });
 
     // Encabezado
     $('r-nombre').textContent = `Nivel ${nivel.nombre}`;
@@ -233,8 +235,10 @@ const faqs = [
     const img = $('s-img') as HTMLAnchorElement;
     img.href = `/herramientas/diagnostico-madurez/og/${puntaje}.png`;
     img.setAttribute('download', `diagnostico-performance-${puntaje}.png`);
+    (['s-li', 's-wa', 's-x', 's-img'] as const).forEach((id) => ($(id).onclick = () => ev?.('diagnostico_compartir', { canal: id.slice(2), puntaje })));
     const copy = $('s-copy');
     copy.onclick = async () => {
+      ev?.('diagnostico_compartir', { canal: 'copiar', puntaje });
       try { await navigator.clipboard.writeText(`${texto} ${url}`); copy.textContent = 'Copiado ✓'; }
       catch { copy.textContent = 'No se pudo copiar'; }
       setTimeout(() => (copy.textContent = 'Copiar enlace'), 2200);

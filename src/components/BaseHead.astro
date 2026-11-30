@@ -34,10 +34,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = forcedTitle ?? (title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`);
 const imageURL = new URL(image, Astro.site);
 const graph = { '@context': 'https://schema.org', '@graph': [website, person, ...schema, ...(crumbs ? [breadcrumbs(crumbs)] : [])] };
+import Analitica from './Analitica.astro';
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<Analitica />
 <meta name="theme-color" content="#ffffff" />
 <script is:inline>
   // Aplica el modo oscuro guardado antes de pintar la página (evita parpadeo)

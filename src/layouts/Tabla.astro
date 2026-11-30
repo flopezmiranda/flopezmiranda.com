@@ -4,11 +4,13 @@ import Head, { type Props as HeadProps } from '../components/tabla/Head.astro';
 import Barra from '../components/tabla/Barra.astro';
 import Pie from '../components/tabla/Pie.astro';
 type Props = HeadProps;
+import GtmNoscript from '../components/GtmNoscript.astro';
 ---
 <!doctype html>
 <html lang="es-CL">
   <head><Head {...Astro.props} /></head>
   <body>
+    <GtmNoscript />
     <Barra />
     <slot />
     <Pie />
