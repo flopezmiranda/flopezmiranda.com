@@ -2,6 +2,7 @@
 // Uso (con el sitio corriendo en http://localhost:4321, por ejemplo con `npm run preview`):
 //   node scripts/video-tabla.cjs [salida.mp4] [--foto]               → video cuadrado 1080×1080
 //   node scripts/video-tabla.cjs [salida.gif] --vertical [--foto]    → vertical 600×800 (GIF si la salida termina en .gif)
+//   Agrega --ancho=1875 para grabar en alta resolución (la altura se calcula proporcional: 1875×2500).
 // Requiere Playwright y ffmpeg. Toma la tabla real del sitio: si cambias los datos, vuelve a correrlo.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -15,8 +16,11 @@ const VERTICAL = process.argv.includes('--vertical');
 // Página que se graba: en cuadrado, la tabla y la ficha caben lado a lado; en vertical, la ficha va debajo
 const VW = VERTICAL ? 900 : 1320;
 const VH = VERTICAL ? 1200 : 1320;
-const OUT_W = VERTICAL ? 600 : 1080;
-const OUT_H = VERTICAL ? 800 : 1080;
+const ANCHO = +(process.argv.find((a) => a.startsWith('--ancho='))?.split('=')[1] || 0);
+const OUT_W = ANCHO || (VERTICAL ? 600 : 1080);
+const OUT_H = Math.round((OUT_W * VH) / VW);
+// Se graba directo en la resolución pedida (más nítido que agrandar después)
+const DPR = Math.max(1, OUT_W / VW);
 const FPS = 30;
 const GIF = OUT.endsWith('.gif');
 
@@ -182,7 +186,7 @@ const SETUP = (vertical) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: VW, height: VH }, colorScheme: 'light', reducedMotion: 'no-preference' });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR, colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: CSS });
   await page.evaluate(SETUP, VERTICAL);
@@ -206,7 +210,7 @@ const SETUP = (vertical) => {
     frames.push({ file, t: f.metadata.timestamp });
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: VW, maxHeight: VH, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: Math.round(VW * DPR), maxHeight: Math.round(VH * DPR), everyNthFrame: 1 });
 
   const w = (ms) => page.waitForTimeout(ms);
   const move = (sel, ms) => page.evaluate(([s, m]) => window.vc.move(s, m), [sel, ms]);
@@ -237,14 +241,17 @@ const SETUP = (vertical) => {
   const list = frames.map((f, i) => `file '${f.file}'\nduration ${((frames[i + 1]?.t ?? f.t + 1 / FPS) - f.t).toFixed(4)}`).join('\n');
   fs.writeFileSync(path.join(dir, 'lista.txt'), list + `\nfile '${frames.at(-1).file}'\n`);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'lista.txt'),
-    '-vf', `fps=${FPS},scale=${VW}:${VH}`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv444p', path.join(dir, 'base.mp4')]);
+    '-vf', `fps=${FPS},scale=${OUT_W}:${OUT_H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv444p', path.join(dir, 'base.mp4')]);
   if (GIF) {
     // GIF: 15 cuadros por segundo y paleta propia, para que pese poco y los colores de las capas se mantengan
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(dir, 'base.mp4'),
-      '-vf', `fps=15,scale=${OUT_W}:${OUT_H}:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, OUT]);
-  } else {
+      '-vf', `fps=15,scale=${OUT_W}:${OUT_H}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, OUT]);
+  }
+  {
+    // Siempre se guarda también el MP4 (colores exactos y mucho más liviano). El MP4 exige medidas pares: 1875 → 1876
+    const mp4 = GIF ? OUT.replace(/\.gif$/, '.mp4') : OUT;
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(dir, 'base.mp4'),
-      '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]);
+      '-vf', `scale=${OUT_W + (OUT_W % 2)}:${OUT_H + (OUT_H % 2)}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
   }
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`Listo: ${OUT} (${frames.length} capturas)`);
