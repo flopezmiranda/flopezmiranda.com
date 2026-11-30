@@ -1,6 +1,7 @@
-// Graba un video cuadrado (1080×1080) de la Tabla periódica con navegación simulada, para LinkedIn.
+// Graba la Tabla periódica con navegación simulada (un cursor que la recorre), para LinkedIn y otros usos.
 // Uso (con el sitio corriendo en http://localhost:4321, por ejemplo con `npm run preview`):
-//   node scripts/video-tabla.cjs [salida.mp4] [--foto]
+//   node scripts/video-tabla.cjs [salida.mp4] [--foto]               → video cuadrado 1080×1080
+//   node scripts/video-tabla.cjs [salida.gif] --vertical [--foto]    → vertical 600×800 (GIF si la salida termina en .gif)
 // Requiere Playwright y ffmpeg. Toma la tabla real del sitio: si cambias los datos, vuelve a correrlo.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -10,13 +11,36 @@ const { execFileSync } = require('node:child_process');
 const URL = process.env.TABLA_URL || 'http://localhost:4321/tabla/';
 const OUT = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'tabla-periodica.mp4';
 const FOTO = process.argv.includes('--foto');
-const VW = 1320; // ancho de la página (la tabla y la ficha caben lado a lado)
+const VERTICAL = process.argv.includes('--vertical');
+// Página que se graba: en cuadrado, la tabla y la ficha caben lado a lado; en vertical, la ficha va debajo
+const VW = VERTICAL ? 900 : 1320;
+const VH = VERTICAL ? 1200 : 1320;
+const OUT_W = VERTICAL ? 600 : 1080;
+const OUT_H = VERTICAL ? 800 : 1080;
 const FPS = 30;
+const GIF = OUT.endsWith('.gif');
 
 // Ajustes visuales solo para el video: sin menú ni pie, contenido centrado y firma abajo
-const CSS = `
+const CSS_COMUN = `
   html, body { overflow: hidden !important; scrollbar-width: none; }
   .bar, .skip, body > footer, .hint { display: none !important; }
+  .lead a { pointer-events: none; }
+  .el, .chip, .rx a, .nav a, .full { transition: transform .15s, opacity .2s, box-shadow .15s, background .15s; }
+  .el.hov { transform: translateY(-2px); box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+  .vc-firma { position: fixed; left: 0; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-top: 1px solid var(--line); font-size: 18px; color: var(--mut); background: var(--bg); z-index: 50; }
+  .vc-firma b { color: var(--ink); }
+  .vc-firma span { display: flex; gap: 7px; align-items: center; }
+  .vc-firma i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  #vc-cursor { position: fixed; left: 0; top: 0; width: 30px; height: 30px; z-index: 100; pointer-events: none; transform: translate(-100px,-100px); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  .vc-click { position: fixed; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #14171c; z-index: 99; pointer-events: none; animation: vc-click .5s ease-out forwards; }
+  @keyframes vc-click { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
+  #vc-key { position: fixed; z-index: 60; display: flex; gap: 8px; opacity: 0; transition: opacity .2s; }
+  #vc-key.on { opacity: 1; }
+  #vc-key kbd { font: 700 26px/1 system-ui, sans-serif; min-width: 54px; height: 54px; display: grid; place-items: center; border-radius: 10px; background: #14171c; color: #fff; box-shadow: 0 4px 0 #000; }
+`;
+
+// Cuadrado 1080×1080: tabla y ficha lado a lado, buscador bajo la tabla
+const CSS_CUADRADO = `
   body { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 70px; box-sizing: border-box; }
   #panel { position: static !important; align-self: stretch !important; }
   .layout > section { display: flex; flex-direction: column; }
@@ -33,25 +57,57 @@ const CSS = `
   .layout .legend { flex-wrap: nowrap; }
   .layout .chip { padding: 0 12px; }
   .layout .count { display: none; }
-  .lead a { pointer-events: none; }
-  .el, .chip, .rx a, .nav a, .full { transition: transform .15s, opacity .2s, box-shadow .15s, background .15s; }
-  .el.hov { transform: translateY(-2px); box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
-  .vc-firma { position: fixed; left: 0; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-top: 1px solid var(--line); font-size: 18px; color: var(--mut); background: var(--bg); z-index: 50; }
-  .vc-firma b { color: var(--ink); }
-  .vc-firma span { display: flex; gap: 7px; align-items: center; }
-  .vc-firma i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  #vc-cursor { position: fixed; left: 0; top: 0; width: 30px; height: 30px; z-index: 100; pointer-events: none; transform: translate(-100px,-100px); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
-  .vc-click { position: fixed; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #14171c; z-index: 99; pointer-events: none; animation: vc-click .5s ease-out forwards; }
-  @keyframes vc-click { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
-  #vc-key { position: fixed; right: 380px; bottom: 110px; z-index: 60; display: flex; gap: 8px; opacity: 0; transition: opacity .2s; }
-  #vc-key.on { opacity: 1; }
-  #vc-key kbd { font: 700 26px/1 system-ui, sans-serif; min-width: 54px; height: 54px; display: grid; place-items: center; border-radius: 10px; background: #14171c; color: #fff; box-shadow: 0 4px 0 #000; }
+  #vc-key { right: 380px; bottom: 110px; }
 `;
 
+// Vertical 600×800: título y buscador arriba, tabla a todo el ancho y ficha en dos columnas abajo
+const CSS_VERTICAL = `
+  body { padding: 30px 0 56px; box-sizing: border-box; }
+  .band { padding: 0 22px !important; }
+  #contenido > .band:first-child { padding-bottom: 14px !important; }
+  .top { flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+  h1 { max-width: none !important; font-size: 44px !important; line-height: 1.04 !important; margin: 0 !important; }
+  .lead, .count { display: none !important; }
+  .tools { max-width: none !important; flex: none !important; gap: 10px !important; }
+  input[type=search] { height: 42px !important; font-size: 15px !important; }
+  .legend { flex-wrap: nowrap !important; gap: 5px !important; }
+  .chip { font-size: 13px !important; min-height: 34px !important; padding: 0 10px !important; gap: 6px !important; }
+  .layout { gap: 14px !important; padding-top: 0 !important; }
+  .scroll { overflow: visible !important; }
+  .pt { min-width: 0 !important; grid-template-columns: 66px repeat(12, minmax(0, 1fr)) !important; grid-template-rows: auto repeat(5, auto) 14px auto !important; gap: 5px !important; }
+  .fh { font-size: 12px !important; gap: 5px !important; }
+  .pl { font-size: 11px !important; }
+  .pl b { font-size: 19px !important; }
+  #panel { position: static !important; padding: 16px 18px !important; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-content: start; }
+  #panel .tag, #panel .nav { display: none !important; }
+  .ph { margin-bottom: 4px !important; gap: 12px !important; }
+  .big { width: 74px !important; height: 80px !important; }
+  .big b { font-size: 30px !important; } .big b.l3 { font-size: 24px !important; } .big b.l4 { font-size: 20px !important; }
+  #panel h2 { font-size: 21px !important; }
+  .meta { font-size: 12px !important; }
+  dt, .dt { font-size: 12px !important; margin-top: 10px !important; }
+  dd { font-size: 14px !important; line-height: 1.4 !important; }
+  .rx a { font-size: 13px !important; min-height: 36px !important; }
+  .full { margin-top: 14px !important; min-height: 40px !important; }
+  .vc-firma { height: 56px !important; font-size: 15px !important; padding: 0 22px !important; }
+  #vc-key { right: 22px; top: 30px; }
+`;
+const CSS = CSS_COMUN + (VERTICAL ? CSS_VERTICAL : CSS_CUADRADO);
+
 // Cursor y utilidades que viven dentro de la página
-const SETUP = () => {
-  // El buscador y los filtros van debajo de la tabla (la portada queda más limpia y sin espacios vacíos)
-  document.querySelector('.layout > section').append(document.querySelector('.tools'));
+const SETUP = (vertical) => {
+  // Cuadrado: el buscador y los filtros van debajo de la tabla (sin espacios vacíos)
+  if (!vertical) document.querySelector('.layout > section').append(document.querySelector('.tools'));
+  // Vertical: la ficha se divide en dos columnas (qué es / cómo se mide / error, y con qué reacciona)
+  const columnas = (root) => {
+    if (!vertical || root.querySelector('.c1')) return;
+    const c1 = document.createElement('div'), c2 = document.createElement('div');
+    c1.className = 'c1'; c2.className = 'c2';
+    [...root.children].forEach((n) => (n.matches('.ph, dl, .tag') ? c1 : c2).append(n));
+    root.append(c1, c2);
+  };
+  document.querySelectorAll('template[id^="f-"]').forEach((t) => columnas(t.content));
+  columnas(document.getElementById('panel'));
   // La ficha siempre mide lo mismo (la más larga), así nada salta de posición al cambiar de elemento
   const panel = document.getElementById('panel');
   const inicial = [...panel.childNodes].map((n) => n.cloneNode(true));
@@ -74,7 +130,7 @@ const SETUP = () => {
   const colors = ['#45bfff', '#a98bff', '#ff7f9e', '#ffb92e', '#3fd1a6', '#ff935c'];
   f.innerHTML = `<b>Felipe López Miranda</b><span>${colors.map((x) => `<i style="background:${x}"></i>`).join('')}&nbsp; flopezmiranda.com/tabla</span>`;
   document.body.append(f);
-  const pos = { x: 760, y: 1180 };
+  const pos = vertical ? { x: 450, y: 1120 } : { x: 760, y: 1180 };
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const place = () => (c.style.transform = `translate(${pos.x - 6}px, ${pos.y - 3}px)`);
   place();
@@ -126,15 +182,15 @@ const SETUP = () => {
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: VW, height: VW }, colorScheme: 'light', reducedMotion: 'no-preference' });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH }, colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: CSS });
-  await page.evaluate(SETUP);
+  await page.evaluate(SETUP, VERTICAL);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
 
   if (FOTO) {
-    await page.screenshot({ path: OUT.replace(/\.mp4$/, '.png') });
+    await page.screenshot({ path: OUT.replace(/\.(mp4|gif)$/, '') + '.png' });
     await browser.close();
     return;
   }
@@ -150,7 +206,7 @@ const SETUP = () => {
     frames.push({ file, t: f.metadata.timestamp });
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: VW, maxHeight: VW, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: VW, maxHeight: VH, everyNthFrame: 1 });
 
   const w = (ms) => page.waitForTimeout(ms);
   const move = (sel, ms) => page.evaluate(([s, m]) => window.vc.move(s, m), [sel, ms]);
@@ -181,7 +237,15 @@ const SETUP = () => {
   const list = frames.map((f, i) => `file '${f.file}'\nduration ${((frames[i + 1]?.t ?? f.t + 1 / FPS) - f.t).toFixed(4)}`).join('\n');
   fs.writeFileSync(path.join(dir, 'lista.txt'), list + `\nfile '${frames.at(-1).file}'\n`);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'lista.txt'),
-    '-vf', `fps=${FPS},scale=1080:1080:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]);
+    '-vf', `fps=${FPS},scale=${VW}:${VH}`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv444p', path.join(dir, 'base.mp4')]);
+  if (GIF) {
+    // GIF: 15 cuadros por segundo y paleta propia, para que pese poco y los colores de las capas se mantengan
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(dir, 'base.mp4'),
+      '-vf', `fps=15,scale=${OUT_W}:${OUT_H}:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, OUT]);
+  } else {
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(dir, 'base.mp4'),
+      '-vf', `scale=${OUT_W}:${OUT_H}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]);
+  }
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`Listo: ${OUT} (${frames.length} capturas)`);
 })();
