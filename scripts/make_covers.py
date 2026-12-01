@@ -33,7 +33,7 @@ PALETTES = {
 }
 WHITE = (255, 255, 255)
 import os
-STYLE = os.environ.get('COVER_STYLE', 'malla')
+STYLE = os.environ.get('COVER_STYLE', 'pro')
 YELLOW = '#ffd60a'
 
 
@@ -231,6 +231,15 @@ LOGOS = [
     ('mercadopago', r'mercado ?pago|mercado ?libre'),
 ]
 LOGO_DIR = ROOT / 'scripts' / 'assets' / 'logos'
+# Color de cada marca: tiñe el panel de la portada y el halo del logo
+BRAND = {
+    'googleads': '#4285F4', 'google': '#4285F4', 'meta': '#0467DF', 'facebook': '#0866FF', 'instagram': '#E1306C',
+    'tiktok': '#FE2C55', 'linkedin': '#0A66C2', 'pinterest': '#E60023', 'youtube': '#FF0000', 'whatsapp': '#25D366',
+    'shopify': '#5E8E3E', 'googleanalytics': '#E37400', 'openai': '#10A37F', 'perplexity': '#1FB8CD',
+    'amazon': '#FF9900', 'spotify': '#1DB954', 'mercadopago': '#00B1EA',
+}
+# Palabras del título que se destacan en amarillo
+DESTACAR = re.compile(r'^(meta|google|tiktok|whatsapp|linkedin|youtube|instagram|facebook|shopify|pinterest|spotify|chatgpt|ia|ai|roas|cpa|ltv|cac|andromeda|ads|pmax)$', re.I)
 
 
 def detect_logos(text, limit=3):
@@ -250,22 +259,31 @@ def detect_logos(text, limit=3):
 
 
 def draw_logos(im, names):
-    """Íconos de app grandes con sombra, agrupados en la zona derecha de la portada."""
+    """Íconos de app grandes, con sombra, halo de su color y una leve inclinación."""
     n = len(names)
     if n == 1:
-        slots = [(1080, 190, 380)]
+        slots = [(1090, 180, 390, -4)]
     elif n == 2:
-        slots = [(1000, 140, 300), (1250, 390, 300)]
+        slots = [(1010, 130, 300, -6), (1255, 395, 300, 5)]
     else:
-        slots = [(1000, 120, 250), (1290, 120, 250), (1145, 405, 250)]
-    shadow = Image.new('L', (W, H), 0)
-    sd = ImageDraw.Draw(shadow)
-    for x, y, size in slots:
-        sd.rounded_rectangle((x + 8, y + 26, x + size + 8, y + size + 26), int(size * 0.23), fill=140)
-    im.paste((0, 0, 0), (0, 0), shadow.filter(ImageFilter.GaussianBlur(28)))
-    for name, (x, y, size) in zip(names, slots):
+        slots = [(1000, 105, 255, -6), (1295, 125, 255, 5), (1150, 410, 255, -3)]
+    halo = Image.new('RGB', (W, H), (0, 0, 0))
+    hm = Image.new('L', (W, H), 0)
+    for name, (x, y, size, _) in zip(names, slots):
+        c = hexrgb(BRAND.get(name, '#ffffff'))
+        ImageDraw.Draw(halo).ellipse((x - 120, y - 120, x + size + 120, y + size + 120), fill=c)
+        ImageDraw.Draw(hm).ellipse((x - 20, y - 20, x + size + 20, y + size + 20), fill=120)
+    im.paste(halo, (0, 0), hm.filter(ImageFilter.GaussianBlur(110)))
+    for name, (x, y, size, ang) in zip(names, slots):
         tile = Image.open(LOGO_DIR / f'{name}.png').convert('RGBA').resize((size, size), Image.LANCZOS)
-        im.paste(tile, (x, y), tile)
+        pad = 80
+        canvas = Image.new('RGBA', (size + pad * 2, size + pad * 2), (0, 0, 0, 0))
+        sh = Image.new('L', canvas.size, 0)
+        ImageDraw.Draw(sh).rounded_rectangle((pad + 6, pad + 24, pad + size + 6, pad + size + 24), int(size * 0.23), fill=150)
+        canvas.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(24)))
+        canvas.alpha_composite(tile, (pad, pad))
+        canvas = canvas.rotate(ang, resample=Image.BICUBIC, expand=False)
+        im.paste(canvas, (x - pad, y - pad), canvas)
 
 
 def wrap(draw, text, fnt, width):
@@ -309,7 +327,7 @@ def grano(im, fuerza=10):
     return Image.blend(im, capa, fuerza / 255)
 
 
-def fondo(category, title, estilo=None):
+def fondo(category, title, estilo=None, marca=None):
     """Fondo de la portada. Estilos: 'malla' (manchas de color), 'datos' (gráficos de fondo), 'foco' (panel de color)."""
     estilo = estilo or STYLE
     dark, mid, accent = (hexrgb(c) for c in PALETTES.get(category, PALETTES['Marketing']))
@@ -347,6 +365,8 @@ def fondo(category, title, estilo=None):
         for x, y in pts[::3]:
             d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(*hexrgb(YELLOW), 170))
         return grano(im, 8)
+    if estilo == 'pro':
+        return fondo_pro(category, title, marca)
     # foco: panel de color a la derecha con forma diagonal
     im = Image.new('RGB', (W, H), dark)
     im = blob(im, mid, (-400, 300, 900, 1400), 260, 200)
@@ -365,11 +385,52 @@ def fondo(category, title, estilo=None):
     return grano(im, 8)
 
 
+def mezcla(a, b, t):
+    return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
+
+
+def fondo_pro(category, title, marca=None):
+    """Izquierda azul noche para el título; a la derecha un panel diagonal teñido con el color de la plataforma,
+    con gráfico de crecimiento de fondo y borde amarillo."""
+    import random
+    dark, mid, accent = (hexrgb(c) for c in PALETTES.get(category, PALETTES['Marketing']))
+    k = semilla(title)
+    rnd = random.Random(k)
+    im = Image.new('RGB', (W, H), mezcla(dark, (0, 0, 0), 0.15))
+    im = blob(im, mid, (-500, 350, 800, 1400), 260, 170)
+    im = blob(im, accent, (300, -500, 1100, 250), 220, 90)
+    tinte = hexrgb(marca) if marca else accent
+    base = mezcla(accent, tinte, 0.55)
+    panel = Image.new('RGB', (W, H), mezcla(base, (0, 0, 0), 0.25))
+    panel = blob(panel, mezcla(base, (255, 255, 255), 0.15), (1050, -300, 1900, 600), 200)
+    panel = blob(panel, mezcla(mid, tinte, 0.3), (900, 450, 1700, 1250), 220)
+    dp = ImageDraw.Draw(panel, 'RGBA')
+    for gx in range(1000, W, 36):
+        for gy in range(24, H, 36):
+            dp.ellipse((gx - 1.5, gy - 1.5, gx + 1.5, gy + 1.5), fill=(255, 255, 255, 40))
+    bw, piso = 46, H - 30
+    for i, x in enumerate(range(1000, W - 30, bw + 16)):
+        h = 120 + int(520 * (i / 9) ** 1.25) + rnd.randrange(-50, 50)
+        dp.rounded_rectangle((x, piso - h, x + bw, piso), 9, fill=(255, 255, 255, 22))
+    pts, y = [], 720
+    for x in range(990, W + 1, 56):
+        y = max(90, y - rnd.randrange(-15, 80))
+        pts.append((x, y))
+    dp.line(pts, fill=(255, 255, 255, 90), width=5, joint='curve')
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(1060, 0), (W, 0), (W, H), (930, H)], fill=255)
+    im = Image.composite(panel, im, mask)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.line([(1060, -10), (930, H + 10)], fill=hexrgb(YELLOW), width=12)
+    d.line([(1100, -10), (970, H + 10)], fill=(*hexrgb(YELLOW), 90), width=3)
+    return grano(im, 7)
+
+
 def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs=None, logos_text=None):
-    im = fondo(category, title)
+    logos = detect_logos(logos_text if logos_text is not None else motif_text)
+    im = fondo(category, title, marca=BRAND.get(logos[0]) if logos else None)
 
     # Con plataformas reconocibles, sus logos; si no, la ilustración del tema
-    logos = detect_logos(logos_text if logos_text is not None else motif_text)
     if logos:
         draw_logos(im, logos)
     else:
@@ -380,7 +441,9 @@ def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs
     d = ImageDraw.Draw(im, 'RGBA')
 
     x = 90
-    d.text((x, 90), kicker, font=font('Inter-Bold.otf', 30), fill=(255, 255, 255, 220))
+    kf = font('Inter-Bold.otf', 26)
+    d.rounded_rectangle((x - 2, 84, x + d.textlength(kicker, font=kf) + 34, 128), 22, fill=(255, 255, 255, 30))
+    d.text((x + 16, 90), kicker, font=kf, fill=(255, 255, 255, 235))
     if label:
         f = font('Inter-Black.otf', 28)
         tw = d.textlength(label, font=f)
@@ -400,8 +463,13 @@ def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs
             break
     lh, sh = int(size * 1.08), 44
     y = H - 140 - len(lines) * lh - (len(sub_lines) * sh + 18 if sub_lines else 0)
+    esp = d.textlength(' ', font=f)
     for ln in lines:
-        d.text((x, y), ln, font=f, fill=WHITE)
+        cx = x
+        for w in ln.split(' '):
+            limpio = re.sub(r'[^\wáéíóúñ]', '', w, flags=re.I)
+            d.text((cx, y), w, font=f, fill=hexrgb(YELLOW) if DESTACAR.match(limpio) else WHITE)
+            cx += d.textlength(w, font=f) + esp
         y += lh
     if sub_lines:
         y += 18
