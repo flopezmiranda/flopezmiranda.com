@@ -208,6 +208,65 @@ MOTIFS = [
 ]
 
 
+# Plataformas que se reconocen en el texto de cada nota -> logo en la portada (scripts/assets/logos/)
+LOGOS = [
+    ('googleads', r'google ads|\bpmax\b|performance max|ai max|adwords'),
+    ('meta', r'\bmeta\b|andromeda|advantage\+'),
+    ('facebook', r'facebook'),
+    ('instagram', r'instagram|\breels?\b'),
+    ('tiktok', r'tiktok'),
+    ('linkedin', r'linkedin'),
+    ('pinterest', r'pinterest'),
+    ('youtube', r'youtube'),
+    ('whatsapp', r'whatsapp'),
+    ('shopify', r'shopify'),
+    ('googleanalytics', r'google analytics|\bga4\b'),
+    ('google', r'\bgoogle\b(?! ads| analytics)'),
+    ('openai', r'chatgpt|openai|\bgpt'),
+    ('perplexity', r'perplexity'),
+    ('amazon', r'amazon'),
+    ('spotify', r'spotify'),
+    ('mercadopago', r'mercado ?pago|mercado ?libre'),
+]
+LOGO_DIR = ROOT / 'scripts' / 'assets' / 'logos'
+
+
+def detect_logos(text, limit=3):
+    """Logos de las plataformas mencionadas, en el orden en que aparecen (máximo 3)."""
+    t = text.lower()
+    found = []
+    for name, pat in LOGOS:
+        m = re.search(pat, t)
+        if m:
+            found.append((m.start(), name))
+    names = [n for _, n in sorted(found)]
+    if 'googleads' in names or 'googleanalytics' in names:
+        names = [n for n in names if n != 'google']  # no repetir Google
+    if 'meta' in names:
+        names = [n for n in names if n != 'facebook']
+    return names[:limit]
+
+
+def draw_logos(im, names):
+    """Íconos de app con sombra suave, centrados en la zona derecha de la portada."""
+    size = {1: 250, 2: 200, 3: 165}[len(names)]
+    gap = 34
+    total = len(names) * size + (len(names) - 1) * gap
+    x0, cy = 1275 - total // 2, 330
+    shadow = Image.new('L', (W, H), 0)
+    sd = ImageDraw.Draw(shadow)
+    for i in range(len(names)):
+        x = x0 + i * (size + gap)
+        y = cy - size // 2 + (-24 if len(names) == 3 and i == 1 else 0)
+        sd.rounded_rectangle((x + 6, y + 18, x + size + 6, y + size + 18), int(size * 0.23), fill=110)
+    im.paste((0, 0, 0), (0, 0), shadow.filter(ImageFilter.GaussianBlur(22)))
+    for i, n in enumerate(names):
+        tile = Image.open(LOGO_DIR / f'{n}.png').convert('RGBA').resize((size, size), Image.LANCZOS)
+        x = x0 + i * (size + gap)
+        y = cy - size // 2 + (-24 if len(names) == 3 and i == 1 else 0)
+        im.paste(tile, (x, y), tile)
+
+
 def wrap(draw, text, fnt, width):
     words, lines, cur = text.split(), [], ''
     for w in words:
@@ -226,7 +285,7 @@ def no_emoji(text):
     return re.sub(r'\s+', ' ', ''.join(keep)).strip(' -–—·')
 
 
-def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs=None):
+def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs=None, logos_text=None):
     dark, mid, accent = PALETTES.get(category, PALETTES['Marketing'])
     im = Image.new('RGB', (W, H), dark)
     grad = Image.linear_gradient('L').rotate(90).resize((W, H)).filter(ImageFilter.GaussianBlur(40))
@@ -240,10 +299,15 @@ def cover(category, title, kicker, motif_text, label=None, subtitle=None, motifs
     for gy in range(0, H, 80):
         d.line([(0, gy), (W, gy)], fill=(255, 255, 255, 14), width=1)
 
-    motif = next((fn for pat, fn in (motifs or []) + MOTIFS if re.search(pat, motif_text.lower())), m_target)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    motif(ImageDraw.Draw(layer), 1040, 200)
-    im.paste(layer, (0, 0), layer)
+    # Con plataformas reconocibles, sus logos; si no, la ilustración del tema
+    logos = detect_logos(logos_text if logos_text is not None else motif_text)
+    if logos:
+        draw_logos(im, logos)
+    else:
+        motif = next((fn for pat, fn in (motifs or []) + MOTIFS if re.search(pat, motif_text.lower())), m_target)
+        layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        motif(ImageDraw.Draw(layer), 1040, 200)
+        im.paste(layer, (0, 0), layer)
     d = ImageDraw.Draw(im, 'RGBA')
 
     x = 90
@@ -298,7 +362,10 @@ def article_covers():
         label = f"EFECTO NEWSLETTER{' · #' + m['edition'] if m['edition'] else ''}" if m['series'] else None
         if re.search(r'^exclusive:\s*true', raw, re.M):
             label = 'GUÍA EXCLUSIVA'
-        im = cover(m['category'], m['title'], f"{m['category'].upper()} · {m['pubDate'][:4]}", m['title'] + ' ' + md.stem, label)
+        # Título, descripción y etiquetas (sin enlaces, para no confundir el enlace a LinkedIn con el tema)
+        head = '\n'.join(l for l in raw.split('\n---', 1)[0].splitlines() if 'http' not in l)
+        head = re.sub(r"['\"]LinkedIn['\"]", '', head)  # la etiqueta LinkedIn indica el origen, no el tema
+        im = cover(m['category'], m['title'], f"{m['category'].upper()} · {m['pubDate'][:4]}", m['title'] + ' ' + md.stem, label, logos_text=head)
         save(im, COVERS / f'{md.stem}.webp', OG / f'{md.stem}.png')
         print(md.stem)
 
