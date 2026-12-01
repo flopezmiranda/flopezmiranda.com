@@ -1,5 +1,6 @@
 ---
 title: 'Especial Performance Marketing e IA: Tips para mejorar tu rendimiento'
+seoTitle: "Performance marketing e IA: tips para mejorar tu rendimiento"
 description: 'Lo primero es lo primero. Mil disculpas por lo tarde de esta edición, lo IMPORTANTE es que aquí estamos. Nueva edición de tu newsletter favorito y hoy…'
 pubDate: 2026-02-25
 category: 'IA'

@@ -124,3 +124,10 @@ footer p{margin:0 0 6px}
 /* Tipografía homologada con el resto del sitio: Poppins en títulos y cifras, Inter en el texto */
 h1,h2,h3,h4,.fh,.pl b,.el .s,.big b,.rx b,.bar .home,.rxl strong,.mini a,.mini span,.btn,.full,.chip{font-family:'Poppins',system-ui,sans-serif}
 @media (max-width:480px){.el .n{font-size:9px;letter-spacing:-.02em}}
+
+/* "Dónde lo explico" en las páginas de cada elemento */
+.donde{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.donde a{display:grid;gap:2px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:inherit;background:var(--card)}
+.donde a:hover{border-color:var(--ink)}
+.donde small{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.donde strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600;line-height:1.35}

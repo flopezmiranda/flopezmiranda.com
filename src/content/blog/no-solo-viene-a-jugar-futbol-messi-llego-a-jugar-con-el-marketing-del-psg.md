@@ -1,5 +1,6 @@
 ---
 title: '“No sólo viene a jugar fútbol”: Messi llegó a jugar con el marketing del PSG'
+seoTitle: "Messi y el marketing del PSG: no solo vino a jugar fútbol"
 description: 'Lionel Andrés Messi Cuccittini, jugador de fútbol argentino, de 34 años y el que para muchos es el mejor jugador de la historia, fichó por los próximos…'
 pubDate: 2021-08-11
 category: 'Branding y contenido'

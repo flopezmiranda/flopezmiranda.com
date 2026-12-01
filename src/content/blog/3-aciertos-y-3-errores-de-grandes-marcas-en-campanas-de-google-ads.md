@@ -1,5 +1,6 @@
 ---
 title: '3 aciertos y 3 errores de grandes marcas en campañas de Google Ads'
+seoTitle: "3 aciertos y 3 errores de grandes marcas en Google Ads"
 description: 'Google Ads puede ser una máquina de crecimiento o un agujero negro de presupuesto -se los digo por experiencia propia-. He visto campañas brillantes…'
 pubDate: 2025-02-21
 category: 'Performance'

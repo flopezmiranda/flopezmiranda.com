@@ -10,12 +10,12 @@ const n = ELEMENTOS.length;
 const plataformas = porCapa(PLATAFORMAS);
 const propios = ELEMENTOS.filter((e) => e.concepto_propio);
 const ejemplo = ELEMENTOS.find((e) => e.simbolo === 'ROAS') ?? INICIAL;
-const description = `Cómo leer la ${TITULO}: ${CAPAS.length} capas en columnas, ${NIVELES.length} niveles de madurez en filas y la serie de plataformas abajo. Creada por Felipe López Miranda.`;
+const description = `Cómo leer la ${TITULO}: ${CAPAS.length} capas en columnas, ${NIVELES.length} niveles de madurez en filas y la serie de plataformas abajo.`;
 const url = `${SITE_URL}${BASE}/sobre-la-tabla/`;
 const lista = (xs: typeof ELEMENTOS) => xs.map((x) => x.simbolo);
 ---
 <Layout
-  title={`Sobre la tabla: cómo leer la ${TITULO}`}
+  title={`Cómo leer la ${TITULO}`}
   description={description}
   image={`${BASE}/og/tabla.png`}
   imageAlt={`${TITULO}, de Felipe López Miranda.`}

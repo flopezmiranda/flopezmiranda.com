@@ -4,15 +4,24 @@ import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { PERSON_ID, SITE_URL, faqPage } from '../seo';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../utils';
 
 type Props = CollectionEntry<'blog'>['data'] & { minutes: number; slug: string; headings: { depth: number; slug: string; text: string }[] };
-const { title, description, pubDate, updatedDate, category, tags, minutes, originalUrl, series, edition, slug, headings, exclusive, tldr, faq } = Astro.props;
+const { title, seoTitle, description, pubDate, updatedDate, category, tags, minutes, originalUrl, series, edition, slug, headings, exclusive, tldr, faq } = Astro.props;
 const cover = `/img/covers/${slug}.webp`;
 const ogImage = `/og/blog/${slug}.png`;
 // Índice solo si el artículo tiene 3 o más subtítulos
 const toc = headings.filter((h) => h.depth <= 3);
 const showToc = toc.length >= 3;
 const url = `${SITE_URL}${Astro.url.pathname}`;
+// "Sigue leyendo": los 4 escritos más parecidos (etiquetas en común y mismo tema; a igual puntaje, el más reciente)
+const relacionados = (await getPosts())
+  .filter((p) => p.id !== slug)
+  .map((p) => ({ p, puntos: p.data.tags.filter((t) => tags.includes(t)).length * 2 + (p.data.category === category ? 1 : 0) }))
+  .sort((a, b) => b.puntos - a.puntos || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 4)
+  .map((x) => x.p);
 const article = {
   '@type': 'BlogPosting',
   '@id': `${url}#article`,
@@ -36,7 +45,7 @@ const article = {
 ---
 
 <Base
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   type="article"
   image={ogImage}
@@ -97,7 +106,7 @@ const article = {
         </nav>
       )
     }
-    <div class="prose article-body"><slot /></div>
+    <div class="prose article-body"><Fragment set:html="<!--enlaces:inicio-->" /><slot /><Fragment set:html="<!--enlaces:fin-->" /></div>
     {
       faq.length > 0 && (
         <section class="faq" aria-labelledby="faq-title">
@@ -111,6 +120,12 @@ const article = {
         </section>
       )
     }
+    {relacionados.length > 0 && (
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Sigue leyendo</h2>
+        <div class="more-grid">{relacionados.map((p, i) => <PostCard post={p} index={i} />)}</div>
+      </section>
+    )}
     <aside class="author card" aria-label="Sobre el autor">
       <img src="/img/retrato.webp" alt="Felipe López Miranda" width="96" height="96" loading="lazy" />
       <div>
@@ -180,4 +195,7 @@ const article = {
   .article-body :global(hr::after) { content: '• • •'; color: var(--accent); letter-spacing: 0.6em; font-size: 1rem; }
   .article-body :global(a) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   @media (max-width: 560px) { .author { flex-direction: column; align-items: flex-start; } }
+  .more { margin: 48px 0 32px; }
+  .more h2 { font-size: 1.4rem; margin-bottom: 16px; }
+  .more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 </style>

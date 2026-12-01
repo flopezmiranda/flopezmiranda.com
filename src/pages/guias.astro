@@ -20,7 +20,7 @@ const RECURSOS = [
 ];
 const recursos = RECURSOS.map((id) => SHARES.find((p) => p.id === id)).filter((p) => p && postPath(p)) as typeof SHARES;
 
-const description = `Lo más completo de flopezmiranda.com: la Tabla periódica del performance marketing, ${guides.length} guías exclusivas sobre Meta, Google Ads e IA, y funnels y glosarios listos para usar.`;
+const description = `La Tabla periódica del performance marketing, ${guides.length} guías exclusivas sobre Meta, Google Ads e IA, y funnels y glosarios listos para usar.`;
 const page = {
   '@type': 'CollectionPage',
   '@id': `${SITE_URL}/guias/#page`,

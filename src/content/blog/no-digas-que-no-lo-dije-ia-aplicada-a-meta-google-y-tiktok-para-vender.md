@@ -1,5 +1,6 @@
 ---
 title: '¡No digas que no lo dije! IA aplicada a Meta, Google y TikTok para vender'
+seoTitle: "IA aplicada a Meta, Google y TikTok para vender más"
 description: 'Prácticamente durante todo diciembre sólo hablamos de cómo aplicar IA a todos los procesos que podemos implementar en campañas de pago. ¡Una premisa…'
 pubDate: 2026-01-16
 category: 'IA'

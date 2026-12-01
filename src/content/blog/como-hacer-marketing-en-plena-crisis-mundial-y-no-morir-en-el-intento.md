@@ -1,5 +1,6 @@
 ---
 title: 'Cómo hacer marketing en plena crisis mundial y no morir en el intento'
+seoTitle: "Cómo hacer marketing en plena crisis y no morir en el intento"
 description: 'Chile -y gran parte del mundo- entró en fase 4 de la pandemia provocada por el Covid-19 (Coronavirus de ahora en más) y en muchas partes del planeta…'
 pubDate: 2020-03-27
 category: 'Branding y contenido'

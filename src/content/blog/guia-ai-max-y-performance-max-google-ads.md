@@ -1,5 +1,6 @@
 ---
 title: 'AI Max y Performance Max: guía para Google Ads cuando la IA decide'
+seoTitle: "AI Max y Performance Max: guía de Google Ads con IA"
 description: 'Cómo funcionan AI Max y Performance Max, por qué las keywords bajaron de categoría, cuándo usar tCPA o tROAS y qué rol le queda al humano en Google Ads.'
 pubDate: 2026-11-04
 category: 'IA'

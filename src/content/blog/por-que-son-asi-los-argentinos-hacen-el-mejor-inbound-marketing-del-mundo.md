@@ -1,5 +1,6 @@
 ---
 title: '¿Por qué son así? ¿Los argentinos hacen el mejor inbound marketing del mundo?'
+seoTitle: "¿Los argentinos hacen el mejor inbound marketing del mundo?"
 description: 'Repito, ¿por qué los argentinos son así? ¿Por qué entienden tan bien el concepto de marketing de contenido? Es su esencia, su nacionalismo o…'
 pubDate: 2020-03-30
 category: 'Branding y contenido'

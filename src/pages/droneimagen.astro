@@ -18,6 +18,14 @@ const faqs = [
   { q: '¿Cómo encuentro una foto específica?', a: 'La galería tiene búsqueda inteligente con IA: puedes escribir lo que buscas con tus palabras, como "playa al atardecer" o "cerros de Valparaíso".' },
 ];
 
+// Tamaño real de cada foto (evita saltos de diseño mientras cargan)
+const TAMANOS: Record<string, [number, number]> = {
+  '/img/drone/barrio-autopista.webp': [1500, 1125],
+  '/img/drone/costanera.webp': [1500, 1125],
+  '/img/drone/parque-lagunas.webp': [1500, 1125],
+  '/img/drone/playa-cenital.webp': [1600, 1200],
+  '/img/drone/playa-olas.webp': [900, 1600],
+};
 ---
 
 <Base
@@ -68,7 +76,7 @@ const faqs = [
       {
         PHOTOS.map((p) => (
           <a class:list={['shot', p.size]} href={url('/galeria')} target="_blank" rel="noopener">
-            <img src={p.src} alt={`Fotografía aérea: ${p.alt.charAt(0).toLowerCase()}${p.alt.slice(1)}`} loading="lazy" />
+            <img src={p.src} alt={`Fotografía aérea: ${p.alt.charAt(0).toLowerCase()}${p.alt.slice(1)}`} width={TAMANOS[p.src]?.[0]} height={TAMANOS[p.src]?.[1]} loading="lazy" decoding="async" />
             {p.place && <span class="place">{p.place}</span>}
           </a>
         ))

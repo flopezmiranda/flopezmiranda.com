@@ -1,5 +1,6 @@
 ---
 title: '¿Por qué Shopify es la mejor plataforma de E-Commerce del mercado?'
+seoTitle: "¿Por qué Shopify es la mejor plataforma de e-commerce?"
 description: 'Puedo estar hasta mañana dando argumentos del porqué Shopify en la mejor plataforma de E-Commerce del mercado. Son muchos factores: Facilitan un…'
 pubDate: 2020-07-27
 category: 'Performance'

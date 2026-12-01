@@ -1,5 +1,6 @@
 ---
 title: 'Guía de Meta Andromeda: cómo entrenar al algoritmo para vender más'
+seoTitle: "Guía de Meta Andromeda: cómo entrenar al algoritmo"
 description: 'Qué es Andromeda, qué decide por ti, cómo estructurar campañas "Andromeda ready" y los errores que más caro salen. Todo lo que he aprendido, en un solo lugar.'
 pubDate: 2026-11-04
 category: 'IA'

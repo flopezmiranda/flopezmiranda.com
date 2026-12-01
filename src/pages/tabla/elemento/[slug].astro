@@ -4,6 +4,29 @@ import Layout from '../../../layouts/Tabla.astro';
 import Simbolo from '../../../components/tabla/Simbolo.astro';
 import { BASE, TITULO, ELEMENTOS, CAPAS, PLATAFORMAS, anterior, siguiente, ubicacion, etiquetaMedida, recortar, type Elemento } from '../../../lib/tabla';
 import { SITE_URL, PERSON_ID } from '../../../seo';
+import { getPosts } from '../../../utils';
+import { POST_PAGES, postTitle } from '../../../data/linkedin';
+import { menciona } from '../../../lib/enlaces.mjs';
+
+// Herramienta gratuita que calcula este concepto
+const HERRAMIENTAS: Record<string, { href: string; nombre: string }> = {
+  roas: { href: '/herramientas/calculadora-roas/', nombre: 'Calculadora de ROAS de equilibrio' },
+  cpa: { href: '/herramientas/calculadora-roas/', nombre: 'Calculadora de ROAS y CPA máximo' },
+  vc: { href: '/herramientas/calculadora-roas/', nombre: 'Calculadora de ROAS de equilibrio' },
+  pv: { href: '/herramientas/calculadora-roas/', nombre: 'Calculadora de ROAS objetivo' },
+  cac: { href: '/herramientas/calculadora-cac-ltv/', nombre: 'Calculadora de CAC y LTV' },
+  ltv: { href: '/herramientas/calculadora-cac-ltv/', nombre: 'Calculadora de CAC y LTV' },
+  pb: { href: '/herramientas/calculadora-cac-ltv/', nombre: 'Calculadora de período de recuperación' },
+  mer: { href: '/herramientas/calculadora-cac-ltv/', nombre: 'Calculadora de CAC y LTV' },
+  pr: { href: '/herramientas/calculadora-presupuesto/', nombre: 'Calculadora de presupuesto de anuncios' },
+  cpc: { href: '/herramientas/calculadora-presupuesto/', nombre: 'Calculadora de presupuesto de anuncios' },
+  cvr: { href: '/herramientas/calculadora-presupuesto/', nombre: 'Calculadora de presupuesto de anuncios' },
+  lp: { href: '/herramientas/calculadora-presupuesto/', nombre: 'Calculadora de presupuesto de anuncios' },
+  ts: { href: '/herramientas/calculadora-test-ab/', nombre: 'Calculadora de tamaño de muestra A/B' },
+  xp: { href: '/herramientas/calculadora-test-ab/', nombre: 'Calculadora de tamaño de muestra A/B' },
+  hd: { href: '/herramientas/calculadora-test-ab/', nombre: 'Calculadora de tamaño de muestra A/B' },
+  in: { href: '/herramientas/calculadora-test-ab/', nombre: 'Calculadora de tamaño de muestra A/B' },
+};
 
 export function getStaticPaths() {
   return ELEMENTOS.map((e) => ({ params: { slug: e.slug }, props: { e } }));
@@ -12,11 +35,18 @@ interface Props { e: Elemento }
 const { e } = Astro.props;
 const prev = anterior(e), next = siguiente(e);
 const url = `${SITE_URL}${e.url}`;
-const title = e.esPlataforma
-  ? `${e.nombre}: dónde rinde y error común | ${TITULO}`
-  : `${e.nombre} (${e.simbolo}): qué es y cómo se mide | ${TITULO}`;
+// Google muestra unos 60 caracteres: el nombre de la tabla se agrega completo, corto o nada, según quepa
+const base = e.esPlataforma ? `${e.nombre}: dónde rinde y error común` : `${e.nombre} (${e.simbolo}): qué es y cómo se mide`;
+const title = [`${base} | ${TITULO}`, `${base} | Tabla periódica`, base, `${e.simbolo}: qué es y cómo se mide | Tabla periódica`].find((t) => t.length <= 64) ?? base;
 const description = recortar(`${e.nombre}: ${e.que_es} ${etiquetaMedida(e)}: ${e.como_se_mide}`, 158);
 const relacionados = [...e.reacciona_con, ...e.mencionado_por];
+const herramienta = HERRAMIENTAS[e.slug];
+// Escritos y publicaciones que mencionan este concepto (los escritos largos primero)
+const escritos = (await getPosts())
+  .filter((p) => menciona(`${p.data.title} ${p.body ?? ''}`, e.slug))
+  .map((p) => ({ href: `/blog/${p.id}/`, titulo: p.data.title, tipo: 'Escrito' }));
+const publicaciones = POST_PAGES.filter((p) => menciona(p.text, e.slug)).map((p) => ({ href: `/linkedin/${p.slug}/`, titulo: postTitle(p), tipo: 'LinkedIn' }));
+const explicado = [...escritos.slice(0, 4), ...publicaciones].slice(0, 6);
 const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 
 const schema = [
@@ -91,6 +121,15 @@ const filas = [2, 3, 4, 5, 6, 8];
               ))}
             </ul>
           </section>
+          {(explicado.length > 0 || herramienta) && (
+            <section class="sec">
+              <h2>Dónde lo explico</h2>
+              <ul class="donde">
+                {herramienta && <li><a href={herramienta.href}><small>Herramienta gratuita</small><strong>{herramienta.nombre}</strong></a></li>}
+                {explicado.map((x) => <li><a href={x.href}><small>{x.tipo}</small><strong>{x.titulo}</strong></a></li>)}
+              </ul>
+            </section>
+          )}
           <div class="acts">
             <a class="btn pri" href={`${BASE}/#${e.slug}`}>Ver en la tabla interactiva</a>
             <a class="btn" href={share} target="_blank" rel="noopener">Compartir en LinkedIn ↗</a>

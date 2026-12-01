@@ -1,5 +1,6 @@
 ---
 title: 'No importa lo que creo, importa lo que sé: El usuario define las necesidades del negocio'
+seoTitle: "No importa lo que creo, importa lo que sé: el usuario manda"
 description: 'Comenzaré por lo más obvio. Constantemente estamos sacando contenidos en TOCTOC.com, pensando en el inbound y lo esencial para nuestros usuarios y en…'
 pubDate: 2019-11-26
 category: 'Datos'

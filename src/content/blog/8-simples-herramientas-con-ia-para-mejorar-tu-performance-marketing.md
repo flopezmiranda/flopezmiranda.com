@@ -1,5 +1,6 @@
 ---
 title: '8 (Simples) herramientas con IA para mejorar tu performance marketing'
+seoTitle: "8 herramientas con IA para mejorar tu performance marketing"
 description: '1. ¿Cómo armar tu COPILOTO de PAID MEDIA con Astra? 2. El dashboard de Google Ads comenzó a MORIR. 3. Así ha cambiado Google Ads; Deja de usarlo como…'
 pubDate: 2026-10-28
 category: 'IA'

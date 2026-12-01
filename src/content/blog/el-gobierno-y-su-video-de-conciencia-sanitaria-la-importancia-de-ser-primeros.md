@@ -1,5 +1,6 @@
 ---
 title: 'El Gobierno y su video de conciencia sanitaria: La importancia de ser primeros en #MarketingDigital'
+seoTitle: "El video sanitario del Gobierno y la importancia de ser primeros"
 description: 'Siendo breve, una de las 3 puntas de lanzas que se han postulado desde un principio en este espacio apela a la instantaneidad. Lo dice David Meerman…'
 pubDate: 2020-04-03
 category: 'Branding y contenido'

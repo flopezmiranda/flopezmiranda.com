@@ -1,5 +1,6 @@
 ---
 title: 'Tiempos de aprendizaje y señales: por qué tus campañas con IA necesitan paciencia'
+seoTitle: "Por qué tus campañas con IA necesitan paciencia"
 description: 'Por qué no debes tocar una campaña en sus primeros días, cuánto aprende cada plataforma y las 10 señales que más prioriza la IA publicitaria (spoiler: no es el CTR).'
 pubDate: 2026-11-04
 category: 'Datos'

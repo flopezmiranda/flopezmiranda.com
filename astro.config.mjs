@@ -68,14 +68,34 @@ for (const e of tabla.elementos) {
   lastmod.set(`/tabla/elemento/${slug}/`, tablaUpdated);
   priority.set(`/tabla/elemento/${slug}/`, 0.7);
 }
-for (const p of ['/blog/', '/linkedin/', '/sobre-mi/', '/guias/']) priority.set(p, 0.8);
+for (const p of ['/blog/', '/linkedin/', '/sobre-mi/', '/guias/', '/herramientas/']) priority.set(p, 0.8);
+for (const p of ['diagnostico-madurez', 'calculadora-roas', 'calculadora-cac-ltv', 'calculadora-presupuesto', 'calculadora-test-ab']) priority.set(`/herramientas/${p}/`, 0.7);
 for (const p of ['/privacidad/', '/cookies/', '/terminos/']) priority.set(p, 0.2);
+
+import { enlazarHtml } from './src/lib/enlaces.mjs';
 
 export default defineConfig({
   site: SITE,
   trailingSlash: 'ignore',
   integrations: [
     mdx(),
+    {
+      // Enlaces automáticos a la Tabla periódica dentro del cuerpo de cada escrito (ver src/lib/enlaces.mjs)
+      name: 'enlaces-tabla',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const base = new URL('blog/', dir);
+          if (!fs.existsSync(base)) return;
+          for (const slug of fs.readdirSync(base)) {
+            const file = new URL(`${slug}/index.html`, base);
+            if (!fs.existsSync(file)) continue;
+            const html = fs.readFileSync(file, 'utf8');
+            const nuevo = html.replace(/<!--enlaces:inicio-->([\s\S]*?)<!--enlaces:fin-->/, (_, cuerpo) => enlazarHtml(cuerpo));
+            if (nuevo !== html) fs.writeFileSync(file, nuevo);
+          }
+        },
+      },
+    },
     sitemap({
       filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/'),
       serialize: (item) => {
