@@ -1,26 +1,34 @@
 ---
 import Herramienta from '../../layouts/Herramienta.astro';
 
+const PLATAFORMAS = [
+  { nombre: 'Meta', logo: '/img/logos/meta.png' },
+  { nombre: 'Google Ads', logo: '/img/logos/googleads.png' },
+  { nombre: 'TikTok', logo: '/img/logos/tiktok.png' },
+  { nombre: 'LinkedIn', logo: '/img/logos/linkedin.png' },
+  { nombre: 'Varias', logo: null },
+];
+
 const faqs = [
   {
     q: '¿Qué es el Hoyo negro en performance marketing?',
-    a: 'Son las ventas que sí ocurren en tu negocio (por WhatsApp, por teléfono o en la tienda) pero que nunca vuelven a Meta, Google o TikTok. La plataforma no las ve, así que el algoritmo optimiza con información incompleta y tus reportes muestran menos ventas de las que realmente generan los anuncios.',
+    a: 'Son las ventas que sí ocurren en tu negocio (por WhatsApp, por teléfono o en la tienda) pero que nunca vuelven a Meta, Google Ads, TikTok o LinkedIn. La plataforma no las ve, así que el algoritmo optimiza con información incompleta y tus reportes muestran menos ventas de las que realmente generan los anuncios.',
   },
   {
-    q: '¿Por qué mi CPA real es más bajo que el que muestra Meta o Google?',
-    a: 'Porque la plataforma divide tu inversión solo por las ventas que puede medir. Si una parte de las ventas se cierra fuera de la web, la plataforma no las cuenta y el CPA reportado sale más alto que el real. Con todas las ventas atribuibles a los anuncios, el costo por venta baja.',
+    q: '¿Por qué mi costo por venta real es más bajo que el que muestra la plataforma?',
+    a: 'Porque la plataforma divide tu inversión solo por las ventas que puede medir. Si una parte de las ventas se cierra fuera de la web, no las cuenta y el costo por venta (CPA) que reporta sale más alto que el real.',
   },
   {
-    q: '¿Cómo calculo qué porcentaje de las ventas por WhatsApp viene de los anuncios?',
-    a: 'Lo ideal es preguntarle a cada cliente cómo llegó o usar enlaces de WhatsApp con un mensaje inicial distinto por campaña. Si no tienes ese dato, compara cuántas conversaciones nuevas llegan en semanas con y sin anuncios. Mientras tanto, usa un porcentaje conservador y ajústalo cuando tengas mejores datos.',
+    q: '¿Sirve si anuncio en varias plataformas a la vez?',
+    a: 'Sí. Elige "Varias", suma la inversión de todas y las ventas que reporta cada una. Ojo: las plataformas pueden contar dos veces la misma venta (una persona que vio un anuncio en Meta y luego hizo clic en Google), así que el total reportado puede estar inflado. Si tienes Google Analytics, usa las ventas que atribuye a todos tus anuncios.',
+  },
+  {
+    q: '¿Cómo sé qué parte de las ventas por WhatsApp viene de los anuncios?',
+    a: 'Lo ideal es preguntarle a cada cliente cómo llegó o usar un enlace de WhatsApp con un mensaje inicial distinto por campaña. Si no tienes ese dato, compara cuántas conversaciones nuevas llegan en semanas con y sin anuncios. Mientras tanto, usa un porcentaje conservador.',
   },
   {
     q: '¿Cómo tapo el Hoyo negro?',
-    a: 'Devolviendo esas ventas a las plataformas: subiendo conversiones offline desde tu CRM, usando la API de conversiones de Meta (también para WhatsApp) y las conversiones avanzadas o la importación de conversiones offline de Google Ads. La clave es atar cada venta al clic o a la persona original y subirla pronto, antes de que cierre la ventana de atribución.',
-  },
-  {
-    q: '¿Por qué importan las señales por semana?',
-    a: 'Porque el algoritmo necesita un mínimo de conversiones para aprender. Meta recomienda unas 50 por conjunto de anuncios a la semana para salir de la fase de aprendizaje. Si solo ve una parte de tus ventas, puede quedarse aprendiendo para siempre aunque el negocio venda bastante.',
+    a: 'Devolviendo esas ventas a las plataformas: subiendo conversiones offline desde tu CRM, usando la API de conversiones de Meta (también para WhatsApp), las conversiones avanzadas o la importación de conversiones offline de Google Ads, y las equivalentes de TikTok y LinkedIn. La clave es atar cada venta al clic o a la persona original y subirla pronto.',
   },
 ];
 ---
@@ -28,109 +36,156 @@ const faqs = [
 <Herramienta
   title="Calculadora del Hoyo negro"
   fullTitle="Calculadora del Hoyo negro: tus ventas invisibles"
-  description="Calcula cuántas de tus ventas por WhatsApp, teléfono o tienda son invisibles para Meta y Google, tu CPA y ROAS reales, y si estás apagando campañas que sí venden."
+  description="¿Cuántas ventas no ven Meta, Google Ads, TikTok o LinkedIn? Calcula tus ventas por WhatsApp, teléfono o tienda, tu costo por venta real y si estás apagando campañas que sí venden."
   path="/herramientas/calculadora-hoyo-negro/"
   kicker="Calculadora gratuita · Elemento 4 de la tabla"
-  h1="Calculadora del Hoyo negro"
-  intro="Tu campaña puede estar vendiendo más de lo que dice Meta o Google. Ingresa las ventas que ve la plataforma y las que cierras por WhatsApp, teléfono o en la tienda, y descubre cuánto de tu negocio es invisible para el algoritmo."
+  h1="¿Cuántas ventas no ve la plataforma?"
+  intro="Meta, Google Ads, TikTok y LinkedIn solo cuentan las ventas que pasan por tu web. Si alguien ve tu anuncio y compra por WhatsApp, por teléfono o en la tienda, la plataforma no se entera: cree que vendiste menos y que cada venta te costó más. Calcula cuánto de tu negocio es invisible."
   faqs={faqs}
   related={['Hn', 'Of', 'Ca', 'Cs', 'Wa', 'Fl', 'CPA', 'ROAS']}
 >
   <div class="calc">
     <form id="hoyo" class="card calc-in" autocomplete="off">
-      <h2>Lo que ve la plataforma</h2>
-      <div class="row2">
-        <div class="field">
-          <label for="inversion">Inversión del mes</label>
-          <div class="inp"><span>$</span><input id="inversion" name="inversion" type="number" inputmode="decimal" min="0" step="any" value="3000000" /></div>
-          <small>En Meta, Google o TikTok.</small>
+      <fieldset class="q">
+        <legend><b>1</b>¿Dónde anuncias?</legend>
+        <div class="plats">
+          {PLATAFORMAS.map((p, i) => (
+            <label class="plat">
+              <input type="radio" name="plat" value={i} checked={i === 0} />
+              {p.logo ? <img src={p.logo} alt="" width="36" height="36" /> : <span class="mas" aria-hidden="true">+</span>}
+              <span>{p.nombre}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><b>2</b><span>Según <span data-p>Meta</span></span></legend>
+        <div class="row2">
+          <div class="field">
+            <label for="inversion">¿Cuánto gastaste en anuncios este mes?</label>
+            <div class="inp"><span>$</span><input id="inversion" name="inversion" type="number" inputmode="decimal" min="0" step="any" value="3000000" /></div>
+          </div>
+          <div class="field">
+            <label for="plataforma">¿Cuántas ventas aparecen en <span data-p>Meta</span>?</label>
+            <div class="inp"><input id="plataforma" name="plataforma" type="number" inputmode="decimal" min="0" step="any" value="60" /></div>
+          </div>
+        </div>
+        <p class="nota" id="nota-varias" hidden>Suma la inversión y las ventas que reporta cada plataforma. Ojo: pueden contar dos veces la misma venta.</p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><b>3</b>Lo que vendiste fuera de la web este mes</legend>
+        <div class="row3">
+          <div class="field">
+            <label for="whatsapp">WhatsApp</label>
+            <div class="inp"><input id="whatsapp" name="whatsapp" type="number" inputmode="decimal" min="0" step="any" value="80" /></div>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <div class="inp"><input id="telefono" name="telefono" type="number" inputmode="decimal" min="0" step="any" value="20" /></div>
+          </div>
+          <div class="field">
+            <label for="tienda">Tienda</label>
+            <div class="inp"><input id="tienda" name="tienda" type="number" inputmode="decimal" min="0" step="any" value="15" /></div>
+          </div>
         </div>
         <div class="field">
-          <label for="plataforma">Ventas que reporta</label>
-          <div class="inp"><input id="plataforma" name="plataforma" type="number" inputmode="decimal" min="0" step="any" value="60" /></div>
-          <small>Conversiones de compra en el administrador de anuncios.</small>
+          <label for="pct">¿Cuántas de esas llegaron por los anuncios? <output id="pct-v" class="pct-v">60%</output></label>
+          <input id="pct" name="pct" type="range" min="0" max="100" step="5" value="60" class="range" />
+          <small>Si no lo sabes, usa un número conservador (40% a 60%).</small>
         </div>
-      </div>
-      <h2>Lo que pasa fuera de la web</h2>
-      <div class="row3">
-        <div class="field">
-          <label for="whatsapp">WhatsApp</label>
-          <div class="inp"><input id="whatsapp" name="whatsapp" type="number" inputmode="decimal" min="0" step="any" value="80" /></div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><b>4</b>Para saber si ganas plata</legend>
+        <div class="row2">
+          <div class="field">
+            <label for="ticket">¿Cuánto paga un cliente en promedio?</label>
+            <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="60000" /></div>
+          </div>
+          <div class="field">
+            <label for="margen">¿Qué % te queda de cada venta?</label>
+            <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" /><span>%</span></div>
+            <small>Después de pagar producto, envío y comisiones.</small>
+          </div>
         </div>
-        <div class="field">
-          <label for="telefono">Teléfono</label>
-          <div class="inp"><input id="telefono" name="telefono" type="number" inputmode="decimal" min="0" step="any" value="20" /></div>
-        </div>
-        <div class="field">
-          <label for="tienda">Tienda</label>
-          <div class="inp"><input id="tienda" name="tienda" type="number" inputmode="decimal" min="0" step="any" value="15" /></div>
-        </div>
-      </div>
-      <div class="field">
-        <label for="pct">¿Qué parte de esas ventas llegó por los anuncios? <output id="pct-v" class="pct-v">60%</output></label>
-        <input id="pct" name="pct" type="range" min="0" max="100" step="5" value="60" class="range" />
-        <small>Si no lo sabes, usa un número conservador. Abajo te explico cómo medirlo.</small>
-      </div>
-      <h2>Tu negocio</h2>
-      <div class="row2">
-        <div class="field">
-          <label for="ticket">Ticket promedio</label>
-          <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="60000" /></div>
-        </div>
-        <div class="field">
-          <label for="margen">Margen de contribución</label>
-          <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" /><span>%</span></div>
-        </div>
-      </div>
+      </fieldset>
     </form>
 
     <div class="card calc-out" data-for="hoyo" aria-live="polite">
-      <h2>Resultado</h2>
-      <div class="big"><span>De tus ventas por anuncios, son invisibles</span><output data-out="invisible">—</output></div>
+      <p class="titular">Tus anuncios vendieron <strong data-out="reales">—</strong>, no <strong data-out="vistas">—</strong>.</p>
+      <p class="sub"><span data-sub>Meta no ve</span> <strong data-out="invis">—</strong> ventas: el <strong data-out="share">—</strong> de lo que venden tus anuncios.</p>
       <div class="hn-bar" aria-hidden="true">
         <span class="vis" id="b-vis"></span><span class="wa" id="b-wa"></span><span class="tel" id="b-tel"></span><span class="ti" id="b-ti"></span>
       </div>
-      <p class="hn-leg"><i class="vis"></i>Plataforma <i class="wa"></i>WhatsApp <i class="tel"></i>Teléfono <i class="ti"></i>Tienda</p>
-      <dl class="stats">
-        <div><dt>CPA que reporta</dt><dd data-out="cparep">—</dd></div>
-        <div><dt>CPA real</dt><dd data-out="cpareal">—</dd></div>
-        <div><dt>ROAS que reporta</dt><dd data-out="roasrep">—</dd></div>
-        <div><dt>ROAS real</dt><dd data-out="roasreal">—</dd></div>
-        <div><dt>Ventas invisibles</dt><dd data-out="invis">—</dd></div>
-        <div><dt>Señales por semana</dt><dd data-out="senales">—</dd></div>
-      </dl>
+      <p class="hn-leg"><i class="vis"></i><span data-leg>Meta</span> <i class="wa"></i>WhatsApp <i class="tel"></i>Teléfono <i class="ti"></i>Tienda</p>
+
+      <table class="vs">
+        <thead><tr><th></th><th>Según <span data-p>Meta</span></th><th>La realidad</th></tr></thead>
+        <tbody>
+          <tr><th>Ventas</th><td data-out="vistas">—</td><td data-out="reales">—</td></tr>
+          <tr><th>Costo por venta</th><td data-out="cparep">—</td><td data-out="cpareal">—</td></tr>
+          <tr><th>¿Gana plata?</th><td data-out="ganarep">—</td><td data-out="ganareal">—</td></tr>
+        </tbody>
+      </table>
+
       <p class="verdict" data-out="_veredicto" hidden></p>
+
+      <details class="tec">
+        <summary>Ver detalle técnico</summary>
+        <dl class="stats">
+          <div><dt>ROAS que reporta</dt><dd data-out="roasrep">—</dd></div>
+          <div><dt>ROAS real</dt><dd data-out="roasreal">—</dd></div>
+          <div><dt>ROAS para no perder plata</dt><dd data-out="eq">—</dd></div>
+          <div><dt>Señales por semana para el algoritmo</dt><dd data-out="senales">—</dd></div>
+        </dl>
+        <p class="tec-t" data-out="aprendizaje"></p>
+      </details>
     </div>
   </div>
 
   <Fragment slot="explica">
+    <h2>Un ejemplo en simple</h2>
+    <p>Una marca gasta $3.000.000 al mes en Meta y Meta dice que hubo 60 ventas: cada venta le costó $50.000. Con lo que gana por venta, eso significa perder plata, así que la apagaría.</p>
+    <p>Pero además vendió 80 por WhatsApp, 20 por teléfono y 15 en la tienda, y más de la mitad llegó por los anuncios: 69 ventas que Meta no vio. En realidad sus anuncios vendieron 129 y cada venta le costó $23.256. <strong>La campaña sí ganaba plata.</strong></p>
     <h2>Cómo se calcula</h2>
-    <p>Primero se estiman las <strong>ventas invisibles</strong>: las que cierras por WhatsApp, teléfono o en la tienda y que llegaron por los anuncios.</p>
-    <p><strong>Ventas invisibles = (WhatsApp + teléfono + tienda) × % que llegó por anuncios</strong></p>
+    <p><strong>Ventas invisibles = (WhatsApp + teléfono + tienda) × % que llegó por los anuncios</strong></p>
     <p><strong>Ventas reales = ventas que reporta la plataforma + ventas invisibles</strong></p>
-    <p>Con eso se comparan los dos mundos: el <strong>CPA reportado</strong> (inversión ÷ ventas que ve la plataforma) frente al <strong>CPA real</strong> (inversión ÷ ventas reales), y lo mismo con el ROAS. Las señales por semana dividen las ventas del mes por 4,3 y se comparan con las 50 que Meta recomienda para salir de la fase de aprendizaje.</p>
-    <h2>Ejemplo</h2>
-    <p>Una marca invierte $3.000.000 al mes y Meta reporta 60 ventas: un CPA de $50.000 y un ROAS de 1,2x. Con 45% de margen su ROAS de equilibrio es 2,2x, así que según la plataforma pierde plata.</p>
-    <p>Pero además cierra 80 ventas por WhatsApp, 20 por teléfono y 15 en la tienda, y el 60% llegó por los anuncios: 69 ventas invisibles. Sus ventas reales son 129, su CPA real es $23.256 y su ROAS real es 2,6x. <strong>La campaña sí gana plata.</strong> Más de la mitad de lo que vende es invisible para el algoritmo, que además aprende con solo 14 señales por semana en vez de 30.</p>
+    <p>El costo por venta (<a href="/tabla/elemento/cpa/">CPA</a>) es la inversión dividida por las ventas. Para saber si ganas plata se compara el retorno (<a href="/tabla/elemento/roas/">ROAS</a>: ventas en pesos ÷ inversión) con el mínimo para no perder: 1 ÷ tu margen. Las señales por semana son las ventas del mes divididas por 4,3; Meta recomienda unas 50 por semana para que el algoritmo salga de la fase de aprendizaje.</p>
     <h2>Cómo tapar el Hoyo negro</h2>
     <ol>
       <li><strong>Mide el origen.</strong> Usa un enlace de WhatsApp con un mensaje inicial distinto por campaña y pregunta "¿cómo nos conociste?" al cerrar cada venta.</li>
-      <li><strong>Devuelve las ventas.</strong> Sube las <a href="/tabla/elemento/of/">conversiones offline</a> desde tu CRM a Meta y Google, atadas al clic o a la persona original.</li>
-      <li><strong>Conecta el servidor.</strong> Con la <a href="/tabla/elemento/ca/">API de conversiones</a> de Meta (también para WhatsApp) y las conversiones avanzadas de Google, las ventas llegan aunque no pasen por la web.</li>
+      <li><strong>Devuelve las ventas.</strong> Sube las <a href="/tabla/elemento/of/">conversiones offline</a> desde tu CRM a Meta, Google Ads, TikTok o LinkedIn, atadas al clic o a la persona original.</li>
+      <li><strong>Conecta el servidor.</strong> Con la <a href="/tabla/elemento/ca/">API de conversiones</a> de Meta (también para WhatsApp) y las conversiones avanzadas de Google Ads, las ventas llegan aunque no pasen por la web.</li>
       <li><strong>Hazlo rápido.</strong> Sube las ventas en días, no en meses: si la ventana de atribución ya cerró, la venta ya no le enseña nada al algoritmo.</li>
     </ol>
-    <p>Para ver si tu campaña es rentable con las ventas reales, usa también la <a href="/herramientas/calculadora-roas/">calculadora de ROAS de equilibrio</a>.</p>
+    <p>Para ver cuánto puedes pagar por cada venta, usa también la <a href="/herramientas/calculadora-roas/">calculadora de ROAS de equilibrio</a>.</p>
   </Fragment>
 </Herramienta>
 
+<script define:vars={{ nombres: PLATAFORMAS.map((p) => p.nombre) }}>
+  window.__hnPlats = nombres;
+</script>
+
 <script>
   import { calculadora, clp, ent, pct, veces, num } from '../../scripts/calc';
+  const nombres: string[] = (window as unknown as { __hnPlats: string[] }).__hnPlats;
   const rango = document.getElementById('pct') as HTMLInputElement;
   const rangoV = document.getElementById('pct-v')!;
+  const nota = document.getElementById('nota-varias')!;
   const ancho = (id: string, v: number) => ((document.getElementById(id) as HTMLElement).style.width = `${Math.max(0, v) * 100}%`);
 
-  calculadora('hoyo', ({ inversion, plataforma, whatsapp, telefono, tienda, pct: p, ticket, margen }) => {
+  calculadora('hoyo', ({ plat, inversion, plataforma, whatsapp, telefono, tienda, pct: p, ticket, margen }) => {
+    // Nombre de la plataforma en todos los textos
+    const varias = plat === nombres.length - 1;
+    const nombre = varias ? 'tus plataformas' : nombres[plat] ?? 'Meta';
+    document.querySelectorAll('[data-p]').forEach((el) => (el.textContent = nombre));
+    document.querySelectorAll('[data-sub]').forEach((el) => (el.textContent = varias ? 'Tus plataformas no ven' : `${nombre} no ve`));
+    document.querySelectorAll('[data-leg]').forEach((el) => (el.textContent = varias ? 'Plataformas' : nombre));
+    nota.hidden = !varias;
     rangoV.textContent = `${rango.value}%`;
+
     const f = (p || 0) / 100;
     const wa = (whatsapp || 0) * f, tel = (telefono || 0) * f, ti = (tienda || 0) * f;
     const invis = wa + tel + ti;
@@ -145,36 +200,62 @@ const faqs = [
     const roasRep = (vis * ticket) / inversion;
     const roasReal = (reales * ticket) / inversion;
     const eq = margen > 0 ? 1 / (margen / 100) : NaN;
+    const gana = (r: number) => (!Number.isFinite(r) || !Number.isFinite(eq) ? '—' : r >= eq ? '✓ Gana' : '✗ Pierde');
     const semVis = vis / 4.3, semReal = reales / 4.3;
     const r = {
-      invisible: pct(share),
+      reales: ent(Math.round(reales)),
+      vistas: ent(Math.round(vis)),
+      invis: ent(Math.round(invis)),
+      share: pct(share),
       cparep: vis > 0 ? clp(inversion / vis) : '—',
       cpareal: reales > 0 ? clp(inversion / reales) : '—',
+      ganarep: gana(roasRep),
+      ganareal: gana(roasReal),
       roasrep: veces(roasRep),
       roasreal: veces(roasReal),
-      invis: ent(Math.round(invis)),
+      eq: veces(eq),
       senales: `${num(semVis)} → ${num(semReal)}`,
+      aprendizaje:
+        semVis < 50 && semReal >= 50
+          ? 'El algoritmo necesita unas 50 ventas por semana para aprender bien. Con lo que ve hoy no llega; con todas tus ventas, sí.'
+          : semReal < 50
+            ? 'El algoritmo necesita unas 50 ventas por semana para aprender bien. Aun con todas tus ventas no llegas: conviene juntar campañas.'
+            : 'El algoritmo ve suficientes ventas por semana para aprender.',
     };
     if (!(reales > 0) || !(inversion > 0)) return r;
-    const aprendizaje = semVis < 50 && semReal >= 50
-      ? ' Además, el algoritmo no sale de la fase de aprendizaje solo porque no ve todas las ventas.'
-      : semReal < 50 ? ' Aun con todas las ventas, tienes menos de 50 señales por semana: conviene consolidar campañas.' : '';
-    if (!Number.isFinite(eq)) return { ...r, _veredicto: `El ${pct(share)} de tus ventas por anuncios no lo ve la plataforma.${aprendizaje}`, _tono: 'warn' };
+    if (!Number.isFinite(eq)) return { ...r, _veredicto: 'Tus anuncios venden más de lo que muestran los reportes.', _tono: 'warn' };
     if (roasRep < eq && roasReal >= eq)
-      return { ...r, _veredicto: `La plataforma dice que pierdes plata (ROAS ${veces(roasRep)}, bajo tu equilibrio de ${veces(eq)}), pero con todas las ventas ganas (${veces(roasReal)}). Estarías apagando una campaña que sí vende.${aprendizaje}`, _tono: 'bad' };
+      return { ...r, _veredicto: `Estarías apagando una campaña que sí vende. Según ${nombre} pierdes plata, pero con todas tus ventas ganas.`, _tono: 'bad' };
     if (roasReal < eq)
-      return { ...r, _veredicto: `Incluso contando las ventas invisibles, el ROAS real (${veces(roasReal)}) no llega a tu equilibrio de ${veces(eq)}. Revisa el costo por venta antes de escalar.${aprendizaje}`, _tono: 'warn' };
+      return { ...r, _veredicto: 'Incluso contando las ventas invisibles, hoy pierdes plata. Antes de invertir más, baja el costo por venta.', _tono: 'warn' };
     if (share >= 0.25)
-      return { ...r, _veredicto: `Ganas plata, pero el algoritmo aprende con solo el ${pct(1 - share)} de tus ventas. Si se las devuelves, puede encontrar más compradores como esos.${aprendizaje}`, _tono: 'warn' };
-    return { ...r, _veredicto: `Tu Hoyo negro es pequeño: la plataforma ve casi todas tus ventas y la campaña es rentable.${aprendizaje}`, _tono: 'ok' };
+      return { ...r, _veredicto: `Ganas plata, pero el algoritmo aprende con solo el ${pct(1 - share)} de tus ventas. Si se las devuelves, puede encontrar más clientes como esos.`, _tono: 'warn' };
+    return { ...r, _veredicto: 'Tu Hoyo negro es pequeño: casi todas tus ventas son visibles y la campaña gana plata.', _tono: 'ok' };
   });
 </script>
 
 <style>
+  .q { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; }
+  .q legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font-family: var(--head); font-weight: 700; font-size: 1.02rem; }
+  .q legend b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; }
+  .plats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .plat { position: relative; display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; font-size: 0.8rem; font-weight: 600; text-align: center; line-height: 1.2; transition: border-color 0.15s, background 0.15s; }
+  .plat input { position: absolute; opacity: 0; pointer-events: none; }
+  .plat img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+  .mas { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--card-2); font-size: 1.4rem; font-weight: 700; color: var(--muted); }
+  .plat:hover { border-color: var(--accent); }
+  .plat:has(input:checked) { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.09); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .plat:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.3); }
+  .nota { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); font-size: 0.85rem; }
   .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .row3 > * { min-width: 0; }
   .range { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
   .pct-v { float: right; font-family: var(--head); font-weight: 700; color: var(--accent); }
+
+  .titular { margin: 0; font-family: var(--head); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.25; }
+  .titular strong { color: #00b3ff; font-weight: 800; }
+  :root[data-theme='dark'] .titular strong { color: var(--accent); }
+  .sub { margin: -6px 0 0; opacity: 0.9; }
   .hn-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
   .hn-bar span { display: block; height: 100%; transition: width 0.3s; }
   .vis { background: #00b3ff; }
@@ -183,5 +264,27 @@ const faqs = [
   .ti { background: #ff7a59; }
   .hn-leg { margin: -8px 0 0; font-size: 0.78rem; opacity: 0.85; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
   .hn-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
-  @media (max-width: 420px) { .row3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .stats { grid-template-columns: 1fr 1fr; } }
+  .vs { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .vs th, .vs td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  :root[data-theme='dark'] .vs th, :root[data-theme='dark'] .vs td { border-bottom-color: var(--line); }
+  .vs thead th { font-size: 0.78rem; font-weight: 600; opacity: 0.75; }
+  .vs tbody th { font-weight: 500; font-size: 0.88rem; opacity: 0.85; }
+  .vs td { font-family: var(--head); font-weight: 700; font-size: 1.05rem; }
+  .vs td:last-child { color: #00b3ff; }
+  :root[data-theme='dark'] .vs td:last-child { color: var(--accent); }
+  .verdict { font-weight: 600; font-size: 1rem !important; }
+  .tec summary { cursor: pointer; font-size: 0.85rem; opacity: 0.8; }
+  .tec .stats { margin-top: 12px; }
+  .tec-t { margin: 12px 0 0; font-size: 0.85rem; opacity: 0.85; }
+  @media (max-width: 520px) {
+    .plats { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .plat { padding: 8px 2px; font-size: 0.68rem; }
+    .plat img, .mas { width: 30px; height: 30px; }
+  }
+  @media (max-width: 420px) {
+    .row3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .vs th, .vs td { padding: 8px 4px; }
+    .vs td { font-size: 0.95rem; }
+  }
 </style>

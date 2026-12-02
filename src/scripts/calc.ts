@@ -20,13 +20,13 @@ export function calculadora(id: string, calcular: (v: Record<string, number>) =>
   const correr = () => {
     const v: Record<string, number> = {};
     for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-      if (el.name) v[el.name] = parseFloat(String(el.value).replace(',', '.'));
+      if (!el.name || ((el.type === 'radio' || el.type === 'checkbox') && !el.checked)) continue;
+      v[el.name] = parseFloat(String(el.value).replace(',', '.'));
     }
     const r = calcular(v);
     for (const [k, texto] of Object.entries(r)) {
       if (k.startsWith('_')) continue;
-      const out = salida.querySelector(`[data-out="${k}"]`);
-      if (out) out.textContent = texto ?? '—';
+      salida.querySelectorAll(`[data-out="${k}"]`).forEach((out) => (out.textContent = texto ?? '—'));
     }
     const ver = salida.querySelector('[data-out="_veredicto"]') as HTMLElement | null;
     if (ver) {
