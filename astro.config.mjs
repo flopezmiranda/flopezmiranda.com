@@ -50,9 +50,21 @@ const latestPost = latest(posts.map((p) => p.date));
 const latestArticle = latest(articles.map((a) => a.date));
 lastmod.set('/linkedin/', latestPost);
 lastmod.set('/blog/', latestArticle);
-lastmod.set('/', latest([latestPost, latestArticle, PAGES_UPDATED]));
+
 priority.set('/', 1.0);
 
+// --- Páginas fijas (herramientas, guías, sobre mí…): la fecha del último cambio de su archivo en GitHub ---
+const fechaGit = (path) => {
+  const base = `src/pages${path.replace(/\/$/, '')}`;
+  const archivo = [`${base}.astro`, `${base}/index.astro`].find((f) => fs.existsSync(f));
+  if (!archivo) return undefined;
+  try {
+    return execSync(`git log -1 --format=%cs -- "${archivo}"`).toString().trim() || undefined;
+  } catch {
+    return undefined;
+  }
+};
+lastmod.set('/', latest([latestPost, latestArticle, fechaGit('/'), PAGES_UPDATED]));
 // --- Tabla periódica: la fecha es la del último cambio del archivo de datos en GitHub ---
 let tablaUpdated = PAGES_UPDATED;
 try {
@@ -100,7 +112,7 @@ export default defineConfig({
       filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/'),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
-        const date = lastmod.get(path) ?? PAGES_UPDATED;
+        const date = lastmod.get(path) ?? fechaGit(path) ?? PAGES_UPDATED;
         return { ...item, lastmod: new Date(date).toISOString(), priority: priority.get(path) ?? 0.6 };
       },
     }),
