@@ -1,0 +1,187 @@
+---
+import Herramienta from '../../layouts/Herramienta.astro';
+
+const faqs = [
+  {
+    q: '¿Qué es el Hoyo negro en performance marketing?',
+    a: 'Son las ventas que sí ocurren en tu negocio (por WhatsApp, por teléfono o en la tienda) pero que nunca vuelven a Meta, Google o TikTok. La plataforma no las ve, así que el algoritmo optimiza con información incompleta y tus reportes muestran menos ventas de las que realmente generan los anuncios.',
+  },
+  {
+    q: '¿Por qué mi CPA real es más bajo que el que muestra Meta o Google?',
+    a: 'Porque la plataforma divide tu inversión solo por las ventas que puede medir. Si una parte de las ventas se cierra fuera de la web, la plataforma no las cuenta y el CPA reportado sale más alto que el real. Con todas las ventas atribuibles a los anuncios, el costo por venta baja.',
+  },
+  {
+    q: '¿Cómo calculo qué porcentaje de las ventas por WhatsApp viene de los anuncios?',
+    a: 'Lo ideal es preguntarle a cada cliente cómo llegó o usar enlaces de WhatsApp con un mensaje inicial distinto por campaña. Si no tienes ese dato, compara cuántas conversaciones nuevas llegan en semanas con y sin anuncios. Mientras tanto, usa un porcentaje conservador y ajústalo cuando tengas mejores datos.',
+  },
+  {
+    q: '¿Cómo tapo el Hoyo negro?',
+    a: 'Devolviendo esas ventas a las plataformas: subiendo conversiones offline desde tu CRM, usando la API de conversiones de Meta (también para WhatsApp) y las conversiones avanzadas o la importación de conversiones offline de Google Ads. La clave es atar cada venta al clic o a la persona original y subirla pronto, antes de que cierre la ventana de atribución.',
+  },
+  {
+    q: '¿Por qué importan las señales por semana?',
+    a: 'Porque el algoritmo necesita un mínimo de conversiones para aprender. Meta recomienda unas 50 por conjunto de anuncios a la semana para salir de la fase de aprendizaje. Si solo ve una parte de tus ventas, puede quedarse aprendiendo para siempre aunque el negocio venda bastante.',
+  },
+];
+---
+
+<Herramienta
+  title="Calculadora del Hoyo negro"
+  fullTitle="Calculadora del Hoyo negro: tus ventas invisibles"
+  description="Calcula cuántas de tus ventas por WhatsApp, teléfono o tienda son invisibles para Meta y Google, tu CPA y ROAS reales, y si estás apagando campañas que sí venden."
+  path="/herramientas/calculadora-hoyo-negro/"
+  kicker="Calculadora gratuita · Elemento 4 de la tabla"
+  h1="Calculadora del Hoyo negro"
+  intro="Tu campaña puede estar vendiendo más de lo que dice Meta o Google. Ingresa las ventas que ve la plataforma y las que cierras por WhatsApp, teléfono o en la tienda, y descubre cuánto de tu negocio es invisible para el algoritmo."
+  faqs={faqs}
+  related={['Hn', 'Of', 'Ca', 'Cs', 'Wa', 'Fl', 'CPA', 'ROAS']}
+>
+  <div class="calc">
+    <form id="hoyo" class="card calc-in" autocomplete="off">
+      <h2>Lo que ve la plataforma</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="inversion">Inversión del mes</label>
+          <div class="inp"><span>$</span><input id="inversion" name="inversion" type="number" inputmode="decimal" min="0" step="any" value="3000000" /></div>
+          <small>En Meta, Google o TikTok.</small>
+        </div>
+        <div class="field">
+          <label for="plataforma">Ventas que reporta</label>
+          <div class="inp"><input id="plataforma" name="plataforma" type="number" inputmode="decimal" min="0" step="any" value="60" /></div>
+          <small>Conversiones de compra en el administrador de anuncios.</small>
+        </div>
+      </div>
+      <h2>Lo que pasa fuera de la web</h2>
+      <div class="row3">
+        <div class="field">
+          <label for="whatsapp">WhatsApp</label>
+          <div class="inp"><input id="whatsapp" name="whatsapp" type="number" inputmode="decimal" min="0" step="any" value="80" /></div>
+        </div>
+        <div class="field">
+          <label for="telefono">Teléfono</label>
+          <div class="inp"><input id="telefono" name="telefono" type="number" inputmode="decimal" min="0" step="any" value="20" /></div>
+        </div>
+        <div class="field">
+          <label for="tienda">Tienda</label>
+          <div class="inp"><input id="tienda" name="tienda" type="number" inputmode="decimal" min="0" step="any" value="15" /></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pct">¿Qué parte de esas ventas llegó por los anuncios? <output id="pct-v" class="pct-v">60%</output></label>
+        <input id="pct" name="pct" type="range" min="0" max="100" step="5" value="60" class="range" />
+        <small>Si no lo sabes, usa un número conservador. Abajo te explico cómo medirlo.</small>
+      </div>
+      <h2>Tu negocio</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="ticket">Ticket promedio</label>
+          <div class="inp"><span>$</span><input id="ticket" name="ticket" type="number" inputmode="decimal" min="0" step="any" value="60000" /></div>
+        </div>
+        <div class="field">
+          <label for="margen">Margen de contribución</label>
+          <div class="inp"><input id="margen" name="margen" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" /><span>%</span></div>
+        </div>
+      </div>
+    </form>
+
+    <div class="card calc-out" data-for="hoyo" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="big"><span>De tus ventas por anuncios, son invisibles</span><output data-out="invisible">—</output></div>
+      <div class="hn-bar" aria-hidden="true">
+        <span class="vis" id="b-vis"></span><span class="wa" id="b-wa"></span><span class="tel" id="b-tel"></span><span class="ti" id="b-ti"></span>
+      </div>
+      <p class="hn-leg"><i class="vis"></i>Plataforma <i class="wa"></i>WhatsApp <i class="tel"></i>Teléfono <i class="ti"></i>Tienda</p>
+      <dl class="stats">
+        <div><dt>CPA que reporta</dt><dd data-out="cparep">—</dd></div>
+        <div><dt>CPA real</dt><dd data-out="cpareal">—</dd></div>
+        <div><dt>ROAS que reporta</dt><dd data-out="roasrep">—</dd></div>
+        <div><dt>ROAS real</dt><dd data-out="roasreal">—</dd></div>
+        <div><dt>Ventas invisibles</dt><dd data-out="invis">—</dd></div>
+        <div><dt>Señales por semana</dt><dd data-out="senales">—</dd></div>
+      </dl>
+      <p class="verdict" data-out="_veredicto" hidden></p>
+    </div>
+  </div>
+
+  <Fragment slot="explica">
+    <h2>Cómo se calcula</h2>
+    <p>Primero se estiman las <strong>ventas invisibles</strong>: las que cierras por WhatsApp, teléfono o en la tienda y que llegaron por los anuncios.</p>
+    <p><strong>Ventas invisibles = (WhatsApp + teléfono + tienda) × % que llegó por anuncios</strong></p>
+    <p><strong>Ventas reales = ventas que reporta la plataforma + ventas invisibles</strong></p>
+    <p>Con eso se comparan los dos mundos: el <strong>CPA reportado</strong> (inversión ÷ ventas que ve la plataforma) frente al <strong>CPA real</strong> (inversión ÷ ventas reales), y lo mismo con el ROAS. Las señales por semana dividen las ventas del mes por 4,3 y se comparan con las 50 que Meta recomienda para salir de la fase de aprendizaje.</p>
+    <h2>Ejemplo</h2>
+    <p>Una marca invierte $3.000.000 al mes y Meta reporta 60 ventas: un CPA de $50.000 y un ROAS de 1,2x. Con 45% de margen su ROAS de equilibrio es 2,2x, así que según la plataforma pierde plata.</p>
+    <p>Pero además cierra 80 ventas por WhatsApp, 20 por teléfono y 15 en la tienda, y el 60% llegó por los anuncios: 69 ventas invisibles. Sus ventas reales son 129, su CPA real es $23.256 y su ROAS real es 2,6x. <strong>La campaña sí gana plata.</strong> Más de la mitad de lo que vende es invisible para el algoritmo, que además aprende con solo 14 señales por semana en vez de 30.</p>
+    <h2>Cómo tapar el Hoyo negro</h2>
+    <ol>
+      <li><strong>Mide el origen.</strong> Usa un enlace de WhatsApp con un mensaje inicial distinto por campaña y pregunta "¿cómo nos conociste?" al cerrar cada venta.</li>
+      <li><strong>Devuelve las ventas.</strong> Sube las <a href="/tabla/elemento/of/">conversiones offline</a> desde tu CRM a Meta y Google, atadas al clic o a la persona original.</li>
+      <li><strong>Conecta el servidor.</strong> Con la <a href="/tabla/elemento/ca/">API de conversiones</a> de Meta (también para WhatsApp) y las conversiones avanzadas de Google, las ventas llegan aunque no pasen por la web.</li>
+      <li><strong>Hazlo rápido.</strong> Sube las ventas en días, no en meses: si la ventana de atribución ya cerró, la venta ya no le enseña nada al algoritmo.</li>
+    </ol>
+    <p>Para ver si tu campaña es rentable con las ventas reales, usa también la <a href="/herramientas/calculadora-roas/">calculadora de ROAS de equilibrio</a>.</p>
+  </Fragment>
+</Herramienta>
+
+<script>
+  import { calculadora, clp, ent, pct, veces, num } from '../../scripts/calc';
+  const rango = document.getElementById('pct') as HTMLInputElement;
+  const rangoV = document.getElementById('pct-v')!;
+  const ancho = (id: string, v: number) => ((document.getElementById(id) as HTMLElement).style.width = `${Math.max(0, v) * 100}%`);
+
+  calculadora('hoyo', ({ inversion, plataforma, whatsapp, telefono, tienda, pct: p, ticket, margen }) => {
+    rangoV.textContent = `${rango.value}%`;
+    const f = (p || 0) / 100;
+    const wa = (whatsapp || 0) * f, tel = (telefono || 0) * f, ti = (tienda || 0) * f;
+    const invis = wa + tel + ti;
+    const vis = plataforma || 0;
+    const reales = vis + invis;
+    const share = reales > 0 ? invis / reales : 0;
+    ancho('b-vis', reales ? vis / reales : 0);
+    ancho('b-wa', reales ? wa / reales : 0);
+    ancho('b-tel', reales ? tel / reales : 0);
+    ancho('b-ti', reales ? ti / reales : 0);
+
+    const roasRep = (vis * ticket) / inversion;
+    const roasReal = (reales * ticket) / inversion;
+    const eq = margen > 0 ? 1 / (margen / 100) : NaN;
+    const semVis = vis / 4.3, semReal = reales / 4.3;
+    const r = {
+      invisible: pct(share),
+      cparep: vis > 0 ? clp(inversion / vis) : '—',
+      cpareal: reales > 0 ? clp(inversion / reales) : '—',
+      roasrep: veces(roasRep),
+      roasreal: veces(roasReal),
+      invis: ent(Math.round(invis)),
+      senales: `${num(semVis)} → ${num(semReal)}`,
+    };
+    if (!(reales > 0) || !(inversion > 0)) return r;
+    const aprendizaje = semVis < 50 && semReal >= 50
+      ? ' Además, el algoritmo no sale de la fase de aprendizaje solo porque no ve todas las ventas.'
+      : semReal < 50 ? ' Aun con todas las ventas, tienes menos de 50 señales por semana: conviene consolidar campañas.' : '';
+    if (!Number.isFinite(eq)) return { ...r, _veredicto: `El ${pct(share)} de tus ventas por anuncios no lo ve la plataforma.${aprendizaje}`, _tono: 'warn' };
+    if (roasRep < eq && roasReal >= eq)
+      return { ...r, _veredicto: `La plataforma dice que pierdes plata (ROAS ${veces(roasRep)}, bajo tu equilibrio de ${veces(eq)}), pero con todas las ventas ganas (${veces(roasReal)}). Estarías apagando una campaña que sí vende.${aprendizaje}`, _tono: 'bad' };
+    if (roasReal < eq)
+      return { ...r, _veredicto: `Incluso contando las ventas invisibles, el ROAS real (${veces(roasReal)}) no llega a tu equilibrio de ${veces(eq)}. Revisa el costo por venta antes de escalar.${aprendizaje}`, _tono: 'warn' };
+    if (share >= 0.25)
+      return { ...r, _veredicto: `Ganas plata, pero el algoritmo aprende con solo el ${pct(1 - share)} de tus ventas. Si se las devuelves, puede encontrar más compradores como esos.${aprendizaje}`, _tono: 'warn' };
+    return { ...r, _veredicto: `Tu Hoyo negro es pequeño: la plataforma ve casi todas tus ventas y la campaña es rentable.${aprendizaje}`, _tono: 'ok' };
+  });
+</script>
+
+<style>
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .row3 > * { min-width: 0; }
+  .range { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+  .pct-v { float: right; font-family: var(--head); font-weight: 700; color: var(--accent); }
+  .hn-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
+  .hn-bar span { display: block; height: 100%; transition: width 0.3s; }
+  .vis { background: #00b3ff; }
+  .wa { background: #25d366; }
+  .tel { background: #ffd60a; }
+  .ti { background: #ff7a59; }
+  .hn-leg { margin: -8px 0 0; font-size: 0.78rem; opacity: 0.85; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  .hn-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  @media (max-width: 420px) { .row3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .stats { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -69,7 +69,7 @@ for (const e of tabla.elementos) {
   priority.set(`/tabla/elemento/${slug}/`, 0.7);
 }
 for (const p of ['/blog/', '/linkedin/', '/sobre-mi/', '/guias/', '/herramientas/']) priority.set(p, 0.8);
-for (const p of ['diagnostico-madurez', 'calculadora-roas', 'calculadora-cac-ltv', 'calculadora-presupuesto', 'calculadora-test-ab']) priority.set(`/herramientas/${p}/`, 0.7);
+for (const p of ['diagnostico-madurez', 'calculadora-hoyo-negro', 'calculadora-roas', 'calculadora-cac-ltv', 'calculadora-presupuesto', 'calculadora-test-ab']) priority.set(`/herramientas/${p}/`, 0.7);
 for (const p of ['/privacidad/', '/cookies/', '/terminos/']) priority.set(p, 0.2);
 
 import { enlazarHtml } from './src/lib/enlaces.mjs';
