@@ -2,7 +2,7 @@
 // Una página por término del glosario: /glosario/ai-max-para-search/, etc.
 // Los términos que vienen de la Tabla periódica no tienen página aquí: su ficha está en /tabla/elemento/…
 import Base from '../../layouts/Base.astro';
-import { PROPIOS, TERMINOS, type Termino } from '../../lib/glosario';
+import { PROPIOS, TERMINOS, COLORES, type Termino } from '../../lib/glosario';
 import { SITE_URL, PERSON_ID, faqPage } from '../../seo';
 
 export function getStaticPaths() {
@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 const { t } = Astro.props as { t: Termino };
 const url = `${SITE_URL}${t.url}`;
+const color = COLORES[t.catSlug];
 const recortar = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s);
 const description = recortar(`${t.termino}: ${t.definicion} ${t.uso}`, 158);
 const base = `${t.termino}: qué es y para qué sirve`;
@@ -17,6 +18,11 @@ const fullTitle = base.length <= 60 ? base : t.termino.length <= 50 ? `Qué es $
 const i = TERMINOS.indexOf(t);
 const prev = TERMINOS[(i - 1 + TERMINOS.length) % TERMINOS.length];
 const next = TERMINOS[(i + 1) % TERMINOS.length];
+// Otros de la misma categoría que no están ya en relacionados
+const masCat = TERMINOS.filter((o) => o.catSlug === t.catSlug && o !== t && !t.relacionados.includes(o));
+const k = t.slug.length % Math.max(1, masCat.length);
+const lateral = [...masCat.slice(k), ...masCat.slice(0, k)].slice(0, 8);
+const totalCat = TERMINOS.filter((o) => o.catSlug === t.catSlug).length;
 
 const schema = [
   {
@@ -44,105 +50,174 @@ const schema = [
   schema={schema}
   crumbs={[{ name: 'Glosario', path: '/glosario/' }, { name: t.termino, path: t.url }]}
 >
-  <article class="section container narrow term">
-    <a class="back" href="/glosario/">← Glosario</a>
-    <p class="meta">
-      <a class="cat" href={`/glosario/?cat=${t.catSlug}`}>{t.categoria}</a>
-      {t.plataforma && (
-        <span class="plat">
-          {t.logo && <img src={t.logo} alt="" width="22" height="22" />}
-          {t.plataforma}
-        </span>
-      )}
-    </p>
-    <h1>{t.termino}</h1>
-    {t.alias.length > 0 && <p class="alias">También: {t.alias.join(' · ')}</p>}
-
-    <section class="box">
-      <h2>Qué es</h2>
-      <p class="def">{t.definicion}</p>
-    </section>
-    <section class="box">
-      <h2>Para qué sirve</h2>
-      <p>{t.uso}</p>
-    </section>
-    {t.estado && <p class="nota">⚠️ {t.estado}</p>}
-    {t.plataforma && (
-      <p class="rev">
-        Información revisada en diciembre de 2026. Las plataformas cambian sus funciones a menudo
-        {t.fuente ? <>; revisa la <a href={t.fuente} target="_blank" rel="noopener">fuente oficial</a>.</> : '.'}
-      </p>
-    )}
-
-    {t.relacionados.length > 0 && (
-      <section class="rel">
-        <h2>Para entender {t.termino}, conviene conocer</h2>
-        <ul>
-          {t.relacionados.map((r) => (
-            <li>
-              <a href={r.url}>
-                <span class="rt">
-                  {r.tabla ? <b class="sym" style={`--c:${r.tabla.color}`}>{r.tabla.simbolo}</b> : r.logo && <img src={r.logo} alt="" width="20" height="20" loading="lazy" />}
-                  <strong>{r.termino}</strong>
-                </span>
-                <span class="rd">{recortar(r.definicion, 140)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <div class="card cta">
-      <div>
-        <p class="kicker">Sigue aprendiendo</p>
-        <p class="cta-t">Pon a prueba lo que sabes con el diagnóstico de 20 casos o explora la Tabla periódica del performance marketing.</p>
-      </div>
-      <div class="cta-b">
-        <a class="btn btn-primary" href="/herramientas/diagnostico-madurez/">Hacer el diagnóstico</a>
-        <a class="btn" href="/tabla/">Ver la tabla</a>
-      </div>
-    </div>
-
-    <nav class="pn" aria-label="Otros términos">
-      <a href={prev.url} rel="prev">← {prev.termino}</a>
-      <a href={next.url} rel="next">{next.termino} →</a>
+  <div class="container wrap" style={`--c:${color}`}>
+    <nav class="crumbs" aria-label="Ruta">
+      <a href="/glosario/">Glosario</a><span>›</span><a href={`/glosario/?cat=${t.catSlug}`}>{t.categoria}</a><span>›</span><span aria-current="page">{t.termino}</span>
     </nav>
-  </article>
+
+    <div class="layout">
+      <article class="main">
+        <header class="head">
+          <p class="meta">
+            <span class="cat"><i></i>{t.categoria}</span>
+            {t.plataforma && (
+              <span class="plat">
+                {t.logo && <img src={t.logo} alt="" width="22" height="22" />}
+                {t.plataforma}
+              </span>
+            )}
+          </p>
+          <h1>{t.termino}</h1>
+          {t.alias.length > 0 && (
+            <p class="alias">También se dice: {t.alias.map((a) => <span>{a}</span>)}</p>
+          )}
+        </header>
+
+        <section class="def">
+          <h2>Qué es</h2>
+          <p>{t.definicion}</p>
+        </section>
+
+        <section class="uso">
+          <h2>Para qué sirve</h2>
+          <p>{t.uso}</p>
+        </section>
+
+        {t.estado && <p class="nota"><b>Ojo:</b> {t.estado}</p>}
+        {t.plataforma && (
+          <p class="rev">
+            Información revisada en diciembre de 2026. Las plataformas cambian sus funciones a menudo
+            {t.fuente ? <>; revisa la <a href={t.fuente} target="_blank" rel="noopener">fuente oficial</a>.</> : '.'}
+          </p>
+        )}
+
+        <div class="share">
+          <button type="button" class="btn" id="copiar">Copiar enlace</button>
+          <a class="btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">Compartir en LinkedIn</a>
+        </div>
+
+        {t.relacionados.length > 0 && (
+          <section class="rel">
+            <h2>Para entender {t.termino}, conviene conocer</h2>
+            <ul>
+              {t.relacionados.map((r) => (
+                <li>
+                  <a href={r.url} style={`--c:${COLORES[r.catSlug]}`}>
+                    <span class="rt">
+                      {r.tabla ? <b class="sym" style={`--s:${r.tabla.color}`}>{r.tabla.simbolo}</b> : r.logo ? <img src={r.logo} alt="" width="20" height="20" loading="lazy" /> : <i class="dot"></i>}
+                      <strong>{r.termino}</strong>
+                    </span>
+                    <span class="rd">{recortar(r.definicion, 130)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <nav class="pn" aria-label="Otros términos">
+          <a href={prev.url} rel="prev"><small>Anterior</small>{prev.termino}</a>
+          <a href={next.url} rel="next"><small>Siguiente</small>{next.termino}</a>
+        </nav>
+      </article>
+
+      <aside class="side">
+        <form class="find" action="/glosario/" method="get" role="search">
+          <label for="buscar-otro">Buscar otro término</label>
+          <input id="buscar-otro" name="q" type="search" placeholder="Ej. ROAS, RAG, GEO…" />
+        </form>
+        <div class="box">
+          <p class="box-h"><i></i>Más de {t.categoria}</p>
+          <ul>
+            {lateral.map((o) => <li><a href={o.url}>{o.termino}</a></li>)}
+          </ul>
+          <a class="all" href={`/glosario/?cat=${t.catSlug}`}>Ver los {totalCat} términos →</a>
+        </div>
+        <div class="box cta">
+          <p class="box-h">Pon a prueba lo que sabes</p>
+          <p>20 casos reales de performance marketing, con puntaje de 0 a 100.</p>
+          <a class="btn btn-primary" href="/herramientas/diagnostico-madurez/">Hacer el diagnóstico</a>
+        </div>
+      </aside>
+    </div>
+  </div>
 </Base>
 
+<script>
+  const b = document.getElementById('copiar');
+  b?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); b.textContent = 'Enlace copiado ✓'; }
+    catch { b.textContent = 'Copia la dirección del navegador'; }
+    setTimeout(() => (b.textContent = 'Copiar enlace'), 2200);
+  });
+</script>
+
 <style>
-  .term { padding-top: 48px; }
-  .back { display: inline-block; margin-bottom: 18px; font-family: var(--head); font-size: 0.82rem; color: var(--muted); text-decoration: none; }
-  .back:hover { color: var(--accent); }
+  .wrap { padding-top: 28px; padding-bottom: 72px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--muted); font-family: var(--head); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current] { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40ch; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; margin-top: 28px; align-items: start; }
+  .head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
-  .cat { font-family: var(--head); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .cat { display: inline-flex; align-items: center; gap: 8px; font-family: var(--head); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+  .cat i, .box-h i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
   .plat { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; }
   .plat img { width: 22px; height: 22px; border-radius: 6px; }
-  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 10px 0 8px; overflow-wrap: anywhere; }
-  .alias { margin: 0 0 22px; color: var(--muted); }
-  .box { margin-top: 22px; }
-  .box h2 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .box p { margin: 0; font-size: 1.12rem; line-height: 1.65; }
-  .box .def { font-size: 1.25rem; font-weight: 500; }
-  .nota { margin: 20px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); font-size: 0.92rem; }
+  h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); margin: 12px 0 10px; letter-spacing: -0.02em; overflow-wrap: anywhere; text-wrap: balance; }
+  .alias { margin: 0; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.92rem; }
+  .alias span { padding: 2px 10px; border-radius: 999px; background: var(--card-2); color: var(--text); font-size: 0.82rem; }
+  .def { margin-top: 26px; padding: 22px 24px; border-radius: 16px; background: color-mix(in srgb, var(--c) 9%, var(--bg)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); border-left: 5px solid var(--c); }
+  .def h2, .uso h2 { font-family: var(--sans); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .def p { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.35rem); line-height: 1.6; font-weight: 500; color: var(--text); }
+  .uso { margin-top: 26px; }
+  .uso p { margin: 0; font-size: 1.1rem; line-height: 1.7; }
+  .nota { margin: 22px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); font-size: 0.92rem; }
   .rev { margin: 16px 0 0; font-size: 0.85rem; color: var(--muted); }
   .rev a { color: var(--accent); }
-  .rel { margin-top: 40px; }
-  .rel h2 { font-size: 1.3rem; margin-bottom: 12px; }
-  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-  .rel a { display: grid; gap: 6px; height: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); }
+  .share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .share .btn { cursor: pointer; padding: 8px 16px; }
+  .rel { margin-top: 48px; }
+  .rel h2 { font-size: 1.3rem; margin-bottom: 14px; text-wrap: balance; }
+  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .rel a { display: grid; gap: 6px; height: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); position: relative; overflow: hidden; transition: border-color 0.2s; }
+  .rel a::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); }
+  .rel a:hover { border-color: var(--c); }
   .rt { display: flex; align-items: center; gap: 8px; }
   .rt strong { font-family: var(--head); font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
-  .rd { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
-  .rel a:hover { border-color: var(--accent); }
-  .rel img { width: 20px; height: 20px; border-radius: 5px; }
-  .sym { display: grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px; border-radius: 5px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.68rem; }
-  .cta { margin-top: 44px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
-  .cta-t { margin: 4px 0 0; max-width: 46ch; font-family: var(--head); font-weight: 600; }
-  .cta-b { display: flex; gap: 8px; flex-wrap: wrap; }
-  .pn { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 60px; font-family: var(--head); font-size: 0.88rem; }
-  .pn a { color: var(--muted); text-decoration: none; max-width: 48%; }
-  .pn a:hover { color: var(--accent); }
+  .rt img { width: 20px; height: 20px; border-radius: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+  .rd { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+  .sym { display: grid; place-items: center; min-width: 28px; height: 20px; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--s) 55%, white); border: 1px solid color-mix(in srgb, var(--s), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.66rem; flex: none; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+  .pn a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); text-decoration: none; color: var(--text); font-family: var(--head); font-weight: 600; font-size: 0.92rem; }
+  .pn a:hover { border-color: var(--accent); }
+  .pn small { font-family: var(--sans); font-weight: 500; font-size: 0.75rem; color: var(--muted); }
   .pn a[rel='next'] { text-align: right; }
+
+  .side { position: sticky; top: 88px; display: grid; gap: 16px; }
+  .find { display: grid; gap: 8px; }
+  .find label { font-family: var(--head); font-weight: 600; font-size: 0.85rem; }
+  .find input { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 0.95rem; }
+  .find input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18); }
+  .box { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  .box-h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--head); font-weight: 600; font-size: 0.92rem; }
+  .box ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .box li a { display: block; padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 0.9rem; }
+  .box li:last-child a { border-bottom: 0; }
+  .box li a:hover { color: var(--accent); }
+  .all { display: inline-block; margin-top: 10px; font-family: var(--head); font-weight: 600; font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+  .cta p:not(.box-h) { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+  .cta .btn { font-size: 0.82rem; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 32px; }
+    .side { position: static; }
+  }
+  @media (max-width: 480px) {
+    .def { padding: 18px; }
+    .pn { grid-template-columns: 1fr; }
+    .pn a[rel='next'] { text-align: left; }
+  }
 </style>

@@ -1,14 +1,19 @@
 ---
-// /glosario/: todos los términos de marketing, datos e IA, con buscador, filtros por categoría e índice A-Z.
+// /glosario/: portada con buscador, temas, términos destacados y la lista completa de la A a la Z.
 import Base from '../../layouts/Base.astro';
-import { TERMINOS, LETRAS, CATEGORIAS } from '../../lib/glosario';
+import { TERMINOS, LETRAS, CATEGORIAS, COLORES, DESTACADOS } from '../../lib/glosario';
 import { SITE_URL, PERSON_ID } from '../../seo';
 
 const total = TERMINOS.length;
 const cats = Object.entries(CATEGORIAS)
-  .map(([slug, nombre]) => ({ slug, nombre, n: TERMINOS.filter((t) => t.catSlug === slug).length }))
-  .filter((c) => c.n > 0);
-const corto = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s);
+  .map(([slug, nombre]) => {
+    const ts = TERMINOS.filter((t) => t.catSlug === slug);
+    return { slug, nombre, n: ts.length, color: COLORES[slug], ejemplos: ts.slice(0, 3).map((t) => t.termino) };
+  })
+  .filter((c) => c.n > 0)
+  .sort((a, b) => b.n - a.n);
+const destacados = DESTACADOS.map((n) => TERMINOS.find((t) => t.termino === n)).filter(Boolean) as typeof TERMINOS;
+const corto = (s: string, n = 110) => (s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s);
 
 const description = `${total} términos de marketing, datos e IA explicados en simple: herramientas de IA de Google, Meta y TikTok, métricas, SEO, CRM y más.`;
 const set = {
@@ -30,44 +35,80 @@ const set = {
   schema={[set]}
   crumbs={[{ name: 'Glosario', path: '/glosario/' }]}
 >
-  <section class="section container top">
-    <p class="kicker">Glosario</p>
-    <h1>Marketing, datos e IA, explicados en simple</h1>
-    <p class="muted intro">
-      {total} términos, desde AI Max y Advantage+ hasta CPA, RAG y share of search. Cada uno con qué es y para qué sirve, escrito para
-      quienes hacen marketing todos los días.
-    </p>
+  <section class="hero">
+    <div class="container hero-in">
+      <div class="hero-t">
+        <p class="kicker">Glosario</p>
+        <h1>Marketing, datos e IA, <span>explicados en simple</span></h1>
+        <p class="lead">Desde AI Max y Advantage+ hasta CPA, RAG y share of search. Cada término con qué es y para qué sirve, escrito para quienes hacen marketing todos los días.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <span class="sr">Buscar en el glosario</span>
+          <input id="q" type="search" placeholder={`Buscar entre ${total} términos…`} autocomplete="off" />
+        </label>
+      </div>
+      <dl class="stats">
+        <div><dt>Términos</dt><dd>{total}</dd></div>
+        <div><dt>Categorías</dt><dd>{cats.length}</dd></div>
+        <div><dt>Plataformas</dt><dd>{new Set(TERMINOS.map((t) => t.plataforma).filter(Boolean)).size}</dd></div>
+        <div><dt>Revisado</dt><dd class="sm">dic 2026</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <div class="tools">
-      <label class="search">
-        <span class="sr">Buscar en el glosario</span>
-        <input id="q" type="search" placeholder={`Buscar entre ${total} términos…`} autocomplete="off" />
-      </label>
-      <div class="chips" role="group" aria-label="Filtrar por categoría">
-        <button type="button" class="chip on" data-cat="">Todas <span>{total}</span></button>
-        {cats.map((c) => <button type="button" class="chip" data-cat={c.slug}>{c.nombre} <span>{c.n}</span></button>)}
+  <div id="inicio">
+    <section class="container block">
+      <h2 class="sec">Empieza por aquí</h2>
+      <ul class="dest">
+        {destacados.map((t) => (
+          <li><a href={t.url} style={`--c:${COLORES[t.catSlug]}`}>{t.termino}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="container block">
+      <h2 class="sec">Explora por tema</h2>
+      <ul class="temas">
+        {cats.map((c) => (
+          <li>
+            <button type="button" class="tema" data-cat={c.slug} style={`--c:${c.color}`}>
+              <span class="tema-h"><i></i><strong>{c.nombre}</strong><span class="n">{c.n}</span></span>
+              <span class="tema-e">{c.ejemplos.join(' · ')}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="container lista-wrap" id="todos">
+    <div class="toolbar">
+      <div class="tb-row">
+        <h2 class="sec" id="titulo-lista">Todos los términos</h2>
+        <button type="button" class="filtro" id="filtro" hidden>
+          <i></i><span></span><b aria-hidden="true">×</b><span class="sr">Quitar filtro</span>
+        </button>
+        <p class="count" id="count" aria-live="polite"></p>
       </div>
       <nav class="az" aria-label="Índice alfabético">
         {LETRAS.map((l) => <a href={`#letra-${l === '#' ? 'num' : l}`}>{l}</a>)}
       </nav>
-      <p class="count" id="count" aria-live="polite"></p>
     </div>
 
     <div id="lista">
       {LETRAS.map((l) => (
         <section class="grupo" id={`letra-${l === '#' ? 'num' : l}`}>
-          <h2>{l}</h2>
+          <h3>{l}</h3>
           <ul>
             {TERMINOS.filter((t) => t.letra === l).map((t) => (
-              <li data-cat={t.catSlug} data-txt={`${t.termino} ${t.alias.join(' ')} ${t.plataforma ?? ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}>
-                <a href={t.url}>
-                  <span class="t">
-                    {t.tabla ? <b class="sym" style={`--c:${t.tabla.color}`}>{t.tabla.simbolo}</b> : t.logo && <img src={t.logo} alt="" width="22" height="22" loading="lazy" />}
+              <li data-cat={t.catSlug} data-txt={`${t.termino} ${t.alias.join(' ')} ${t.plataforma ?? ''} ${t.definicion}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}>
+                <a href={t.url} style={`--c:${COLORES[t.catSlug]}`}>
+                  <span class="row-t">
+                    {t.tabla ? <b class="sym" style={`--s:${t.tabla.color}`}>{t.tabla.simbolo}</b> : t.logo ? <img src={t.logo} alt="" width="20" height="20" loading="lazy" /> : <i class="dot"></i>}
                     <strong>{t.termino}</strong>
-                    {t.alias.length > 0 && !t.tabla && <small>{t.alias.slice(0, 2).join(' · ')}</small>}
+                    {t.alias.length > 0 && !t.tabla && <small>{t.alias[0]}</small>}
                   </span>
-                  <span class="d">{corto(t.definicion)}</span>
-                  <span class="c">{t.categoria}{t.plataforma ? ` · ${t.plataforma}` : ''}</span>
+                  <span class="row-d">{corto(t.definicion)}</span>
                 </a>
               </li>
             ))}
@@ -79,13 +120,21 @@ const set = {
   </section>
 </Base>
 
+<script define:vars={{ nombres: CATEGORIAS, colores: COLORES }}>
+  window.__glo = { nombres, colores };
+</script>
+
 <script>
+  const { nombres, colores } = (window as unknown as { __glo: { nombres: Record<string, string>; colores: Record<string, string> } }).__glo;
   const q = document.getElementById('q') as HTMLInputElement;
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
   const items = Array.from(document.querySelectorAll<HTMLLIElement>('#lista li'));
   const grupos = Array.from(document.querySelectorAll<HTMLElement>('.grupo'));
   const count = document.getElementById('count')!;
   const vacio = document.getElementById('vacio')!;
+  const filtro = document.getElementById('filtro') as HTMLButtonElement;
+  const inicio = document.getElementById('inicio')!;
+  const titulo = document.getElementById('titulo-lista')!;
+  const todos = document.getElementById('todos')!;
   let cat = '';
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
@@ -93,63 +142,116 @@ const set = {
     const txt = norm(q.value);
     let n = 0;
     for (const li of items) {
-      const ok = (!cat || li.dataset.cat === cat) && (!txt || li.dataset.txt!.includes(txt) || norm(li.textContent || '').includes(txt));
+      const ok = (!cat || li.dataset.cat === cat) && (!txt || li.dataset.txt!.includes(txt));
       li.hidden = !ok;
       if (ok) n++;
     }
     for (const g of grupos) g.hidden = !g.querySelector('li:not([hidden])');
-    count.textContent = txt || cat ? `${n} ${n === 1 ? 'término' : 'términos'}` : '';
+    const activo = !!(txt || cat);
+    inicio.hidden = activo;
+    count.textContent = activo ? `${n} ${n === 1 ? 'término' : 'términos'}` : '';
+    titulo.textContent = cat ? nombres[cat] : txt ? 'Resultados' : 'Todos los términos';
+    filtro.hidden = !cat;
+    if (cat) {
+      filtro.querySelector('span')!.textContent = nombres[cat];
+      filtro.style.setProperty('--c', colores[cat]);
+    }
     vacio.hidden = n > 0;
   }
   q.addEventListener('input', filtrar);
-  chips.forEach((c) =>
-    c.addEventListener('click', () => {
-      cat = c.dataset.cat || '';
-      chips.forEach((x) => x.classList.toggle('on', x === c));
+  document.querySelectorAll<HTMLButtonElement>('.tema').forEach((b) =>
+    b.addEventListener('click', () => {
+      cat = b.dataset.cat || '';
       filtrar();
+      todos.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }),
   );
-  // Búsqueda desde la URL: /glosario/?q=roas
+  filtro.addEventListener('click', () => { cat = ''; filtrar(); });
+
+  // Desde la URL: /glosario/?q=roas o /glosario/?cat=ia
   const params = new URLSearchParams(location.search);
-  const inicial = params.get('q');
-  const catInicial = params.get('cat');
-  if (catInicial) chips.find((c) => c.dataset.cat === catInicial)?.click();
-  if (inicial) { q.value = inicial; filtrar(); }
+  if (params.get('q')) q.value = params.get('q')!;
+  if (params.get('cat') && nombres[params.get('cat')!]) cat = params.get('cat')!;
+  if (q.value || cat) filtrar();
 </script>
 
 <style>
-  .top { padding-top: 56px; }
-  h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 8px 0 12px; max-width: 20ch; }
-  .intro { max-width: 62ch; font-size: 1.08rem; margin: 0 0 28px; }
-  .tools { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
-  .search input { width: 100%; height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 1.05rem; }
-  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18); }
+  .hero { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-bottom: 1px solid var(--line); }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-block: 64px 48px; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 10px 0 14px; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 span { color: var(--accent); }
+  .lead { max-width: 58ch; font-size: 1.08rem; color: var(--muted); margin: 0 0 26px; }
+  .search { position: relative; display: block; }
+  .search svg { position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+  .search input { width: 100%; height: 60px; padding: 0 20px 0 52px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 1.1rem; box-shadow: 0 12px 30px -18px rgba(11, 27, 58, 0.35); }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-  .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--head); font-weight: 500; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
-  .chip span { opacity: 0.65; margin-left: 2px; }
-  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; border-radius: 18px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+  .stats div { background: var(--card); padding: 18px 20px; display: grid; gap: 2px; }
+  .stats dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .stats dd { margin: 0; font-family: var(--head); font-weight: 800; font-size: 2.2rem; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+  .stats dd.sm { font-size: 1.35rem; padding-top: 8px; }
+
+  .block { padding-top: 44px; }
+  .sec { font-size: clamp(1.25rem, 2.6vw, 1.55rem); margin-bottom: 16px; }
+  .dest { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dest a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; font-family: var(--head); font-weight: 500; font-size: 0.92rem; transition: border-color 0.2s, transform 0.2s; }
+  .dest a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .dest a:hover { border-color: var(--c); transform: translateY(-2px); }
+
+  .temas li, .tema { min-width: 0; }
+  .temas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .tema { width: 100%; height: 100%; display: grid; gap: 8px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font: inherit; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .tema::after { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); }
+  .tema:hover { border-color: var(--c); transform: translateY(-2px); }
+  .tema-h { display: flex; align-items: center; gap: 10px; }
+  .tema-h i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); flex: none; }
+  .tema-h strong { font-family: var(--head); font-weight: 600; font-size: 1rem; line-height: 1.25; }
+  .tema-h .n { margin-left: auto; font-family: var(--head); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tema-e { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+  .lista-wrap { padding-top: 48px; padding-bottom: 80px; scroll-margin-top: 70px; }
+  .toolbar { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  .tb-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tb-row .sec { margin: 0; }
+  .filtro { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 12px; border-radius: 999px; border: 1px solid var(--c); background: transparent; color: var(--text); font-family: var(--head); font-size: 0.82rem; font-weight: 500; cursor: pointer; }
+  .filtro i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .filtro b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--card-2); font-size: 0.9rem; }
+  .count { margin: 0 0 0 auto; font-size: 0.85rem; color: var(--muted); }
   .az { display: flex; flex-wrap: wrap; gap: 2px; }
   .az a { min-width: 28px; text-align: center; padding: 3px 4px; border-radius: 6px; font-family: var(--head); font-weight: 600; font-size: 0.82rem; color: var(--muted); text-decoration: none; }
   .az a:hover { background: var(--card-2); color: var(--accent); }
-  .count { margin: 0; font-size: 0.85rem; color: var(--muted); min-height: 1em; }
-  .grupo { scroll-margin-top: 230px; padding-top: 28px; }
-  .grupo h2 { font-size: 1.6rem; color: var(--accent); border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 12px; }
-  .grupo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
-  .grupo a { display: grid; gap: 6px; height: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
-  .grupo a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .t { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .t strong { font-family: var(--head); font-weight: 600; font-size: 1rem; line-height: 1.3; }
-  .t small { color: var(--muted); font-size: 0.75rem; }
-  .t img { width: 22px; height: 22px; border-radius: 6px; }
-  .sym { display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 4px; border-radius: 5px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.7rem; }
-  .d { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
-  .c { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+  .grupo { scroll-margin-top: 170px; padding-top: 24px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 20px; }
+  .grupo h3 { font-size: 2.4rem; line-height: 1; color: var(--accent); position: sticky; top: 170px; align-self: start; }
+  .grupo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; border-top: 1px solid var(--line); }
+  .grupo li { border-bottom: 1px solid var(--line); min-width: 0; }
+  .grupo li a { display: grid; gap: 2px; padding: 11px 8px; text-decoration: none; color: var(--text); border-radius: 8px; transition: background 0.15s; }
+  .grupo li a:hover { background: var(--card); }
+  .grupo li a:hover strong { color: var(--accent); }
+  .row-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .row-t strong { font-family: var(--head); font-weight: 600; font-size: 0.97rem; line-height: 1.3; }
+  .row-t small { color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-t img { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; margin: 0 6px 0 4px; }
+  .sym { display: grid; place-items: center; min-width: 28px; height: 20px; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--s) 55%, white); border: 1px solid color-mix(in srgb, var(--s), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.66rem; flex: none; }
+  .row-d { color: var(--muted); font-size: 0.84rem; line-height: 1.45; padding-left: 28px; }
   .vacio { padding: 40px 0; color: var(--muted); }
   [hidden] { display: none !important; }
-  @media (max-width: 600px) {
-    .tools { position: static; }
+
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; gap: 24px; padding-block: 40px 32px; }
     .grupo ul { grid-template-columns: 1fr; }
-    .grupo { scroll-margin-top: 80px; }
+  }
+  @media (max-width: 600px) {
+    .toolbar { position: static; }
+    .grupo { grid-template-columns: 1fr; scroll-margin-top: 80px; }
+    .grupo h3 { position: static; font-size: 1.8rem; }
+    .stats dd { font-size: 1.7rem; }
+    .temas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tema-h { flex-wrap: wrap; gap: 6px; }
+    .tema-h strong { font-size: 0.9rem; }
+    .tema { padding: 14px; }
+    .tema-e { display: none; }
   }
 </style>

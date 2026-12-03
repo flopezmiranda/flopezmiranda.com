@@ -55,6 +55,38 @@ export const CATEGORIAS: Record<string, string> = {
   tabla: 'Tabla periódica',
 };
 
+// Color de cada categoría (puntos, franjas y tarjetas del glosario)
+export const COLORES: Record<string, string> = {
+  'ia-plataformas': '#7c5cff',
+  ia: '#a855f7',
+  metricas: '#10b981',
+  medicion: '#f97316',
+  audiencias: '#8b5cf6',
+  creatividad: '#ec4899',
+  campanas: '#f59e0b',
+  seo: '#0ea5e9',
+  contenido: '#e11d48',
+  crm: '#14b8a6',
+  ecommerce: '#22c55e',
+  estrategia: '#245ce6',
+  apps: '#06b6d4',
+  datos: '#64748b',
+  web: '#3b82f6',
+  plataformas: '#6366f1',
+  medios: '#d97706',
+  martech: '#0891b2',
+  investigacion: '#84cc16',
+  finanzas: '#059669',
+  'b2b-pr': '#db2777',
+  tabla: '#94a3b8',
+};
+
+// Términos para empezar (se muestran destacados en la portada del glosario)
+export const DESTACADOS = [
+  'AI Max para Search', 'Advantage+', 'Andromeda', 'Smart+', 'Hoyo negro', 'Incrementalidad', 'POAS', 'LLM', 'RAG',
+  'Agente de IA', 'GEO', 'AI Overviews', 'Customer journey', 'Marketing mix modeling',
+];
+
 // Logo de cada plataforma (public/img/logos/)
 const LOGOS: [RegExp, string][] = [
   [/google ads/i, 'googleads'],
