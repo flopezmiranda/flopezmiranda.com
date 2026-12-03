@@ -1,0 +1,363 @@
+[
+ {
+  "t": "Impresiones",
+  "a": [
+   "Impressions"
+  ],
+  "d": "Cantidad de veces que un anuncio o contenido se mostró en pantalla, aunque la misma persona lo haya visto varias veces.",
+  "u": "Es la base para calcular el CPM, el CTR y la frecuencia."
+ },
+ {
+  "t": "Alcance",
+  "a": [
+   "Reach"
+  ],
+  "d": "Cantidad de personas únicas que vieron un anuncio o contenido al menos una vez en un período.",
+  "u": "Sirve para saber a cuánta gente distinta llegaste, no cuántas veces se mostró."
+ },
+ {
+  "t": "Frecuencia",
+  "a": [
+   "Frequency"
+  ],
+  "d": "Promedio de veces que cada persona vio un anuncio en un período: impresiones divididas por alcance.",
+  "u": "Una frecuencia alta y creciente suele anticipar fatiga creativa."
+ },
+ {
+  "t": "Engagement",
+  "a": [
+   "Interacción"
+  ],
+  "d": "Conjunto de interacciones de las personas con un contenido: reacciones, comentarios, compartidos, guardados y clics.",
+  "u": "Sirve para medir interés y resonancia del contenido, no ventas."
+ },
+ {
+  "t": "Tasa de engagement",
+  "a": [
+   "Engagement rate"
+  ],
+  "d": "Porcentaje de interacciones sobre el alcance o las impresiones de un contenido.",
+  "u": "Sirve para comparar contenidos de distinto tamaño de audiencia."
+ },
+ {
+  "t": "CPL",
+  "a": [
+   "Costo por lead",
+   "Cost per lead"
+  ],
+  "d": "Inversión dividida por la cantidad de leads (contactos interesados) obtenidos.",
+  "u": "Sirve en negocios B2B, inmobiliarios y servicios. Siempre conviene mirarlo junto con la calidad del lead."
+ },
+ {
+  "t": "CPI",
+  "a": [
+   "Costo por instalación",
+   "Cost per install"
+  ],
+  "d": "Inversión dividida por la cantidad de instalaciones de una aplicación.",
+  "u": "Es la métrica base de las campañas de apps."
+ },
+ {
+  "t": "CPV",
+  "a": [
+   "Costo por visualización",
+   "Cost per view"
+  ],
+  "d": "Costo promedio que pagas cada vez que alguien ve tu video según la definición de visualización de la plataforma.",
+  "u": "Es habitual en YouTube y campañas de video de alcance."
+ },
+ {
+  "t": "VTR",
+  "a": [
+   "View-through rate",
+   "Tasa de visualización completa"
+  ],
+  "d": "Porcentaje de impresiones de video que se vieron completas o hasta un punto definido.",
+  "u": "Sirve para medir qué tan bien retiene la atención un video."
+ },
+ {
+  "t": "eCPM",
+  "a": [
+   "CPM efectivo"
+  ],
+  "d": "Ingreso o costo efectivo por cada mil impresiones, calculado aunque la compra no haya sido por CPM.",
+  "u": "Sirve para comparar formatos y medios que se cobran de forma distinta."
+ },
+ {
+  "t": "Tasa de rebote",
+  "a": [
+   "Bounce rate"
+  ],
+  "d": "Porcentaje de visitas que salen del sitio sin interactuar. En GA4 se calcula como lo contrario de la tasa de interacción.",
+  "u": "Una tasa alta en una landing puede indicar que el anuncio y la página no coinciden."
+ },
+ {
+  "t": "Tasa de interacción (GA4)",
+  "a": [
+   "Engagement rate GA4"
+  ],
+  "d": "Porcentaje de sesiones con interacción en GA4: duran más de 10 segundos, tienen una conversión o ven al menos dos páginas.",
+  "u": "Reemplaza a la tasa de rebote como métrica principal de calidad de tráfico."
+ },
+ {
+  "t": "Ticket promedio",
+  "a": [
+   "AOV",
+   "Average order value",
+   "Valor promedio del pedido"
+  ],
+  "d": "Valor promedio de cada compra: ingresos totales divididos por la cantidad de pedidos.",
+  "u": "Subirlo con bundles o envío gratis desde cierto monto mejora el ROAS sin pagar más por clic."
+ },
+ {
+  "t": "Tasa de abandono de carrito",
+  "a": [
+   "Cart abandonment rate"
+  ],
+  "d": "Porcentaje de personas que agregan productos al carro pero no completan la compra.",
+  "u": "Sirve para detectar fricción en el checkout y activar recuperación por correo o WhatsApp."
+ },
+ {
+  "t": "Tasa de retención",
+  "a": [
+   "Retention rate"
+  ],
+  "d": "Porcentaje de clientes que siguen comprando o usando un servicio después de un período.",
+  "u": "Es una de las palancas más rentables: retener suele costar menos que adquirir."
+ },
+ {
+  "t": "Churn",
+  "a": [
+   "Tasa de abandono",
+   "Tasa de cancelación"
+  ],
+  "d": "Porcentaje de clientes que dejan de comprar o cancelan su suscripción en un período.",
+  "u": "Un churn alto reduce el LTV y obliga a invertir más en adquisición."
+ },
+ {
+  "t": "Tasa de recompra",
+  "a": [
+   "Repeat purchase rate"
+  ],
+  "d": "Porcentaje de clientes que compran más de una vez en un período.",
+  "u": "Sirve para estimar el LTV y decidir cuánto pagar por un cliente nuevo."
+ },
+ {
+  "t": "NPS",
+  "a": [
+   "Net Promoter Score"
+  ],
+  "d": "Indicador de lealtad basado en la pregunta “¿qué tan probable es que nos recomiendes?”: porcentaje de promotores menos porcentaje de detractores.",
+  "u": "Sirve para seguir la satisfacción en el tiempo y anticipar el boca a boca."
+ },
+ {
+  "t": "Share of voice",
+  "a": [
+   "SOV",
+   "Cuota de voz"
+  ],
+  "d": "Porcentaje que representa la presencia de una marca (en publicidad, menciones o búsquedas) frente al total de su categoría.",
+  "u": "Ganar share of voice por sobre tu cuota de mercado suele anticipar crecimiento."
+ },
+ {
+  "t": "Share of search",
+  "a": [
+   "Cuota de búsqueda"
+  ],
+  "d": "Porcentaje de búsquedas de tu marca sobre el total de búsquedas de las marcas de tu categoría.",
+  "u": "Es un indicador adelantado de la cuota de mercado y fácil de medir con Google Trends."
+ },
+ {
+  "t": "Recuerdo publicitario",
+  "a": [
+   "Ad recall"
+  ],
+  "d": "Porcentaje de personas que recuerdan haber visto un anuncio, medido normalmente con encuestas.",
+  "u": "Es la métrica principal de los estudios de Brand Lift."
+ },
+ {
+  "t": "Conversión post-impresión",
+  "a": [
+   "View-through conversion",
+   "Conversión por visualización"
+  ],
+  "d": "Conversión atribuida a un anuncio que la persona vio pero no hizo clic, dentro de una ventana de tiempo.",
+  "u": "Puede inflar resultados: conviene validarla con pruebas de incrementalidad."
+ },
+ {
+  "t": "POAS",
+  "a": [
+   "Profit on ad spend"
+  ],
+  "d": "Utilidad bruta generada por los anuncios dividida por la inversión. Es como el ROAS, pero con margen en vez de ventas.",
+  "u": "Sirve para optimizar por rentabilidad real cuando los productos tienen márgenes muy distintos."
+ },
+ {
+  "t": "iROAS",
+  "a": [
+   "ROAS incremental"
+  ],
+  "d": "Ventas incrementales (las que no habrían ocurrido sin el anuncio) divididas por la inversión.",
+  "u": "Es el ROAS que importa para decidir presupuesto; suele ser menor al que reporta la plataforma."
+ },
+ {
+  "t": "nCAC",
+  "a": [
+   "CAC de clientes nuevos"
+  ],
+  "d": "Inversión en marketing dividida solo por los clientes que compran por primera vez.",
+  "u": "Evita que la recompra de clientes antiguos maquille el costo real de crecer."
+ },
+ {
+  "t": "Margen de contribución",
+  "a": [
+   "Contribution margin"
+  ],
+  "d": "Lo que queda de cada venta después de pagar el costo del producto y los costos variables, como envío, comisiones y devoluciones.",
+  "u": "Define tu ROAS de equilibrio: 1 dividido por el margen de contribución."
+ },
+ {
+  "t": "ROAS de equilibrio",
+  "a": [
+   "Break-even ROAS"
+  ],
+  "d": "ROAS mínimo para no perder plata: el punto en que el margen de las ventas paga exactamente la inversión publicitaria.",
+  "u": "Se calcula como 1 dividido por el margen de contribución."
+ },
+ {
+  "t": "Unit economics",
+  "a": [
+   "Economía unitaria"
+  ],
+  "d": "Análisis de ingresos y costos por unidad (cliente, pedido o producto) para saber si cada venta es rentable.",
+  "u": "Sirve para decidir si escalar la inversión tiene sentido."
+ },
+ {
+  "t": "ARPU",
+  "a": [
+   "Ingreso promedio por usuario"
+  ],
+  "d": "Ingresos totales divididos por la cantidad de usuarios o clientes en un período.",
+  "u": "Es clave en suscripciones, apps y telecomunicaciones."
+ },
+ {
+  "t": "GMV",
+  "a": [
+   "Gross merchandise value",
+   "Valor bruto de mercancía"
+  ],
+  "d": "Valor total de las ventas brutas en un período, antes de descontar devoluciones, comisiones y costos.",
+  "u": "Es la métrica principal de marketplaces y TikTok Shop."
+ },
+ {
+  "t": "Revenue",
+  "a": [
+   "Ingresos"
+  ],
+  "d": "Ingresos generados por las ventas en un período.",
+  "u": "En performance se distingue entre revenue atribuido por plataforma y revenue real del negocio."
+ },
+ {
+  "t": "Cohorte",
+  "a": [
+   "Análisis de cohortes"
+  ],
+  "d": "Grupo de clientes que comparten una característica en un mismo momento, como haber comprado por primera vez en un mismo mes.",
+  "u": "Sirve para ver cómo evoluciona la recompra y el LTV de cada grupo en el tiempo."
+ },
+ {
+  "t": "KPI",
+  "a": [
+   "Indicador clave de desempeño"
+  ],
+  "d": "Métrica elegida para medir el avance hacia un objetivo de negocio.",
+  "u": "Un buen KPI está conectado con el resultado del negocio, no solo con la actividad."
+ },
+ {
+  "t": "North Star Metric",
+  "a": [
+   "Métrica estrella del norte"
+  ],
+  "d": "La métrica principal que mejor refleja el valor que el producto entrega a sus clientes y que guía a todo el equipo.",
+  "u": "Alinea marketing, producto y ventas en un mismo número."
+ },
+ {
+  "t": "Viewability",
+  "a": [
+   "Visibilidad del anuncio"
+  ],
+  "d": "Porcentaje de impresiones que realmente fueron visibles en pantalla según un estándar, como el 50 % del anuncio durante un segundo.",
+  "u": "Sirve para no pagar por anuncios que nadie alcanzó a ver."
+ },
+ {
+  "t": "Tráfico inválido",
+  "a": [
+   "IVT",
+   "Invalid traffic"
+  ],
+  "d": "Clics o impresiones generados por bots, fraude o actividad no humana.",
+  "u": "Sirve vigilarlo en programática y redes de display."
+ },
+ {
+  "t": "Brand safety",
+  "a": [
+   "Seguridad de marca"
+  ],
+  "d": "Prácticas para evitar que los anuncios aparezcan junto a contenido inapropiado o dañino para la marca.",
+  "u": "Se gestiona con listas de exclusión y verificadores externos."
+ },
+ {
+  "t": "Tasa de apertura",
+  "a": [
+   "Open rate"
+  ],
+  "d": "Porcentaje de correos entregados que fueron abiertos.",
+  "u": "Desde la protección de privacidad de Apple es menos confiable; conviene mirar clics."
+ },
+ {
+  "t": "CTOR",
+  "a": [
+   "Click-to-open rate"
+  ],
+  "d": "Porcentaje de personas que hicieron clic sobre las que abrieron un correo.",
+  "u": "Mide qué tan atractivo fue el contenido del correo."
+ },
+ {
+  "t": "Tasa de cierre",
+  "a": [
+   "Win rate",
+   "Tasa de conversión de ventas"
+  ],
+  "d": "Porcentaje de oportunidades o leads que terminan en venta.",
+  "u": "Permite calcular cuánto puedes pagar por un lead: valor de la venta × tasa de cierre × margen."
+ },
+ {
+  "t": "Ciclo de venta",
+  "a": [
+   "Sales cycle"
+  ],
+  "d": "Tiempo promedio entre el primer contacto con un lead y el cierre de la venta.",
+  "u": "Si es largo, la ventana de atribución de las plataformas no alcanza a verlo: hay que subir conversiones offline."
+ },
+ {
+  "t": "Velocidad del pipeline",
+  "a": [
+   "Pipeline velocity"
+  ],
+  "d": "Indicador de cuánto ingreso genera el pipeline por día, combinando oportunidades, ticket, tasa de cierre y duración del ciclo.",
+  "u": "Sirve para saber qué palanca acelera más las ventas."
+ },
+ {
+  "t": "Tasa de crecimiento",
+  "a": [
+   "Growth rate"
+  ],
+  "d": "Variación porcentual de una métrica entre dos períodos.",
+  "u": "Conviene compararla contra el mismo período del año anterior para evitar la estacionalidad."
+ },
+ {
+  "t": "Contribución por canal",
+  "d": "Parte de las ventas o del margen que se atribuye a cada canal de marketing según un modelo de medición.",
+  "u": "Cambia mucho según el modelo usado: atribución, MMM o incrementalidad."
+ }
+]

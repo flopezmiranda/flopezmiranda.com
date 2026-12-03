@@ -1,0 +1,155 @@
+---
+// /glosario/: todos los términos de marketing, datos e IA, con buscador, filtros por categoría e índice A-Z.
+import Base from '../../layouts/Base.astro';
+import { TERMINOS, LETRAS, CATEGORIAS } from '../../lib/glosario';
+import { SITE_URL, PERSON_ID } from '../../seo';
+
+const total = TERMINOS.length;
+const cats = Object.entries(CATEGORIAS)
+  .map(([slug, nombre]) => ({ slug, nombre, n: TERMINOS.filter((t) => t.catSlug === slug).length }))
+  .filter((c) => c.n > 0);
+const corto = (s: string, n = 150) => (s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s);
+
+const description = `${total} términos de marketing, datos e IA explicados en simple: herramientas de IA de Google, Meta y TikTok, métricas, SEO, CRM y más.`;
+const set = {
+  '@type': 'DefinedTermSet',
+  '@id': `${SITE_URL}/glosario/#glosario`,
+  name: 'Glosario de marketing, datos e IA',
+  url: `${SITE_URL}/glosario/`,
+  description,
+  inLanguage: 'es-CL',
+  author: { '@id': PERSON_ID },
+  hasDefinedTerm: TERMINOS.map((t) => ({ '@type': 'DefinedTerm', name: t.termino, url: `${SITE_URL}${t.url}` })),
+};
+---
+
+<Base
+  title="Glosario"
+  fullTitle={`Glosario de marketing, datos e IA: ${total} términos`}
+  description={description}
+  schema={[set]}
+  crumbs={[{ name: 'Glosario', path: '/glosario/' }]}
+>
+  <section class="section container top">
+    <p class="kicker">Glosario</p>
+    <h1>Marketing, datos e IA, explicados en simple</h1>
+    <p class="muted intro">
+      {total} términos, desde AI Max y Advantage+ hasta CPA, RAG y share of search. Cada uno con qué es y para qué sirve, escrito para
+      quienes hacen marketing todos los días.
+    </p>
+
+    <div class="tools">
+      <label class="search">
+        <span class="sr">Buscar en el glosario</span>
+        <input id="q" type="search" placeholder={`Buscar entre ${total} términos…`} autocomplete="off" />
+      </label>
+      <div class="chips" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="chip on" data-cat="">Todas <span>{total}</span></button>
+        {cats.map((c) => <button type="button" class="chip" data-cat={c.slug}>{c.nombre} <span>{c.n}</span></button>)}
+      </div>
+      <nav class="az" aria-label="Índice alfabético">
+        {LETRAS.map((l) => <a href={`#letra-${l === '#' ? 'num' : l}`}>{l}</a>)}
+      </nav>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <div id="lista">
+      {LETRAS.map((l) => (
+        <section class="grupo" id={`letra-${l === '#' ? 'num' : l}`}>
+          <h2>{l}</h2>
+          <ul>
+            {TERMINOS.filter((t) => t.letra === l).map((t) => (
+              <li data-cat={t.catSlug} data-txt={`${t.termino} ${t.alias.join(' ')} ${t.plataforma ?? ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}>
+                <a href={t.url}>
+                  <span class="t">
+                    {t.tabla ? <b class="sym" style={`--c:${t.tabla.color}`}>{t.tabla.simbolo}</b> : t.logo && <img src={t.logo} alt="" width="22" height="22" loading="lazy" />}
+                    <strong>{t.termino}</strong>
+                    {t.alias.length > 0 && !t.tabla && <small>{t.alias.slice(0, 2).join(' · ')}</small>}
+                  </span>
+                  <span class="d">{corto(t.definicion)}</span>
+                  <span class="c">{t.categoria}{t.plataforma ? ` · ${t.plataforma}` : ''}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="vacio" id="vacio" hidden>No encontré ese término. Prueba con otra palabra o en inglés.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>('#lista li'));
+  const grupos = Array.from(document.querySelectorAll<HTMLElement>('.grupo'));
+  const count = document.getElementById('count')!;
+  const vacio = document.getElementById('vacio')!;
+  let cat = '';
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+
+  function filtrar() {
+    const txt = norm(q.value);
+    let n = 0;
+    for (const li of items) {
+      const ok = (!cat || li.dataset.cat === cat) && (!txt || li.dataset.txt!.includes(txt) || norm(li.textContent || '').includes(txt));
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    for (const g of grupos) g.hidden = !g.querySelector('li:not([hidden])');
+    count.textContent = txt || cat ? `${n} ${n === 1 ? 'término' : 'términos'}` : '';
+    vacio.hidden = n > 0;
+  }
+  q.addEventListener('input', filtrar);
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      cat = c.dataset.cat || '';
+      chips.forEach((x) => x.classList.toggle('on', x === c));
+      filtrar();
+    }),
+  );
+  // Búsqueda desde la URL: /glosario/?q=roas
+  const params = new URLSearchParams(location.search);
+  const inicial = params.get('q');
+  const catInicial = params.get('cat');
+  if (catInicial) chips.find((c) => c.dataset.cat === catInicial)?.click();
+  if (inicial) { q.value = inicial; filtrar(); }
+</script>
+
+<style>
+  .top { padding-top: 56px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 8px 0 12px; max-width: 20ch; }
+  .intro { max-width: 62ch; font-size: 1.08rem; margin: 0 0 28px; }
+  .tools { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+  .search input { width: 100%; height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 1.05rem; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--head); font-weight: 500; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+  .chip span { opacity: 0.65; margin-left: 2px; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .az { display: flex; flex-wrap: wrap; gap: 2px; }
+  .az a { min-width: 28px; text-align: center; padding: 3px 4px; border-radius: 6px; font-family: var(--head); font-weight: 600; font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+  .az a:hover { background: var(--card-2); color: var(--accent); }
+  .count { margin: 0; font-size: 0.85rem; color: var(--muted); min-height: 1em; }
+  .grupo { scroll-margin-top: 230px; padding-top: 28px; }
+  .grupo h2 { font-size: 1.6rem; color: var(--accent); border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 12px; }
+  .grupo ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+  .grupo a { display: grid; gap: 6px; height: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+  .grupo a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .t { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .t strong { font-family: var(--head); font-weight: 600; font-size: 1rem; line-height: 1.3; }
+  .t small { color: var(--muted); font-size: 0.75rem; }
+  .t img { width: 22px; height: 22px; border-radius: 6px; }
+  .sym { display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 4px; border-radius: 5px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.7rem; }
+  .d { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+  .c { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .vacio { padding: 40px 0; color: var(--muted); }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .tools { position: static; }
+    .grupo ul { grid-template-columns: 1fr; }
+    .grupo { scroll-margin-top: 80px; }
+  }
+</style>

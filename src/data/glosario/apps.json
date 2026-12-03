@@ -1,0 +1,18 @@
+[
+  {"t":"App marketing","a":["Marketing de aplicaciones"],"d":"Conjunto de estrategias para conseguir instalaciones, activar y retener usuarios de una aplicación móvil.","u":"Combina campañas de instalación, ASO, notificaciones y medición con MMP."},
+  {"t":"ASO","a":["App Store Optimization"],"d":"Optimización de la ficha de una app en App Store y Google Play (nombre, ícono, capturas, descripción y reseñas) para aparecer más y convertir mejor.","u":"Es el SEO de las aplicaciones."},
+  {"t":"MMP","a":["Mobile measurement partner"],"d":"Plataforma externa que mide instalaciones y eventos de apps y los atribuye a cada red publicitaria, como AppsFlyer, Adjust o Branch.","u":"Da una vista neutral cuando inviertes en varias redes."},
+  {"t":"Deep link","a":["Enlace profundo"],"d":"Enlace que abre una pantalla específica dentro de una app, no solo su inicio.","u":"Mejora la conversión de anuncios y correos que llevan a un producto concreto."},
+  {"t":"Deferred deep link","a":["Enlace profundo diferido"],"d":"Enlace profundo que, si la app no está instalada, lleva a la tienda y después de instalarla abre la pantalla correcta.","u":"Evita perder el contexto del anuncio después de la descarga."},
+  {"t":"Notificación push","a":["Push notification"],"d":"Mensaje que una app envía al teléfono del usuario aunque no la tenga abierta.","u":"Sirve para retener y reactivar usuarios; abusar de ellas provoca desinstalaciones."},
+  {"t":"DAU","a":["Usuarios activos diarios","Daily active users"],"d":"Cantidad de usuarios únicos que usan una app o servicio en un día.","u":"Junto con MAU mide qué tan habitual es el uso."},
+  {"t":"MAU","a":["Usuarios activos mensuales","Monthly active users"],"d":"Cantidad de usuarios únicos que usan una app o servicio en un mes.","u":"La relación DAU/MAU indica la frecuencia de uso."},
+  {"t":"Retención día 1","a":["D1 retention"],"d":"Porcentaje de usuarios que vuelven a abrir una app el día siguiente a instalarla. También se mide al día 7 y 30.","u":"Es el indicador más temprano de la calidad de usuarios que traen las campañas."},
+  {"t":"In-app purchase","a":["Compra dentro de la app","IAP"],"d":"Compra que el usuario hace dentro de una aplicación, como contenido, suscripciones o funciones extra.","u":"Es el evento de valor que conviene enviar a las campañas de apps."},
+  {"t":"Install","a":["Instalación"],"d":"Descarga e instalación de una app por parte de un usuario.","u":"No basta con optimizar instalaciones: importa qué hacen después."},
+  {"t":"Onboarding","a":["Incorporación"],"d":"Experiencia inicial que guía a un nuevo usuario o cliente para que entienda y empiece a usar un producto.","u":"Un buen onboarding sube la activación y la retención."},
+  {"t":"Activación","a":["Activation"],"d":"Momento en que un nuevo usuario realiza la acción que demuestra que encontró valor en el producto.","u":"Definirla bien ayuda a optimizar campañas hacia usuarios que se quedan."},
+  {"t":"Freemium","d":"Modelo de negocio que ofrece una versión gratuita y cobra por funciones o capacidades avanzadas.","u":"La conversión de gratis a pago es su métrica clave."},
+  {"t":"Suscripción","a":["Subscription"],"d":"Modelo de cobro recurrente, mensual o anual, por acceso a un producto o servicio.","u":"Se gestiona con métricas como MRR, churn y LTV."},
+  {"t":"MRR","a":["Ingreso recurrente mensual","Monthly recurring revenue"],"d":"Ingreso mensual predecible que generan las suscripciones activas.","u":"Es la métrica central de negocios de suscripción."}
+]

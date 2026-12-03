@@ -80,7 +80,12 @@ for (const e of tabla.elementos) {
   lastmod.set(`/tabla/elemento/${slug}/`, tablaUpdated);
   priority.set(`/tabla/elemento/${slug}/`, 0.7);
 }
-for (const p of ['/blog/', '/linkedin/', '/sobre-mi/', '/guias/', '/herramientas/']) priority.set(p, 0.8);
+for (const p of ['/blog/', '/linkedin/', '/sobre-mi/', '/guias/', '/herramientas/', '/glosario/']) priority.set(p, 0.8);
+// Glosario: la fecha es la del último cambio de sus datos en GitHub
+let glosarioUpdated = PAGES_UPDATED;
+try {
+  glosarioUpdated = execSync('git log -1 --format=%cs -- src/data/glosario src/pages/glosario src/lib/glosario.ts').toString().trim() || new Date().toISOString().slice(0, 10);
+} catch {}
 for (const p of ['diagnostico-madurez', 'calculadora-hoyo-negro', 'calculadora-roas', 'calculadora-cac-ltv', 'calculadora-presupuesto', 'calculadora-test-ab']) priority.set(`/herramientas/${p}/`, 0.7);
 for (const p of ['/privacidad/', '/cookies/', '/terminos/']) priority.set(p, 0.2);
 
@@ -112,8 +117,8 @@ export default defineConfig({
       filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/'),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
-        const date = lastmod.get(path) ?? fechaGit(path) ?? PAGES_UPDATED;
-        return { ...item, lastmod: new Date(date).toISOString(), priority: priority.get(path) ?? 0.6 };
+        const date = lastmod.get(path) ?? (path.startsWith('/glosario/') ? glosarioUpdated : undefined) ?? fechaGit(path) ?? PAGES_UPDATED;
+        return { ...item, lastmod: new Date(date).toISOString(), priority: priority.get(path) ?? (path.startsWith('/glosario/') ? 0.5 : 0.6) };
       },
     }),
   ],

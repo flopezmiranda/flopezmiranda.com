@@ -6,6 +6,8 @@ import { getPosts } from '../utils';
 import { SHARES, postPath, postTitle, postCover } from '../data/linkedin';
 import { ELEMENTOS, CAPAS, NIVELES } from '../lib/tabla';
 import { SITE_URL, PERSON_ID } from '../seo';
+import { TERMINOS } from '../lib/glosario';
+const TOTAL_GLOSARIO = TERMINOS.length;
 
 const guides = (await getPosts()).filter((p) => p.data.exclusive);
 
@@ -58,6 +60,14 @@ const page = {
         <p class="muted">{ELEMENTOS.length} conceptos ordenados en {CAPAS.length} capas y {NIVELES.length} niveles de madurez. Ideal para ubicar en qué nivel está tu equipo y qué viene después.</p>
         <span class="go">Explorar la tabla →</span>
       </div>
+    </a>
+    <a class="card glo" href="/glosario/">
+      <div>
+        <p class="kicker">Nuevo · Glosario</p>
+        <h2>Marketing, datos e IA explicados en simple</h2>
+        <p class="muted">{TOTAL_GLOSARIO} términos: herramientas de IA de Google, Meta y TikTok, métricas, medición, SEO, CRM y más.</p>
+      </div>
+      <span class="go">Abrir el glosario →</span>
     </a>
   </section>
 
@@ -116,4 +126,7 @@ const page = {
   .res:hover { border-color: var(--accent); }
   @media (max-width: 960px) { .feature { grid-template-columns: 1fr; } .feature figure { border-right: 0; border-bottom: 1px solid var(--line); } .grid3 { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr; } .f-body { padding: 22px; } }
+  .glo { margin-top: 16px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .glo h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin: 6px 0; }
+  .glo p.muted { margin: 0; max-width: 60ch; }
 </style>

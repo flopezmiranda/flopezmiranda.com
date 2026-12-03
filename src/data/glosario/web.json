@@ -1,0 +1,22 @@
+[
+  {"t":"UX","a":["Experiencia de usuario","User experience"],"d":"Experiencia completa de una persona al usar un producto o sitio: facilidad, claridad, rapidez y satisfacción.","u":"Una mala UX en la landing arruina incluso la mejor campaña."},
+  {"t":"UI","a":["Interfaz de usuario","User interface"],"d":"Diseño visual e interactivo de una pantalla: botones, tipografías, colores y elementos con los que interactúa el usuario.","u":"Una interfaz clara reduce la fricción para convertir."},
+  {"t":"Fricción","a":["Friction"],"d":"Cualquier obstáculo que hace más difícil completar una acción, como formularios largos, pasos innecesarios o páginas lentas.","u":"Reducirla es la forma más directa de subir la conversión."},
+  {"t":"Above the fold","a":["Primera pantalla"],"d":"Parte de una página que se ve sin hacer scroll.","u":"Debe comunicar la propuesta de valor y el llamado a la acción."},
+  {"t":"Responsive","a":["Diseño adaptable"],"d":"Diseño web que se adapta automáticamente a distintos tamaños de pantalla.","u":"La mayoría del tráfico de anuncios llega desde celulares."},
+  {"t":"Mobile first","d":"Enfoque de diseño que parte por la versión móvil y luego se adapta a pantallas grandes.","u":"Refleja cómo navega hoy la mayoría de las personas."},
+  {"t":"Formulario","a":["Form"],"d":"Conjunto de campos que una persona completa para enviar sus datos, como contacto, cotización o registro.","u":"Cada campo extra reduce la conversión; pide solo lo necesario."},
+  {"t":"Microcopy","d":"Textos pequeños de una interfaz, como etiquetas de botones, mensajes de error o ayudas en formularios.","u":"Cambiar el texto de un botón puede mover la conversión."},
+  {"t":"Accesibilidad web","a":["Web accessibility"],"d":"Diseño de sitios que pueden usar todas las personas, incluidas las que tienen discapacidades visuales, auditivas o motoras.","u":"Mejora la experiencia de todos y también ayuda al SEO."},
+  {"t":"Dominio","a":["Domain"],"d":"Nombre único de un sitio web en internet, como flopezmiranda.com.","u":"Un dominio propio es un activo de marca y de SEO."},
+  {"t":"Hosting","a":["Alojamiento web"],"d":"Servicio que guarda los archivos de un sitio y lo hace disponible en internet.","u":"Influye en la velocidad y la estabilidad del sitio."},
+  {"t":"CDN","a":["Red de distribución de contenido"],"d":"Red de servidores en distintas partes del mundo que entrega el contenido de un sitio desde el punto más cercano al usuario.","u":"Hace que el sitio cargue más rápido."},
+  {"t":"HTTPS","d":"Versión segura del protocolo web que cifra la información entre el navegador y el sitio.","u":"Es obligatorio para la confianza, el SEO y los pagos."},
+  {"t":"CMS","a":["Gestor de contenidos","Content management system"],"d":"Sistema para crear y administrar el contenido de un sitio sin programar, como WordPress.","u":"Permite que marketing publique y edite páginas de forma autónoma."},
+  {"t":"Sitio estático","a":["Static site"],"d":"Sitio web cuyas páginas se generan de antemano y se sirven tal cual, sin procesarse en cada visita.","u":"Es muy rápido, seguro y barato de alojar."},
+  {"t":"Pop-up","a":["Ventana emergente"],"d":"Ventana que aparece sobre el contenido de una página para destacar una oferta, suscripción o aviso.","u":"Útil para captar correos si no interrumpe en mal momento."},
+  {"t":"Chat en vivo","a":["Live chat"],"d":"Herramienta de conversación en tiempo real dentro de un sitio web, atendida por personas o bots.","u":"Resuelve dudas en el momento de compra."},
+  {"t":"Prueba de usabilidad","a":["Usability test"],"d":"Observación de personas reales usando un sitio o producto para detectar problemas.","u":"Cinco usuarios bastan para encontrar la mayoría de los problemas graves."},
+  {"t":"Arquitectura de información","a":["Information architecture"],"d":"Organización y estructura del contenido de un sitio para que sea fácil de encontrar y entender.","u":"Ayuda a usuarios y buscadores a la vez."},
+  {"t":"Breadcrumbs","a":["Migas de pan"],"d":"Ruta de navegación que muestra dónde está el usuario dentro del sitio, como Inicio › Glosario › ROAS.","u":"Mejora la navegación y aparece en los resultados de Google."}
+]

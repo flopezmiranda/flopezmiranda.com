@@ -1,0 +1,148 @@
+---
+// Una página por término del glosario: /glosario/ai-max-para-search/, etc.
+// Los términos que vienen de la Tabla periódica no tienen página aquí: su ficha está en /tabla/elemento/…
+import Base from '../../layouts/Base.astro';
+import { PROPIOS, TERMINOS, type Termino } from '../../lib/glosario';
+import { SITE_URL, PERSON_ID, faqPage } from '../../seo';
+
+export function getStaticPaths() {
+  return PROPIOS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Termino };
+const url = `${SITE_URL}${t.url}`;
+const recortar = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s);
+const description = recortar(`${t.termino}: ${t.definicion} ${t.uso}`, 158);
+const base = `${t.termino}: qué es y para qué sirve`;
+const fullTitle = base.length <= 60 ? base : t.termino.length <= 50 ? `Qué es ${t.termino}` : t.termino;
+const i = TERMINOS.indexOf(t);
+const prev = TERMINOS[(i - 1 + TERMINOS.length) % TERMINOS.length];
+const next = TERMINOS[(i + 1) % TERMINOS.length];
+
+const schema = [
+  {
+    '@type': 'DefinedTerm',
+    '@id': `${url}#termino`,
+    name: t.termino,
+    alternateName: t.alias.length ? t.alias : undefined,
+    description: t.definicion,
+    url,
+    inDefinedTermSet: { '@id': `${SITE_URL}/glosario/#glosario` },
+    author: { '@id': PERSON_ID },
+  },
+  faqPage([
+    { q: `¿Qué es ${t.termino}?`, a: t.definicion },
+    { q: `¿Para qué sirve ${t.termino}?`, a: t.uso },
+  ]),
+];
+---
+
+<Base
+  title={t.termino}
+  fullTitle={fullTitle}
+  description={description}
+  type="article"
+  schema={schema}
+  crumbs={[{ name: 'Glosario', path: '/glosario/' }, { name: t.termino, path: t.url }]}
+>
+  <article class="section container narrow term">
+    <a class="back" href="/glosario/">← Glosario</a>
+    <p class="meta">
+      <a class="cat" href={`/glosario/?cat=${t.catSlug}`}>{t.categoria}</a>
+      {t.plataforma && (
+        <span class="plat">
+          {t.logo && <img src={t.logo} alt="" width="22" height="22" />}
+          {t.plataforma}
+        </span>
+      )}
+    </p>
+    <h1>{t.termino}</h1>
+    {t.alias.length > 0 && <p class="alias">También: {t.alias.join(' · ')}</p>}
+
+    <section class="box">
+      <h2>Qué es</h2>
+      <p class="def">{t.definicion}</p>
+    </section>
+    <section class="box">
+      <h2>Para qué sirve</h2>
+      <p>{t.uso}</p>
+    </section>
+    {t.estado && <p class="nota">⚠️ {t.estado}</p>}
+    {t.plataforma && (
+      <p class="rev">
+        Información revisada en diciembre de 2026. Las plataformas cambian sus funciones a menudo
+        {t.fuente ? <>; revisa la <a href={t.fuente} target="_blank" rel="noopener">fuente oficial</a>.</> : '.'}
+      </p>
+    )}
+
+    {t.relacionados.length > 0 && (
+      <section class="rel">
+        <h2>Para entender {t.termino}, conviene conocer</h2>
+        <ul>
+          {t.relacionados.map((r) => (
+            <li>
+              <a href={r.url}>
+                <span class="rt">
+                  {r.tabla ? <b class="sym" style={`--c:${r.tabla.color}`}>{r.tabla.simbolo}</b> : r.logo && <img src={r.logo} alt="" width="20" height="20" loading="lazy" />}
+                  <strong>{r.termino}</strong>
+                </span>
+                <span class="rd">{recortar(r.definicion, 140)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="card cta">
+      <div>
+        <p class="kicker">Sigue aprendiendo</p>
+        <p class="cta-t">Pon a prueba lo que sabes con el diagnóstico de 20 casos o explora la Tabla periódica del performance marketing.</p>
+      </div>
+      <div class="cta-b">
+        <a class="btn btn-primary" href="/herramientas/diagnostico-madurez/">Hacer el diagnóstico</a>
+        <a class="btn" href="/tabla/">Ver la tabla</a>
+      </div>
+    </div>
+
+    <nav class="pn" aria-label="Otros términos">
+      <a href={prev.url} rel="prev">← {prev.termino}</a>
+      <a href={next.url} rel="next">{next.termino} →</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .term { padding-top: 48px; }
+  .back { display: inline-block; margin-bottom: 18px; font-family: var(--head); font-size: 0.82rem; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+  .cat { font-family: var(--head); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .plat { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; }
+  .plat img { width: 22px; height: 22px; border-radius: 6px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 10px 0 8px; overflow-wrap: anywhere; }
+  .alias { margin: 0 0 22px; color: var(--muted); }
+  .box { margin-top: 22px; }
+  .box h2 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .box p { margin: 0; font-size: 1.12rem; line-height: 1.65; }
+  .box .def { font-size: 1.25rem; font-weight: 500; }
+  .nota { margin: 20px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); font-size: 0.92rem; }
+  .rev { margin: 16px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .rev a { color: var(--accent); }
+  .rel { margin-top: 40px; }
+  .rel h2 { font-size: 1.3rem; margin-bottom: 12px; }
+  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .rel a { display: grid; gap: 6px; height: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--text); }
+  .rt { display: flex; align-items: center; gap: 8px; }
+  .rt strong { font-family: var(--head); font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+  .rd { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  .rel a:hover { border-color: var(--accent); }
+  .rel img { width: 20px; height: 20px; border-radius: 5px; }
+  .sym { display: grid; place-items: center; min-width: 28px; height: 22px; padding: 0 4px; border-radius: 5px; background: color-mix(in srgb, var(--c) 55%, white); border: 1px solid color-mix(in srgb, var(--c), black 12%); color: #14171c; font-family: var(--head); font-weight: 800; font-size: 0.68rem; }
+  .cta { margin-top: 44px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .cta-t { margin: 4px 0 0; max-width: 46ch; font-family: var(--head); font-weight: 600; }
+  .cta-b { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin: 28px 0 60px; font-family: var(--head); font-size: 0.88rem; }
+  .pn a { color: var(--muted); text-decoration: none; max-width: 48%; }
+  .pn a:hover { color: var(--accent); }
+  .pn a[rel='next'] { text-align: right; }
+</style>
