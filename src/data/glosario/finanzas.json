@@ -1,0 +1,18 @@
+[
+  {"t":"ROI","a":["Retorno sobre la inversión","Return on investment"],"d":"Ganancia obtenida por una inversión dividida por su costo, expresada normalmente como porcentaje.","u":"A diferencia del ROAS, considera la utilidad y todos los costos, no solo las ventas."},
+  {"t":"Margen bruto","a":["Gross margin"],"d":"Porcentaje del precio que queda después de restar el costo directo del producto vendido.","u":"Es el primer dato para saber cuánto puedes invertir en adquirir una venta."},
+  {"t":"COGS","a":["Costo de ventas","Cost of goods sold"],"d":"Costos directos de producir o adquirir los productos vendidos en un período.","u":"Se resta de las ventas para obtener el margen bruto."},
+  {"t":"EBITDA","d":"Resultado operativo de una empresa antes de intereses, impuestos, depreciaciones y amortizaciones.","u":"Es una de las métricas que mira la gerencia para evaluar la rentabilidad del negocio."},
+  {"t":"Punto de equilibrio","a":["Break-even point"],"d":"Nivel de ventas en que los ingresos cubren exactamente todos los costos, sin ganancias ni pérdidas.","u":"Sirve para saber cuánto hay que vender para que una campaña o negocio sea viable."},
+  {"t":"Costos fijos","a":["Fixed costs"],"d":"Costos que no cambian con el volumen de ventas en el corto plazo, como sueldos, arriendo o licencias.","u":"No se consideran al calcular el ROAS de equilibrio de cada venta."},
+  {"t":"Costos variables","a":["Variable costs"],"d":"Costos que aumentan con cada venta, como el producto, el envío, las comisiones de pago y las devoluciones.","u":"Se restan del precio para obtener el margen de contribución."},
+  {"t":"OPEX","a":["Gasto operacional"],"d":"Gastos necesarios para operar el negocio en el día a día, como publicidad, sueldos y servicios.","u":"La inversión en medios suele registrarse como OPEX."},
+  {"t":"CAPEX","a":["Inversión de capital"],"d":"Inversión en activos de largo plazo, como equipos, infraestructura o desarrollo de plataformas.","u":"Algunos desarrollos tecnológicos de marketing se tratan como CAPEX."},
+  {"t":"Presupuesto de marketing","a":["Marketing budget"],"d":"Monto que una empresa destina a marketing en un período, incluyendo medios, producción, herramientas y equipo.","u":"Se suele definir como porcentaje de las ventas o según objetivos de crecimiento."},
+  {"t":"Flujo de caja","a":["Cash flow"],"d":"Diferencia entre el dinero que entra y el que sale de una empresa en un período.","u":"Un CAC que se recupera en muchos meses exige más caja para crecer."},
+  {"t":"Valor presente","a":["Present value"],"d":"Valor actual de un monto que se recibirá en el futuro, descontado por una tasa.","u":"Sirve para calcular un LTV más realista cuando el cliente paga durante años."},
+  {"t":"Tasa de descuento","a":["Discount rate"],"d":"Tasa usada para convertir ingresos futuros en su valor actual, considerando el costo del dinero y el riesgo.","u":"Se usa en proyecciones de LTV y evaluación de inversiones."},
+  {"t":"Elasticidad precio","a":["Price elasticity"],"d":"Grado en que cambia la demanda de un producto cuando cambia su precio.","u":"Ayuda a decidir si un descuento atraerá suficientes ventas extra."},
+  {"t":"Contribución marginal","a":["Contribution"],"d":"Monto que aporta cada venta, o cada canal, para cubrir costos fijos y generar utilidad.","u":"Es la mejor base para comparar la rentabilidad real entre canales."},
+  {"t":"Forecast de ventas","a":["Pronóstico de ventas"],"d":"Proyección de las ventas futuras basada en datos históricos, pipeline y supuestos de mercado.","u":"Permite ajustar inversión y stock a tiempo."}
+]

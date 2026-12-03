@@ -1,0 +1,23 @@
+[
+  {"t":"Marketing B2B","a":["Business to business"],"d":"Marketing dirigido a empresas que compran productos o servicios para su operación, con ciclos de venta más largos y varios decisores.","u":"Combina contenido experto, LinkedIn, eventos, ABM y ventas consultivas."},
+  {"t":"Marketing B2C","a":["Business to consumer"],"d":"Marketing dirigido a consumidores finales que compran para uso personal.","u":"Suele tener decisiones más rápidas y emocionales que el B2B."},
+  {"t":"Comité de compra","a":["Buying committee"],"d":"Grupo de personas que participan en una decisión de compra B2B, como usuarios, jefes, finanzas y tecnología.","u":"Cada integrante necesita mensajes distintos."},
+  {"t":"Demanda dormida","a":["Dark funnel","Embudo oscuro"],"d":"Conversaciones y consumo de contenido que influyen en una compra pero no se pueden rastrear, como recomendaciones, comunidades o podcasts.","u":"Explica por qué muchas ventas B2B parecen llegar de forma directa."},
+  {"t":"Atribución autorreportada","a":["Self-reported attribution"],"d":"Pregunta abierta al cliente, como “¿cómo nos conociste?”, para saber qué lo trajo realmente.","u":"Revela canales invisibles para la atribución digital."},
+  {"t":"Caso de éxito","a":["Case study"],"d":"Contenido que cuenta cómo un cliente resolvió un problema con tu producto, con datos concretos.","u":"Es una de las piezas más persuasivas en B2B."},
+  {"t":"Webinar","d":"Seminario en línea en vivo o grabado para educar a una audiencia sobre un tema.","u":"Genera leads calificados y posiciona como experto."},
+  {"t":"Demo","a":["Demostración comercial"],"d":"Presentación en que el equipo comercial muestra el producto funcionando para un prospecto.","u":"Suele ser la conversión clave en empresas de software."},
+  {"t":"Prueba gratuita","a":["Free trial"],"d":"Período en que un cliente puede usar un producto sin pagar para evaluarlo.","u":"La tasa de conversión de prueba a pago es la métrica central."},
+  {"t":"SaaS","a":["Software como servicio"],"d":"Modelo de software que se usa por internet y se cobra por suscripción.","u":"Sus métricas clave son MRR, churn, CAC y LTV."},
+  {"t":"Relaciones públicas","a":["PR","Public relations"],"d":"Gestión de la reputación y la relación de una organización con medios, comunidades y públicos de interés.","u":"Genera menciones de terceros que dan credibilidad y también enlaces."},
+  {"t":"Comunicado de prensa","a":["Press release","Nota de prensa"],"d":"Texto que una organización envía a los medios para anunciar una noticia.","u":"Funciona mejor con una noticia real y datos concretos."},
+  {"t":"Free press","a":["Publicity","Prensa ganada"],"d":"Cobertura en medios que una marca obtiene sin pagar por el espacio.","u":"Suma credibilidad, alcance y menciones útiles para SEO y GEO."},
+  {"t":"Vocero","a":["Spokesperson"],"d":"Persona designada para hablar en nombre de una organización ante medios y públicos.","u":"Un vocero preparado protege la reputación en momentos clave."},
+  {"t":"Gestión de crisis","a":["Crisis management"],"d":"Plan y acciones para responder a un evento que amenaza la reputación de una organización.","u":"Responder rápido, con transparencia y un mensaje claro reduce el daño."},
+  {"t":"Reputación online","a":["Online reputation"],"d":"Percepción que existe de una marca o persona en internet, formada por reseñas, menciones, noticias y redes.","u":"Influye en la conversión y en lo que responden los asistentes de IA."},
+  {"t":"Reseñas","a":["Reviews"],"d":"Opiniones públicas de clientes sobre un producto, servicio o negocio en plataformas o tiendas.","u":"Son una de las principales pruebas sociales y señales de SEO local."},
+  {"t":"Earned media","a":["Medios ganados"],"d":"Exposición que una marca obtiene gracias a terceros: menciones en prensa, recomendaciones, reseñas o contenido compartido.","u":"Es la más creíble de las tres categorías de medios."},
+  {"t":"Owned media","a":["Medios propios"],"d":"Canales que controla la marca, como su sitio web, newsletter, blog, app y perfiles en redes.","u":"Construyen audiencia propia que no depende de pagar por alcance."},
+  {"t":"Paid media","a":["Medios pagados"],"d":"Exposición que una marca compra, como anuncios en buscadores, redes, televisión o vía pública.","u":"Da escala y control, pero se detiene cuando dejas de pagar."},
+  {"t":"PESO","a":["Modelo PESO"],"d":"Modelo que integra medios pagados, ganados, compartidos y propios (paid, earned, shared y owned) en una misma estrategia.","u":"Ayuda a que cada canal potencie a los demás."}
+]

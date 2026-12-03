@@ -46,6 +46,12 @@ export const CATEGORIAS: Record<string, string> = {
   apps: 'Apps y mobile',
   datos: 'Datos y estadística',
   web: 'Web y UX',
+  plataformas: 'Plataformas y formatos',
+  medios: 'Medios tradicionales',
+  martech: 'Herramientas martech',
+  investigacion: 'Investigación de mercado',
+  finanzas: 'Finanzas para marketers',
+  'b2b-pr': 'B2B y relaciones públicas',
   tabla: 'Tabla periódica',
 };
 
@@ -60,6 +66,7 @@ const LOGOS: [RegExp, string][] = [
   [/amazon/i, 'amazon'],
   [/openai/i, 'openai'],
   [/perplexity/i, 'perplexity'],
+  [/spotify/i, 'spotify'],
 ];
 
 export const slugify = (t: string) =>
