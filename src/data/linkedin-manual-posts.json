@@ -1,5 +1,64 @@
 [
   {
+    "id": "manual-2026-12-11-ask-advisor-agente-de-ia-de-google-ads",
+    "date": "2026-12-11",
+    "url": "https://lnkd.in/p/d5XVX5sb",
+    "headline": "¡ES UN HECHO! 😱 Google Ads ya no solo recomienda... ¡COMENZÓ A EJECUTAR!",
+    "text": "¡ES UN HECHO! 😱 Google Ads ya no solo recomienda... ¡COMENZÓ A EJECUTAR!\n\nDurante años, Google nos dio\nrecomendaciones dentro de la cuenta.\nAlgunas buenas, otras no tanto, pero\nsiempre era uno quien tenía que\nhacer el trabajo.\n\nLes explico con lujo de detalle.\n\nHasta hace poco, Google tenía\nasistentes separados: Ads Advisor\ndentro de Google Ads y Analytics\nAdvisor dentro de GA4.\n\nEn Google Marketing Live, en\nmayo de este año, los unificó\nen uno solo: Ask Advisor.\n\n¿Qué carajo es Ask Advisor?\n\nEs un agente de IA construido\nsobre Gemini (ya actualizado a\nGemini 3 además) que conecta\nGoogle Ads, Analytics, Merchant\nCenter y Google Marketing Platform.\n\n🤷‍♂️ ¿Pero es que QUÉ ME DECI?\n\nY también está disponible en la\napp móvil de Google Ads.\n\nLa diferencia con un chatbot es que\nno solo responde, sino que entiende el\ncontexto de tu cuenta y puede\nejecutar cambios.\n\nUn ejemplo que muestra Google es\ncuando le dices \"encuentra nuevos\nclientes para mis productos de\ncuidado capilar\" y Ask Advisor toma\nlos productos desde Merchant Center\ny arma la campaña en Google Ads.\n\n¡TE ARMA LA CAMPAÑA DE UN PROMPT!\n\nDe la idea al lanzamiento en pocos clics.\nPero el caso que más me voló la\ncabeza es el del tracking.\n\n🤓🍟 LEE ESTO, PAPA FRITA.\n\n1️⃣ Detecta que una etiqueta dejó de funcionar\n2️⃣ Con tu permiso, abre tu sitio y escanea la tienda\n3️⃣ Espera mientras tú haces una compra de prueba\n4️⃣ Lee el monto, la moneda y el ID del pedido\n5️⃣ Te propone la corrección de las etiquetas.\n\nY nada cambia hasta que tú lo apruebas.\n\n(🔒 Adiós, cerremos por fuera)\n\nPiensen, un tag roto un viernes en\nla tarde puede dejar a tus campañas\nde Shopping y PMax optimizando\na ciegas todo el fin de semana.\n\nHoy eso se detecta tarde y se\narregla a mano. #siono\n\nY ojo, Ask Advisor puede hacer más:\n\n⭢ Analizar la diversidad de tus\nactivos creativos y tu Ad Strength.\n\n⭢ Proponer titulares, descripciones e imágenes.\n\n⭢ Crear borradores de Performance Max\ny Demand Gen a partir de tus objetivos.\n\n⭢ Ajustar configuraciones de la cuenta,\ncomo sumar nuevos países o crear\nreglas automáticas\n\nEsto es clave para los equipos de Growth,\nesto puede liberar muchísimas horas de\nconfiguración y diagnóstico.\n\n¡BASTA!\nJajajajaja...\n\nYa, pero un segundo. 3 puntos a considerar:\n\n📌 Sigue en beta y solo para cuentas\nen inglés (Gringos pretenciosos) y no está\ndisponible en cuentas MCC.\n\nLa reparación de tracking se está\ndesplegando de a poco y aún no\ntiene fecha exacta para todos.\n\n📌 El humano sigue en el loop: tú\ndas el permiso, tú haces la compra\nde prueba y tú apruebas cada cambio.\n\n📌 Sí, es verdad, un agente puede\narreglar una etiqueta, pero no arregla\nuna señal que mide lo incorrecto. Si tu\nconversión es un form-fill que nunca cierra,\nel agente va a optimizar más rápido,\nhacia el lugar equivocado.\n\nMenos tiempo en setup.\nMás tiempo en criterio.\nEse es el nuevo trabajo.\n\n¡Así nomás!\n\n👋 Buen día, gente. Ocupen Ask Advisor.",
+    "words": 502,
+    "slug": "ask-advisor-agente-de-ia-de-google-ads",
+    "tags": [
+      "siono"
+    ],
+    "category": "IA",
+    "recent": true,
+    "manual": true,
+    "image": "/img/posts/ask-advisor-agente-de-ia-de-google-ads.jpg",
+    "imageSize": [
+      1600,
+      900
+    ],
+    "imageAlt": "Ask Advisor, el agente de IA de Google Ads que arma campañas, revisa activos y repara el tracking."
+  },
+  {
+    "id": "manual-2026-12-10-auto-detected-purchases-meta-ventas-en-chats",
+    "date": "2026-12-10",
+    "url": "https://lnkd.in/p/dFhMbcRD",
+    "headline": "Meta empezó a meterse en tus conversaciones para saber tus ventas.",
+    "text": "Meta empezó a meterse en tus conversaciones para saber tus ventas.\n\n... Saber quién compra y así cambiar TODO.\n\nDesde diciembre del 2026\nAds Manager tiene una\nmétrica nueva:\n\n🚨 Auto detected purchases.\n\nLa idea es simple. Muchas ventas\nno pasan por una web, se cierran en\nun chat de WhatsApp, Instagram\no Messenger.\n\nHasta ahora, si no enviabas ese\nevento, para Meta esa venta no\nexistía. Ahora Meta lee la secuencia\nde la conversación:\n\n1️⃣ El usuario pregunta por un producto\n2️⃣ El negocio le comparte un link para comprar\n3️⃣ El usuario confirma que hizo el pedido\n\nCon eso, la cuenta como compra\ndetectada automáticamente.\nDesde ahora vas a ver\ndos fuentes de compras:\n\n⭢ Reported: Las que informa\ntu negocio con integraciones o eventos.\n\n⭢ Auto-detected: Las que Meta\ninfiere a partir de señales en el chat.\n\nPara ver la diferencia en Ads Manager:\n\nColumns\n↪︎ Breakdown\n↪︎ By Action\n↪︎ Messaging Purchase Source\n\n⚠️ OJO: Meta la define como\nuna métrica estimada y en desarrollo.\nNo es una transacción confirmada\ny no reemplaza las ventas reales\nde tu CRM. Además, por ahora\nno está disponible en Europa\nni en Japón.\n\nYa, ahora la firme...\n\nEsto es interesante para los funnels\nconversacionales, porque Meta ya\nno se conforma con mirar qué\nevento le llega desde tu web.\n\nAhora intenta entender qué\npasa dentro del chat y vuelve a\nlo mismo de siempre. El algoritmo\noptimiza con las señales que tiene.\nSi tú no le das la señal, la va a inferir.\n\n3 recomendaciones que leí:\n\n1️⃣ Úsala como señal complementaria,\nno como fuente de verdad.\n\n2️⃣ Compárala contra tu CRM antes\nde tomar decisiones de presupuesto.\n\n3️⃣ Si vendes por chat, mejor aún.\nEnvía tú el evento de compra real,\nporque una compra estimada sirve,\npero una compra confirmada vale más.\n\n¿Ya la viste aparecer en tus cuentas?\nRevisen por favor...\n\n🧠 ¡Mucho éxito!",
+    "words": 309,
+    "slug": "auto-detected-purchases-meta-ventas-en-chats",
+    "tags": [],
+    "category": "Performance",
+    "recent": true,
+    "manual": true,
+    "image": "/img/posts/auto-detected-purchases-meta-ventas-en-chats.jpg",
+    "imageSize": [
+      1600,
+      900
+    ],
+    "imageAlt": "Meta ya detecta las ventas de tus chats de WhatsApp, Instagram y Messenger: Auto detected purchases."
+  },
+  {
+    "id": "manual-2026-12-09-como-funcionan-las-senales-en-tus-campanas",
+    "date": "2026-12-09",
+    "url": "https://lnkd.in/p/dbi3PvXT",
+    "headline": "Ejemplo EXPLÍCITO de cómo funcionan las señales en tus campañas.",
+    "text": "Ejemplo EXPLÍCITO de cómo funcionan las señales en tus campañas.\n\n¿Se han leído el horóscopo\nalguna vez?\n\nBueno, ahora se los leo.\n\n♌️ Horóscopo para tu campaña\nesta semana: Mucho movimiento,\nmucha conversación y\ncero compromiso.\n\nCERO.\n\nNo es mala suerte.\nEs que le enseñaste a\ncelebrar formularios.\n\nEl algoritmo no ve tu negocio.\nVe los eventos que le envías.\n\nSi le mandas clics, te trae clics.\nSi le mandas leads, te trae leads.\nSi le mandas ventas, empieza a buscar compradores.\n\nEn la gráfica está el recorrido completo.\n\n➡️ Eventos: Todo lo que pasa,\ndesde un PageView hasta\nuna escritura firmada (Mi rubro,\nel Real Estate)\n\n➡️ Capa de señales: Captura,\nidentidad (email y teléfono\nhasheados), deduplicación,\nvalor y Conversions API.\n\n➡️ Algoritmo: Con eso decide\naudiencia, puja, creatividad\ny entrega.\n\n➡️ Loop: Cada resultado vuelve\ncomo una nueva señal.\n\nFíjate en las líneas:\n\n⚪ Las grises son volumen:\n- Muchas señales, cerca del clic.\n\n🔴 Las rojas son valor:\n- Pocas señales, cerca de la venta.\n\nLa mayoría de las cuentas\nalimenta al algoritmo solo con\nlas grises y después se sorprende\nde que le traiga más de lo mismo.\n\nEn real estate se nota el doble.\nEntre un lead y una escritura pasan semanas, visitas y conversaciones\nque la plataforma nunca ve si no\nse las mandas.\n\nLo que haría esta semana:\n\n✅ Mapear qué eventos de\nvalor ya existen en tu CRM.\n\n✅ Mandarlos por Conversions API,\naunque pasen offline.\n\n✅ Darle a cada evento un valor\nsegún qué tan cerca está de la venta.\n\nUna campaña genera resultados.\nUna arquitectura de señales genera aprendizaje.\n\nY el horóscopo cambia. (😅🤷🏻)\nMe puse astrológico...\n\n👏🏻 Un abrazo!",
+    "words": 266,
+    "slug": "como-funcionan-las-senales-en-tus-campanas",
+    "tags": [],
+    "category": "Datos",
+    "recent": true,
+    "manual": true,
+    "image": "/img/posts/como-funcionan-las-senales-en-tus-campanas.jpg",
+    "imageSize": [
+      1600,
+      900
+    ],
+    "imageAlt": "Cómo funcionan las señales en tus campañas: eventos, capa de señales, algoritmo y loop."
+  },
+  {
     "id": "manual-2026-12-04-7-cosas-que-podras-hacer-con-los-reportes-de-ia",
     "date": "2026-12-04",
     "url": "https://www.linkedin.com/in/flopezmiranda/recent-activity/all/",
