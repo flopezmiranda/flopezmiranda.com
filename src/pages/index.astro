@@ -13,7 +13,7 @@ const guides = posts.filter((p) => p.data.exclusive).slice(0, 3);
 const countBy = (cat: string) => posts.filter((p) => p.data.category === cat).length;
 // La publicación más nueva va destacada con su portada; la lista "Lo último" muestra las siguientes
 const nueva = POST_PAGES[0];
-const nuevaImg = nueva ? nueva.image ?? postCover(nueva.id) : undefined;
+const nuevaImg = nueva ? nueva.ogImage ?? nueva.image ?? postCover(nueva.id) : undefined;
 const nuevaResumen = nueva
   ? (() => {
       const cuerpo = noEmoji(nueva.text.replace(/#(\p{L}[\p{L}\p{N}_]*)/gu, '$1').split('\n').slice(1).join(' ')).replace(/\s+/g, ' ').trim();

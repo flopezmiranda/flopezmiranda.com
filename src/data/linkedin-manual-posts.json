@@ -13,12 +13,13 @@
     "category": "IA",
     "recent": true,
     "manual": true,
-    "image": "/img/posts/ask-advisor-agente-de-ia-de-google-ads.jpg",
+    "image": "/img/posts/ask-advisor-agente-de-ia-de-google-ads.webp",
     "imageSize": [
-      1600,
-      900
+      1080,
+      1350
     ],
-    "imageAlt": "Ask Advisor, el agente de IA de Google Ads que arma campañas, revisa activos y repara el tracking."
+    "imageAlt": "Gráfica: Google Ads ya no solo recomienda, ahora ejecuta. Las 20 acciones de Ask Advisor en cuatro partes: diagnóstico, creatividad, campañas y cuenta.",
+    "ogImage": "/img/posts/ask-advisor-agente-de-ia-de-google-ads.jpg"
   },
   {
     "id": "manual-2026-12-10-auto-detected-purchases-meta-ventas-en-chats",
@@ -32,12 +33,13 @@
     "category": "Performance",
     "recent": true,
     "manual": true,
-    "image": "/img/posts/auto-detected-purchases-meta-ventas-en-chats.jpg",
+    "image": "/img/posts/auto-detected-purchases-meta-ventas-en-chats.webp",
     "imageSize": [
-      1600,
+      1200,
       900
     ],
-    "imageAlt": "Meta ya detecta las ventas de tus chats de WhatsApp, Instagram y Messenger: Auto detected purchases."
+    "imageAlt": "Gráfica: Meta detecta compras dentro del chat de WhatsApp, Instagram y Messenger. Fuentes de compra: reportadas y auto-detectadas (estimadas).",
+    "ogImage": "/img/posts/auto-detected-purchases-meta-ventas-en-chats.jpg"
   },
   {
     "id": "manual-2026-12-09-como-funcionan-las-senales-en-tus-campanas",
@@ -51,12 +53,13 @@
     "category": "Datos",
     "recent": true,
     "manual": true,
-    "image": "/img/posts/como-funcionan-las-senales-en-tus-campanas.jpg",
+    "image": "/img/posts/como-funcionan-las-senales-en-tus-campanas.webp",
     "imageSize": [
-      1600,
-      900
+      810,
+      1013
     ],
-    "imageAlt": "Cómo funcionan las señales en tus campañas: eventos, capa de señales, algoritmo y loop."
+    "imageAlt": "Gráfica: cómo las señales alimentan tus campañas. Eventos (de PageView a venta), capa de señales (captura, identidad, deduplicación, valor y Conversions API) y algoritmo (audiencia, puja, creatividad y entrega).",
+    "ogImage": "/img/posts/como-funcionan-las-senales-en-tus-campanas.jpg"
   },
   {
     "id": "manual-2026-12-04-7-cosas-que-podras-hacer-con-los-reportes-de-ia",
