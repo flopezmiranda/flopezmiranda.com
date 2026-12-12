@@ -11,6 +11,13 @@ const PAGES_UPDATED = '2026-11-07';
 
 // --- Fechas reales para el sitemap (Bing y Google las usan para decidir qué volver a rastrear) ---
 const blogDir = './src/content/blog';
+const gitFecha = (archivo) => {
+  try {
+    return execSync(`git log -1 --format=%cs -- "${archivo}"`).toString().trim() || undefined;
+  } catch {
+    return undefined;
+  }
+};
 const articles = fs
   .readdirSync(blogDir)
   .filter((f) => /\.mdx?$/.test(f))
@@ -19,7 +26,8 @@ const articles = fs
     const get = (k) => fm.match(new RegExp(`^${k}:\\s*'?([^'\\n]+)'?`, 'm'))?.[1]?.trim();
     return {
       path: `/blog/${f.replace(/\.mdx?$/, '')}/`,
-      date: get('updatedDate') ?? get('pubDate'),
+      // La más reciente entre la fecha del artículo y su último cambio en GitHub (una nota nueva con fecha antigua cuenta como reciente)
+      date: [get('updatedDate') ?? get('pubDate'), gitFecha(`${blogDir}/${f}`)].filter(Boolean).sort().at(-1),
       draft: get('draft') === 'true',
       exclusive: get('exclusive') === 'true',
     };
