@@ -3,7 +3,7 @@ import LinkedInButtons from '../components/LinkedInButtons.astro';
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import { PERSON_ID, SITE_URL, faqPage } from '../seo';
+import { PERSON_ID, ORG_ID, SITE_URL, faqPage } from '../seo';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../utils';
 
@@ -35,7 +35,7 @@ const article = {
   articleSection: exclusive ? 'Guía' : category,
   keywords: tags.join(', '),
   author: { '@id': PERSON_ID },
-  publisher: { '@id': PERSON_ID },
+  publisher: { '@id': ORG_ID },
   image: `${SITE_URL}${ogImage}`,
   ...(originalUrl ? { sameAs: originalUrl } : {}),
   ...(tldr ? { abstract: tldr } : {}),
@@ -52,6 +52,7 @@ const article = {
   imageAlt={`Portada del artículo: ${title}`}
   published={pubDate}
   modified={updatedDate ?? pubDate}
+  markdown={`/blog/${slug}.md`}
   schema={faq.length ? [article, faqPage(faq)] : [article]}
   crumbs={[{ name: 'Escritos', path: '/blog/' }, { name: title, path: Astro.url.pathname }]}
 >

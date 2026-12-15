@@ -4,6 +4,7 @@ import { LINKEDIN_URL, SOCIAL, SITE_DESCRIPTION } from './consts';
 export const SITE_URL = 'https://flopezmiranda.com';
 export const PERSON_ID = `${SITE_URL}/#felipe`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const ORG_ID = `${SITE_URL}/#marca`;
 
 export const person = {
   '@type': 'Person',
@@ -52,8 +53,32 @@ export const website = {
   name: 'Felipe López Miranda',
   description: SITE_DESCRIPTION,
   inLanguage: 'es-CL',
-  publisher: { '@id': PERSON_ID },
+  publisher: { '@id': ORG_ID },
   author: { '@id': PERSON_ID },
+};
+
+/** La marca del sitio como entidad (lo que leen buscadores y asistentes de IA para saber quién publica). */
+export const organization = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'Felipe López Miranda',
+  alternateName: 'flopezmiranda.com',
+  url: `${SITE_URL}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon-192.png`, width: 192, height: 192 },
+  image: `${SITE_URL}/img/retrato.webp`,
+  description:
+    'Sitio de Felipe López Miranda sobre marketing, datos e inteligencia artificial: guías, la Tabla periódica del performance marketing, un glosario y herramientas gratuitas.',
+  email: SOCIAL.email,
+  founder: { '@id': PERSON_ID },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Consultas y colaboraciones',
+    email: SOCIAL.email,
+    url: `${SITE_URL}/contacto/`,
+    availableLanguage: ['es'],
+  },
+  areaServed: 'Latinoamérica',
+  sameAs: [LINKEDIN_URL, SOCIAL.instagram].filter(Boolean),
 };
 
 export const podcast = {

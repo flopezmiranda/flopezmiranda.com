@@ -28,6 +28,7 @@ export const GET: APIRoute = async () => {
 - [Escritos](https://flopezmiranda.com/blog/): artículos y ediciones de su newsletter, ordenados por tema (Performance, Datos, IA, Branding y contenido).
 
 - [Contenido completo](https://flopezmiranda.com/llms-full.txt): texto íntegro de las guías y artículos, en un solo archivo.
+- Cada artículo también está en Markdown: agrega .md a su dirección sin la barra final (por ejemplo, https://flopezmiranda.com/blog/guia-meta-andromeda-como-entrenar-al-algoritmo.md).
 
 ## Guías exclusivas (lo más completo del sitio)
 ${posts.filter((p) => p.data.exclusive).map((p) => `- [${p.data.title}](https://flopezmiranda.com/blog/${p.id}/): ${p.data.tldr ?? p.data.description}`).join('\n')}

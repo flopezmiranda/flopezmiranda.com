@@ -1,5 +1,7 @@
 # flopezmiranda.com: todo el contenido es público y se puede indexar y citar.
 User-agent: *
+# Content Signals (contentsignals.org): se puede usar para buscar, responder con IA y entrenar modelos.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Buscadores y asistentes de IA: bienvenidos a leer y citar este sitio.

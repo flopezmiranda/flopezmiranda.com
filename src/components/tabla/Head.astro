@@ -11,7 +11,7 @@ import '../../styles/tabla.css';
 import Analitica from '../Analitica.astro';
 import { ADSENSE_CLIENT } from '../../consts';
 import { LINKEDIN_URL, BING_VERIFICATION } from '../../consts';
-import { person, website, breadcrumbs, type Crumb } from '../../seo';
+import { person, website, organization, breadcrumbs, type Crumb } from '../../seo';
 
 export interface Props {
   /** Título completo de la pestaña y de la tarjeta al compartir */
@@ -27,7 +27,7 @@ export interface Props {
 const { title, description, image, imageAlt, type = 'website', schema = [], crumbs } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const imageURL = new URL(image, Astro.site);
-const graph = { '@context': 'https://schema.org', '@graph': [website, person, ...schema, ...(crumbs ? [breadcrumbs(crumbs)] : [])] };
+const graph = { '@context': 'https://schema.org', '@graph': [website, organization, person, ...schema, ...(crumbs ? [breadcrumbs(crumbs)] : [])] };
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
