@@ -225,6 +225,8 @@ LOGOS = [
     ('googleanalytics', r'google analytics|\bga4\b'),
     ('google', r'\bgoogle\b(?! ads| analytics)'),
     ('openai', r'chatgpt|openai|\bgpt'),
+    ('claude', r'\bclaude\b|anthropic'),
+    ('gemini', r'gemini'),
     ('perplexity', r'perplexity'),
     ('amazon', r'amazon'),
     ('spotify', r'spotify'),
@@ -235,7 +237,7 @@ LOGO_DIR = ROOT / 'scripts' / 'assets' / 'logos'
 BRAND = {
     'googleads': '#4285F4', 'google': '#4285F4', 'meta': '#0467DF', 'facebook': '#0866FF', 'instagram': '#E1306C',
     'tiktok': '#FE2C55', 'linkedin': '#0A66C2', 'pinterest': '#E60023', 'youtube': '#FF0000', 'whatsapp': '#25D366',
-    'shopify': '#5E8E3E', 'googleanalytics': '#E37400', 'openai': '#10A37F', 'perplexity': '#1FB8CD',
+    'shopify': '#5E8E3E', 'googleanalytics': '#E37400', 'openai': '#10A37F', 'claude': '#D97757', 'gemini': '#7B6FD6', 'perplexity': '#1FB8CD',
     'amazon': '#FF9900', 'spotify': '#1DB954', 'mercadopago': '#00B1EA',
 }
 # Palabras del título que se destacan en amarillo
