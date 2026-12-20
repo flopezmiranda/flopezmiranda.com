@@ -22,6 +22,11 @@ En abril les dije que el funnel de Meta Ads era un sistema que aprende. Hoy ese 
 
 > **Nota:** esto no es verdad absoluta. Es mi lectura de metodología.
 
+<figure>
+<img src="/img/posts/funnel-de-meta-ads-diciembre-2026-un-sistema-que-opera.webp" alt="Infografía: funnel de Meta, diciembre 2026. TOFU interés: Advantage+ Audience, GEM + Andromeda y creatividad con IA. MOFU conversación: Meta Business Agent, Click-to-WhatsApp y Advantage+ Leads. BOFU revenue: CAPI + CRM, cliente nuevo o existente y valor, no volumen. Cada venta vuelve a Meta como señal" width="1200" height="1350" loading="lazy" decoding="async">
+<figcaption>En abril entrenábamos un sistema. Hoy también opera.</figcaption>
+</figure>
+
 ## ¿Qué cambió en TOFU (interés)?
 
 - **Abril:** inputs para entrenar la IA.
