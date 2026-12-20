@@ -75,3 +75,5 @@ El funnel ya no termina en la venta. Cada venta vuelve a Meta como señal y mejo
 La IA crea, elige, conversa y califica. Lo que no sabe es cuánto vale un cliente para tu negocio. **Eso se lo enseñas tú.**
 
 ¿Tu CRM ya le devuelve ventas a Meta o todavía le devuelve formularios? Si quieres calcular cuánto puedes pagar por cliente, usa la [calculadora de CAC y LTV](/herramientas/calculadora-cac-ltv/).
+
+Y para ver qué espera Google del marketing el próximo año, lee [las 5 tendencias para 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

@@ -74,3 +74,5 @@ Según Google: responde en 120 a 170 milisegundos, cuesta US$0,10 por millón de
 Los pasos 1 a 5 los haces tú en una tarde. Para el 6 y el 7 conviene sumar a alguien técnico.
 
 Si quieres entender por qué la señal importa tanto, lee [el motor de Meta Ads: 12 señales que entrenan al algoritmo](/blog/el-motor-de-meta-ads-12-senales-que-entrenan-al-algoritmo/) y [el funnel de Meta Ads de diciembre de 2026](/blog/funnel-de-meta-ads-diciembre-2026-un-sistema-que-opera/).
+
+Gemini Decision 2 calza con lo que Google anticipa para el próximo año: revisa [las 5 tendencias de marketing para 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

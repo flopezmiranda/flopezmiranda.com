@@ -79,3 +79,5 @@ Mientras tanto, Meta empuja su propio agente, Muse. Y no a todos les parece bien
 - **No construyas tu estrategia sobre un asistente genérico conectado a WhatsApp.** Meta ya demostró que puede cambiar las reglas y sacarte de su plataforma.
 
 Si todavía estás decidiendo si vender por WhatsApp, revisa [5 razones para ocupar WhatsApp y vender con marketing](/blog/5-razones-para-ocupar-whatsapp-y-vender-con-marketing/). Y si quieres comparar los asistentes, lee [ChatGPT vs. Claude vs. Gemini para performance marketing](/blog/chatgpt-vs-claude-vs-gemini-para-performance-marketing/).
+
+El comercio con agentes de IA es una de las [5 tendencias de marketing que Google anticipa para 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

@@ -61,3 +61,5 @@ Jefe, respire. Todavía necesitamos su presupuesto.
 Las herramientas de escritura **vienen habilitadas por defecto**. Configura accesos y respeta la aprobación. Ejecutar más rápido también puede ser equivocarse más rápido.
 
 Si quieres ver cómo armé un asistente que lee datos de Google y Meta sin tocar la cuenta, lee [cómo construí un Advisor de Paid Media en un día](/blog/como-construi-un-advisor-de-paid-media-con-ia-en-un-dia/).
+
+Y si quieres ver cómo Google imagina el marketing con agentes, lee [sus 5 predicciones para 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

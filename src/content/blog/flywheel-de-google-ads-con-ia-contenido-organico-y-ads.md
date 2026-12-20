@@ -66,3 +66,5 @@ En un [funnel](/glosario/embudo-de-conversion/), lo que sale por abajo se termin
 Porque la IA de Google aprende de las señales que le das. Un flywheel le entrega señales cada vez mejores: audiencias que ya mostraron interés, conversiones con valor y creatividades probadas. Mientras más gira la rueda, mejor aprende el algoritmo.
 
 ¿Quieres entender bien las campañas de la activación y la expansión? Está todo en la [guía de AI Max y Performance Max](/blog/guia-ai-max-y-performance-max-google-ads/). Y si te preguntas cómo controlar en qué canales gasta PMax, lee sobre [Channel Prioritization](/blog/channel-prioritization-google-ads-que-canales-reciben-presupuesto-primero/).
+
+Para ver cómo encaja este flywheel con lo que viene, lee [las 5 tendencias de marketing para 2027 según Google](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

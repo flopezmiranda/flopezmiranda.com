@@ -64,3 +64,5 @@ Aclaración importante: es una evaluación propia, basada en mi trabajo diario, 
 La que mejor resuelva la tarea que tienes enfrente. Yo uso más de una: una para pensar la estrategia y escribir, otra para armar estructuras y reportes. Lo que no cambia con ninguna IA es el criterio: la IA propone, tú decides.
 
 Si quieres ver un caso práctico, lee [cómo construí un Advisor de Paid Media con IA en un día](/blog/como-construi-un-advisor-de-paid-media-con-ia-en-un-dia/). Y para tareas puntuales, revisa las [8 herramientas con IA para mejorar tu performance marketing](/blog/8-simples-herramientas-con-ia-para-mejorar-tu-performance-marketing/).
+
+Y para ver hacia dónde va todo esto, revisa las [5 tendencias de marketing que Google anticipa para 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).

@@ -70,3 +70,5 @@ Arriba del funnel, el algoritmo todavía no sabe nada de tu cliente, así que el
 Saltarse etapas. Lanzar Advantage+ Sales o PMax en una marca sin historial, con un evento que se dispara cinco veces al mes, y esperar que la IA haga magia. No la hace: **señal limpia → IA que aprende**.
 
 Antes de decidir, mira dos cosas: cuántas conversiones tienes por semana y si ese evento de verdad representa valor para el negocio. Si quieres ver dónde está tu cuenta, haz el [diagnóstico de madurez](/herramientas/diagnostico-madurez/). Y para profundizar en lo que alimenta a la IA, lee [el motor de Meta Ads: las 12 señales](/blog/el-motor-de-meta-ads-12-senales-que-entrenan-al-algoritmo/).
+
+Y si quieres ver qué viene, lee [las predicciones de Google para el marketing en 2027](/blog/google-anticipa-5-tendencias-de-marketing-para-2027/).
