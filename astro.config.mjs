@@ -122,7 +122,9 @@ export default defineConfig({
       },
     },
     sitemap({
-      filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/'),
+      filter: (page) => (hasPosts || !page.includes('/blog/')) && !page.includes('/diagnostico-madurez/resultado/') &&
+        // Fichas cortas del glosario y de la tabla: siguen en el sitio, pero fuera de Google (calidad para AdSense)
+        !/\/glosario\/[^/]+\/$/.test(page) && !page.includes('/tabla/elemento/'),
       serialize: (item) => {
         const path = new URL(item.url).pathname;
         const date = lastmod.get(path) ?? (path.startsWith('/glosario/') ? glosarioUpdated : undefined) ?? fechaGit(path) ?? PAGES_UPDATED;

@@ -23,8 +23,10 @@ export interface Props {
   type?: 'website' | 'article';
   schema?: object[];
   crumbs?: Crumb[];
+  /** Fichas cortas: fuera del índice de Google y sin anuncios */
+  noindex?: boolean;
 }
-const { title, description, image, imageAlt, type = 'website', schema = [], crumbs } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', schema = [], crumbs, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const imageURL = new URL(image, Astro.site);
 const graph = { '@context': 'https://schema.org', '@graph': [website, organization, person, ...schema, ...(crumbs ? [breadcrumbs(crumbs)] : [])] };
@@ -41,7 +43,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [website, organizati
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 <meta name="author" content="Felipe López Miranda" />
 {BING_VERIFICATION && <meta name="msvalidate.01" content={BING_VERIFICATION} />}
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -70,5 +72,5 @@ const graph = { '@context': 'https://schema.org', '@graph': [website, organizati
 
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 
-<!-- Google AdSense -->
-<script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossorigin="anonymous"></script>
+<!-- Google AdSense (no en fichas cortas) -->
+{!noindex && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossorigin="anonymous"></script>}
